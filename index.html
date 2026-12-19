@@ -1159,6 +1159,7 @@ function applyLiveEntries(request) {
 const PSC_ASSET_BASE = new URL('assets/', window.location.href);
 const PSC_ASSET_FILE = /^img_[A-Za-z0-9_-]{43}\.(?:png|jpg|webp|gif)$/;
 let PSC_ASSET_PROMISE = null;
+let PSC_ASSET_DATA = null;
 const PSC_IMAGE_PENDING = new Map();
 
 function assetUrl(file) {
@@ -1182,7 +1183,7 @@ function assetManifest() {
     }).then(r=>{
       if(!r.ok)throw Error('画像マニフェスト未公開');
       return r.json();
-    }).then(m=>m&&m.version===1&&Array.isArray(m.stages)?m:null)
+    }).then(m=>{PSC_ASSET_DATA=m&&m.version===1&&Array.isArray(m.stages)?m:null;return PSC_ASSET_DATA;})
       .catch(()=>null).finally(()=>clearTimeout(timer));
   }
   return PSC_ASSET_PROMISE;
@@ -1485,11 +1486,11 @@ function loadData() {
 
         renderEntries();
 
-        renderRanking();
+        if(currentPage==='ranking')renderRanking();
 
         setupArchive();
 
-        renderArchive();
+        if(currentPage==='archive')renderArchive();
 
         searchPlayers();
 
@@ -1749,6 +1750,8 @@ function showPage(page) {
 
     });
 
+  if(page==='ranking')renderRanking();
+  if(page==='archive')renderArchive();
   if(page==='championsPage'){
     if(was!==page && Date.now()-championState.openedAt>300000)championReset();
     renderChampions();
@@ -2139,8 +2142,6 @@ function openRanking(key) {
   document.getElementById(
     'rankingSearch'
   ).value = '';
-
-  renderRanking();
 
   showPage('ranking');
 
@@ -3052,7 +3053,7 @@ function revealActiveNav(){
 const championState = {
   limit:5, regulation:'', signature:'', generation:0, openedAt:0,
   teams:new Map(), teamPending:new Set(), teamFailed:new Set(),
-  images:new Map(), imagePending:new Set(), imageFailed:new Set(), imageBusy:0
+  images:new Map(), imagePending:new Set(), imageFailed:new Set(), staticFailed:new Set(), imageBusy:0
 };
 function championWinners(){
   if(!DATA)return [];
@@ -3065,12 +3066,24 @@ function championWinners(){
 function championReset(){
   championState.generation++;
   championState.teams.clear();championState.teamPending.clear();championState.teamFailed.clear();
-  championState.images.clear();championState.imagePending.clear();championState.imageFailed.clear();
+  championState.images.clear();championState.imagePending.clear();championState.imageFailed.clear();championState.staticFailed.clear();
+  seedChampionTeams();
   championState.imageBusy=0;
   championState.openedAt=Date.now();
 }
+// Ver.2.3 — 事前集計された公開優勝者パーティを使い、追加API通信を省略。
+function seedChampionTeams(){
+  if(!DATA||!Array.isArray(DATA.championTeams))return;
+  const winners=new Set(championWinners().map(r=>r.act+':'+r.playerId));
+  DATA.championTeams.forEach(t=>{
+    if(!t||!winners.has(t.act+':'+t.playerId)||!Array.isArray(t.party))return;
+    if(t.party.length>6||!t.party.every(p=>p&&typeof p.name==='string'&&
+        typeof p.key==='string'&&(!p.key||/^[A-Za-z0-9_-]{43}$/.test(p.key))))return;
+    championState.teams.set(t.act,{act:t.act,playerId:t.playerId,party:t.party});
+  });
+}
 function championSyncData(){
-  const signature=JSON.stringify(championWinners().map(r=>[r.act,r.playerId]));
+  const signature=JSON.stringify([championWinners().map(r=>[r.act,r.playerId]),DATA.championTeams||null]);
   if(championState.signature!==signature){
     championState.signature=signature;
     championReset();
@@ -3094,6 +3107,7 @@ function championRetry(){
   championState.teamFailed.clear();
   championState.imageFailed.forEach(key=>championState.images.delete(key));
   championState.imageFailed.clear();
+  championState.staticFailed.clear();
   renderChampions();
 }
 function renderChampions(){
@@ -3144,18 +3158,43 @@ function championPaintTeams(){
       `<div class="champion-pokemon" data-artwork="${esc(p.key||'')}" title="${esc(p.name||'未登録')}"><span class="champion-pokemon-name">${esc(p.name||'—')}</span></div>`
     ).join('')+'</div>';
   });
+  primeChampionStaticArtwork();
   championPaintArtwork();
   championRetryState();
+}
+function primeChampionStaticArtwork(){
+  if(!PSC_ASSET_DATA)return;
+  for(const r of championVisible()){
+    const team=championState.teams.get(r.act);
+    if(!team||team.playerId!==r.playerId)continue;
+    for(const p of team.party){
+      if(!p.key||championState.images.has(p.key)||championState.imagePending.has(p.key)||championState.staticFailed.has(p.key))continue;
+      const src=assetUrl(assetMapFile(PSC_ASSET_DATA.pokemon,p.key));
+      if(src)championState.images.set(p.key,src);
+    }
+  }
 }
 function championPaintArtwork(){
   if(currentPage!=='championsPage')return;
   document.querySelectorAll('.champion-pokemon[data-artwork]').forEach(el=>{
-    const src=championState.images.get(el.dataset.artwork);
+    const key=el.dataset.artwork,src=championState.images.get(key),token=championState.generation;
     if(!validArtwork(src)||el.querySelector('img'))return;
     const img=document.createElement('img');
     img.alt=el.title;
     img.onload=()=>el.classList.add('has-image');
-    img.onerror=()=>{el.classList.remove('has-image');img.remove();};
+    img.onerror=()=>{
+      el.classList.remove('has-image');img.remove();
+      if(token!==championState.generation||championState.images.get(key)!==src)return;
+      if(staticArtwork(src)){
+        championState.staticFailed.add(key);
+        championState.images.delete(key);
+        if(currentPage==='championsPage')championLoadArtwork();
+      }else{
+        championState.images.set(key,'');
+        championState.imageFailed.add(key);
+        if(currentPage==='championsPage')championRetryState();
+      }
+    };
     el.appendChild(img);
     img.src=src;
   });
@@ -3214,7 +3253,7 @@ function championLoadArtwork(){
   (async()=>{
     const m=await assetManifest();
     const staticRows=await Promise.all(requested.map(async key=>({
-      key,image:await checkStaticImage(m&&assetMapFile(m.pokemon,key))
+      key,image:championState.staticFailed.has(key)?'':await checkStaticImage(m&&assetMapFile(m.pokemon,key))
     })));
     if(token!==championState.generation)return;
     const available=staticRows.filter(r=>validArtwork(r.image));
