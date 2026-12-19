@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>POKE STAGE CUP</title>
+
   <style>
     body {
       background: #141219;
@@ -12,14 +13,84 @@
       text-align: center;
       padding: 80px 20px;
     }
+
     p {
       color: #c5b6e5;
     }
+
+    #status {
+      margin: 30px auto;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: 1px solid #51455e;
+      border-radius: 8px;
+      background: #252030;
+      color: #c5b6e5;
+      cursor: pointer;
+    }
   </style>
 </head>
+
 <body>
+
   <h1>POKE STAGE CUP</h1>
   <p>OFFICIAL WEBSITE Ver.2.0</p>
-  <p>GitHub Pages 動作確認用ページ</p>
+
+  <div id="status">GASに接続しています...</div>
+  <p id="detail"></p>
+
+  <button onclick="testConnection()">再接続</button>
+
+  <script>
+    const API_URL =
+      "https://script.google.com/macros/s/AKfycbx_bwIPPTmn04HQgzmZztbyU9yE0TT2_YN_p5gGsR1gxYcbMfpz1Rgnz05cbvPeyBNjAA/exec";
+
+    async function testConnection() {
+      const status = document.getElementById("status");
+      const detail = document.getElementById("detail");
+      const start = performance.now();
+
+      status.textContent = "GASに接続しています...";
+      status.style.color = "#c5b6e5";
+      detail.textContent = "";
+
+      try {
+        const response = await fetch(
+          API_URL + "?t=" + Date.now(),
+          { credentials: "omit" }
+        );
+
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (data.success === true) {
+          status.textContent = "API 接続成功！";
+          status.style.color = "#66dd99";
+
+          detail.textContent =
+            "通信時間：" +
+            ((performance.now() - start) / 1000).toFixed(2) +
+            " 秒";
+        } else {
+          throw new Error("データ形式が正しくありません");
+        }
+
+      } catch (error) {
+        status.textContent = "API 接続失敗";
+        status.style.color = "#ff7777";
+        detail.textContent = error.message;
+      }
+    }
+
+    testConnection();
+  </script>
+
 </body>
 </html>
