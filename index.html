@@ -1,96 +1,3162 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>POKE STAGE CUP</title>
 
-  <style>
-    body {
-      background: #141219;
-      color: #f6f4fa;
-      font-family: sans-serif;
-      text-align: center;
-      padding: 80px 20px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POKE STAGE CUP | Official Website</title>
+<meta name="description" content="POKE STAGE CUP公式サイト。大会エントリー、歴代ランキング、プレイヤー戦績、対戦記録、歴代優勝者を掲載。">
 
-    p {
-      color: #c5b6e5;
-    }
+<style>
 
-    #status {
-      margin: 30px auto;
-      font-size: 20px;
-      font-weight: bold;
-    }
+:root {
+  --bg: #141219;
+  --panel: #252030;
+  --panel2: #1d1924;
+  --accent: #c5b6e5;
+  --muted: #a39aaf;
+  --border: #393244;
+  --white: #f6f4fa;
+  --discord: #5865f2;
+}
 
-    button {
-      padding: 12px 24px;
-      border: 1px solid #51455e;
-      border-radius: 8px;
-      background: #252030;
-      color: #c5b6e5;
-      cursor: pointer;
-    }
-  </style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: "Noto Sans JP", "Yu Gothic",
+    Meiryo, sans-serif;
+  font-size: 14px;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ヘッダー */
+
+header {
+  padding: 32px 20px 24px;
+  text-align: center;
+  background: #19151f;
+}
+
+.brand {
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.brand-logo {
+  display: block;
+  width: 340px;
+  max-width: 85%;
+  max-height: 150px;
+  object-fit: contain;
+  margin: auto;
+}
+
+.subtitle {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 12px;
+}
+
+/* ナビゲーション */
+
+nav {
+  display: flex;
+  justify-content: center;
+  background: #19151f;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav button {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  padding: 18px 30px;
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+nav button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* 共通 */
+
+main {
+  max-width: 1080px;
+  margin: auto;
+  padding: 28px 20px 60px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 15px 0;
+}
+
+.empty {
+  padding: 32px 15px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.section-title {
+  font-size: 19px;
+  letter-spacing: 2px;
+  margin: 30px 0 15px;
+}
+
+.section-title small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0;
+  margin-top: 5px;
+}
+
+/* HOME */
+
+.hero {
+  padding: 34px;
+  background: linear-gradient(
+    120deg, #30273d, #211c2b
+  );
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 62px);
+  margin: 12px 0 8px;
+  letter-spacing: -1px;
+}
+
+.date {
+  font-size: 19px;
+  color: var(--accent);
+  line-height: 1.8;
+  font-weight: bold;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 5px 12px;
+  background: #443650;
+  color: var(--accent);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.entry-counter {
+  min-width: 220px;
+  text-align: center;
+  padding: 22px;
+  border-left: 1px solid #51455e;
+}
+
+.entry-number {
+  font-size: clamp(72px, 9vw, 100px);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-number small {
+  font-size: 18px;
+  font-weight: normal;
+  margin-left: 5px;
+}
+
+.counter-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.entry-link {
+  border: none;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  margin-top: 12px;
+  padding: 6px;
+  font-size: 12px;
+}
+
+.discord {
+  display: block;
+  text-align: center;
+  background: var(--discord);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 16px 25px;
+  border-radius: 6px;
+  margin-top: 25px;
+}
+
+.discord:hover {
+  filter: brightness(1.1);
+}
+
+/* 統計カード */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 20px 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.stat-value {
+  font-size: clamp(23px, 4vw, 34px);
+  font-weight: bold;
+  margin-top: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 歴代記録カード */
+
+.record-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.record-card {
+  grid-column: span 2;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: white;
+  padding: 22px;
+  text-align: left;
+  min-width: 0;
+}
+
+.record-card:nth-child(4),
+.record-card:nth-child(5) {
+  grid-column: span 3;
+}
+
+.record-card:hover {
+  border-color: var(--accent);
+}
+
+.record-icon {
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.record-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.record-label {
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.record-name {
+  font-size: 19px;
+  font-weight: bold;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.record-value {
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 入力欄 */
+
+input, select {
+  width: 100%;
+  color: white;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 13px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--accent);
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* テーブル */
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--panel2);
+  white-space: nowrap;
+}
+
+th {
+  background: #30283b;
+  color: var(--accent);
+  font-size: 11px;
+  text-align: left;
+}
+
+td, th {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  font-size: 13px;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr.clickable {
+  cursor: pointer;
+}
+
+tr.clickable:hover {
+  background: #30283b;
+}
+
+.rank {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.rank-1 {
+  color: #e6c66d;
+}
+
+.rank-2 {
+  color: #c9cbd4;
+}
+
+.rank-3 {
+  color: #cb9873;
+}
+
+/* プレイヤーアイコン */
+
+.avatar {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #443952;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.avatar svg {
+  width: 19px;
+  height: 19px;
+}
+
+.player-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+
+.player-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px;
+  margin-bottom: 7px;
+  cursor: pointer;
+}
+
+.player-item:hover {
+  border-color: var(--accent);
+}
+
+.player-item .participation {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ENTRY */
+
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.entry-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.entry-item strong {
+  min-width: 0;
+}
+
+/* PLAYER */
+
+.back-button {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--accent);
+  padding: 10px 18px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+}
+
+.profile-name {
+  font-size: 28px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.profile-header .avatar {
+  width: 58px;
+  height: 58px;
+}
+
+.profile-header .avatar svg {
+  width: 32px;
+  height: 32px;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.profile-stats .stat {
+  background: var(--panel2);
+}
+
+/* グラフ */
+
+.chart-wrap {
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.chart-wrap svg {
+  display: block;
+  width: 100%;
+  min-width: 330px;
+  height: auto;
+}
+
+.chart-label {
+  fill: #a39aaf;
+  font-size: 11px;
+}
+
+.chart-value {
+  fill: #c5b6e5;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* フッター */
+
+footer {
+  text-align: center;
+  padding: 28px 10px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 18px;
+}
+
+.social-links a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+#loading {
+  padding: 70px 20px;
+  text-align: center;
+  color: var(--accent);
+  line-height: 1.8;
+}
+
+.update-time {
+  color: var(--muted);
+  font-size: 11px;
+  text-align: right;
+  margin-bottom: 12px;
+}
+
+/* スマートフォン */
+
+@media(max-width: 600px) {
+
+  header {
+    padding: 24px 10px 20px;
+  }
+
+  .brand-logo {
+    width: 250px;
+  }
+
+  nav button {
+    flex: 1;
+    padding: 16px 3px;
+    font-size: 11px;
+    letter-spacing: 0;
+    min-width: 0;
+  }
+
+  main {
+    padding: 18px 12px 40px;
+  }
+
+  .hero {
+    padding: 22px;
+  }
+
+  .hero-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .entry-counter {
+    border-left: none;
+    border-top: 1px solid #51455e;
+    padding: 18px 0 0;
+  }
+
+  .entry-number {
+    font-size: 52px;
+  }
+
+  .date {
+    font-size: 16px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .stats {
+    gap: 7px;
+  }
+
+  .stat {
+    padding: 16px 5px;
+  }
+
+  .record-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .record-card,
+  .record-card:nth-child(4) {
+    grid-column: span 1;
+    padding: 15px;
+  }
+
+  .record-card:nth-child(5) {
+    grid-column: span 2;
+  }
+
+  .record-name {
+    font-size: 16px;
+  }
+
+  .record-value {
+    font-size: 24px;
+  }
+
+  .entry-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .entry-item {
+    padding: 12px 8px;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  td, th {
+    padding: 12px 9px;
+  }
+
+  .profile-stats {
+    gap: 6px;
+  }
+
+  .profile-stats .stat-value {
+    font-size: 20px;
+  }
+
+}
+
+
+.record-grid .record-card {grid-column:span 2;}
+.record-grid .record-card:nth-last-child(-n+2){grid-column:span 3;}
+.record-grid .record-card:nth-child(4),.record-grid .record-card:nth-child(5){grid-column:span 2;}
+.record-grid .record-card:nth-child(7){grid-column:span 6;}
+.stage-mark{width:32px;height:32px;object-fit:contain;flex:none;display:inline-block;vertical-align:middle; border-radius:50%;}
+.stage-mark.large{width:68px;height:68px;}
+.point-panel{background:var(--panel2);padding:16px;border-radius:10px;margin-bottom:18px;}
+.point-bar{height:9px;background:var(--border);border-radius:10px;overflow:hidden;margin:12px 0;}
+.point-bar span{display:block;height:100%;border-radius:10px;}
+.rules-link{display:block;text-align:center;color:var(--accent);border:1px solid var(--border);padding:12px;border-radius:6px;margin-top:18px;text-decoration:none;}
+.champion-card{color:var(--white);min-width:0;}
+.stream-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere;}
+.stream-row a{color:var(--accent);flex:none;}
+@media(max-width:600px){.record-grid .record-card,.record-grid .record-card:nth-child(n){grid-column:span 1;}.record-grid .record-card:last-child{grid-column:span 2;}input,select{font-size:16px;}.panel{padding:14px;}.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.player-name{gap:6px;}.player-name .stage-mark{width:24px;height:24px;}.entry-counter{min-width:0;}.record-name{overflow-wrap:anywhere;}.stats .stat{min-width:0;}.table-wrap{max-width:100%;}.profile-header{min-width:0;}.social-links{flex-wrap:wrap;}}
+
+.share-row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.share-row button,.share-row a{background:var(--panel2);border:1px solid var(--border);border-radius:7px;color:var(--accent);padding:12px;text-decoration:none;font:inherit}.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}.achievement{border:1px solid var(--border);background:var(--panel2);padding:12px;border-radius:8px}.achievement svg{width:24px;height:24px;color:var(--accent)}.attendance-chart{overflow-x:auto}.attendance-chart svg{display:block;height:auto;min-width:100%}
+ .guide-link{background:transparent;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;padding:8px 0}.guide-tabs{display:flex;gap:8px;flex-wrap:wrap}.guide-tabs button{padding:10px;background:var(--panel2);color:var(--accent);border:1px solid var(--border);border-radius:6px;cursor:pointer}.guide-stage{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--border)}.achievement.master svg{color:#e6c66d}.guide-section{scroll-margin-top:100px;margin-top:20px} .recent-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.recent-card{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px 3px;text-align:center;display:grid;gap:6px}.recent-card strong{font-size:clamp(10px,2.5vw,17px)}.recent-card .note{font-size:10px}.news-item{padding:12px 0;border-bottom:1px solid var(--border)}.news-item:last-child{border:0}.news-item strong{display:block;margin:5px 0}.news-item a{color:var(--accent)} .graded{display:grid;justify-items:center;gap:6px;color:var(--grade);text-align:center;border-color:var(--grade)}.graded svg{color:var(--grade)}.medal-ring{display:grid;place-items:center;width:48px;height:48px;border:2px solid var(--grade);border-radius:50%}.title-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px 10px}.title-card{display:grid;justify-items:center;align-content:start;gap:3px;text-align:center;min-width:0}.title-art{width:132px;max-width:100%;aspect-ratio:3/1;display:grid;place-items:center;background:var(--panel2);border-radius:4px;overflow:hidden}.title-art img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}.title-name{font-size:12px;font-weight:400;color:var(--muted);line-height:1.4;overflow-wrap:anywhere;text-align:center;max-width:100%}.card-preview{width:min(680px,92vw);max-height:90vh;max-height:90dvh;box-sizing:border-box;overflow:auto;background:var(--panel);color:inherit;border:1px solid var(--border);border-radius:12px;padding:16px}.card-preview::backdrop{background:rgba(0,0,0,.8)}.card-preview img{display:block;width:100%;height:auto;user-select:auto;-webkit-touch-callout:default}.card-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.card-preview .share-row{justify-content:center}.card-preview button{cursor:pointer}.phase-heading{border-top:1px solid var(--border);padding-top:20px;color:var(--accent)}.stream-more summary{cursor:pointer;color:var(--accent);padding:12px 0}.stream-more[open] summary{margin-bottom:8px}.h2h-pickers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.h2h-pickers input,.h2h-pickers select,#h2reg{width:100%;margin:6px 0}.h2h-score{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;text-align:center;align-items:center}.h2h-score strong{display:block;font-size:28px}.h2h-score div{overflow-wrap:anywhere}.h2h-bar{display:flex;height:10px;border-radius:8px;overflow:hidden;margin:16px 0}.h2h-pickers label{color:var(--accent);font-size:12px}
+.card-preview .card-close-x{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--panel2);color:var(--accent);font-size:20px;text-decoration:none;flex-shrink:0}
+.card-save-hint{display:grid;justify-items:center;gap:4px;margin:14px 0 18px;color:var(--accent);font-size:15px;font-weight:700;text-align:center;line-height:1.5}.card-save-hint>span:first-child{font-size:22px;line-height:1}.card-hint-touch{display:none}
+.card-preview-actions{position:sticky;bottom:0;display:grid;gap:8px;background:var(--panel);padding:10px 0 2px}.card-preview-actions button,.card-preview-actions a{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;border:1px solid var(--border);border-radius:8px;background:var(--panel2);color:var(--accent);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;width:100%}
+@media (hover:none),(pointer:coarse),(max-width:700px){.card-preview-actions #cardPreviewSave,.card-hint-desktop{display:none}.card-hint-touch{display:block}}
+tr[data-history-extra][hidden]{display:none!important}
+
+/* Ver.1.9.1 — CHAMPIONS */
+.champion-history-top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:20px 0}
+.champion-history-top .section-title{margin:0}
+.champion-history-top select{max-width:100%;width:auto;min-width:230px}
+.champion-history-list{display:grid;gap:14px;max-width:820px;margin:0 auto}
+.champion-history-card{background:var(--panel);border:1px solid var(--border);border-left:3px solid #d5b56f;border-radius:10px;padding:20px 24px;min-width:0}
+.champion-event{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.champion-event strong{color:#e6c66d;font-size:15px;letter-spacing:1px}
+.champion-event span{border-left:1px solid var(--border);padding-left:10px}
+.champion-winner{display:block;max-width:100%;padding:8px 0 12px;margin:0;border:0;background:transparent;color:var(--white);font-weight:800;font-size:clamp(22px,4vw,32px);text-align:left;overflow-wrap:anywhere}
+.champion-winner span{color:var(--accent);font-weight:400;font-size:.85em}
+.champion-winner:hover{color:var(--accent)}
+.champion-team-label{font-size:11px;color:var(--muted);margin:8px 0}
+.champion-party-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:670px}
+.champion-pokemon{position:relative;display:grid;place-items:center;aspect-ratio:1/1;min-width:0;background:var(--panel2);border:1px solid var(--border);border-radius:7px;padding:4px;overflow:hidden;text-align:center}
+.champion-pokemon-name{color:var(--muted);font-size:clamp(10px,1.7vw,13px);line-height:1.3;overflow-wrap:anywhere;max-width:100%}
+.champion-pokemon img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain;opacity:0}
+.champion-pokemon.has-image img{opacity:1}
+.champion-pokemon.has-image .champion-pokemon-name{visibility:hidden}
+.champion-team-status{color:var(--muted);font-size:12px;min-height:40px;display:flex;align-items:center}
+.champion-archive{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--accent);text-decoration:none;font-size:13px}
+.champion-archive:hover{text-decoration:underline}
+.champion-history-actions{display:grid;gap:8px;max-width:820px;margin:16px auto}
+.champion-history-actions button{min-height:44px;background:var(--panel2);border:1px solid var(--border);color:var(--accent);border-radius:8px;font-weight:700}
+@media(min-width:601px) and (max-width:900px){nav button{padding:16px 12px;font-size:12px;letter-spacing:0}}
+@media(max-width:600px){
+  nav button{flex:1 0 auto;padding:15px 4px;font-size:10px;letter-spacing:0}
+  .champion-history-top{gap:12px;margin:12px 0}
+  .champion-history-top select{width:100%}
+  .champion-history-card{padding:14px 10px}
+  .champion-party-grid{gap:4px}
+  .champion-pokemon{padding:2px;border-radius:5px;min-height:56px}
+  .champion-pokemon img{inset:2px;width:calc(100% - 4px);height:calc(100% - 4px)}
+}
+@media(max-width:360px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{font-size:11px;padding:10px 3px}}
+
+/* Ver.1.9.2 — ナビゲーション */
+nav button{white-space:nowrap}
+@media(max-width:900px){
+  nav{display:flex;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 6px;max-width:100%}
+  nav::-webkit-scrollbar{display:none;width:0;height:0}
+  nav button{flex:0 0 auto;white-space:nowrap;font-size:13px;letter-spacing:.15px;padding:17px 17px;min-width:0;min-height:48px}
+}
+
+/* Ver.1.9.2 — RIVALS */
+.rival-list{display:grid;gap:7px}
+.rival-row{background:var(--panel);border:1px solid var(--border);border-radius:10px;min-width:0}
+.rival-summary{display:grid;grid-template-columns:25px 32px minmax(0,1fr) auto 18px;align-items:center;gap:12px;min-height:62px;padding:12px 16px;cursor:pointer;list-style:none}
+.rival-summary::-webkit-details-marker{display:none}
+.rival-summary::marker{content:''}
+.rival-summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.rival-rank{font-size:19px;color:var(--muted);font-weight:800;text-align:center}
+.rival-rank-1{color:#e6c66d}.rival-rank-2{color:#c4c9d3}.rival-rank-3{color:#cd9c76}
+.rival-name-group{display:grid;gap:7px;min-width:0}
+.rival-name{font-size:16px;overflow-wrap:anywhere}
+.rival-count-track{display:block;background:var(--border);height:4px;border-radius:3px;overflow:hidden}
+.rival-count-track>span{display:block;height:100%;background:#a78bca;border-radius:3px}
+.rival-count{font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rival-count small{font-size:11px;color:var(--muted);margin-left:3px}
+.rival-chevron{color:var(--accent);font-size:22px;line-height:1;display:grid;place-items:center}
+.rival-row[open] .rival-chevron{transform:rotate(180deg)}
+.rival-expanded{background:var(--panel2);margin:0 10px 10px;padding:16px;border-radius:7px;border:1px solid var(--border)}
+.rival-label{font-weight:700;color:var(--accent);font-size:12px;letter-spacing:.5px;margin:0 0 12px;text-align:center}
+.rival-label small{display:block;color:var(--muted);font-weight:400;font-size:11px;letter-spacing:0;margin-top:4px}
+.rival-score{display:grid;grid-template-columns:minmax(0,1fr) minmax(54px,.65fr) minmax(0,1fr);gap:8px;text-align:center;align-items:start}
+.rival-score>div{min-width:0;display:grid;gap:4px;justify-items:center;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.rival-score strong{font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
+.rival-score .rival-score-self{color:#bba5f4}
+.rival-score .rival-score-other{color:#8caddf}
+.rival-result-bar{display:flex;gap:0;height:8px;overflow:hidden;border-radius:6px;margin:16px 0 12px}
+.rival-streams{border-top:1px solid var(--border);padding-top:14px;margin-top:16px}
+.rival-streams .rival-label{text-align:left}
+.rival-stream{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);min-width:0;overflow-wrap:anywhere;font-size:13px}
+.rival-stream-round,.rival-stream-winner{font-size:11px;color:var(--muted)}
+.rival-stream-winner{margin-top:4px}
+.rival-stream a{color:var(--accent);text-decoration:none;white-space:nowrap;flex:none;font-size:12px}
+.rival-full-match{display:block;margin:17px 0 0;width:100%;min-height:42px;border:1px solid var(--border);border-radius:7px;background:var(--panel);color:var(--accent);font-weight:700}
+@media(max-width:600px){
+  .rival-summary{grid-template-columns:20px 30px minmax(0,1fr) auto 13px;gap:8px;padding:11px 10px}
+  .rival-summary .stage-mark{width:30px;height:30px}
+  .rival-name{font-size:14px}
+  .rival-count{font-size:17px}
+  .rival-expanded{margin:0 6px 6px;padding:13px 10px}
+}
+/* Ver.1.9.3 — TITLE（称号）の表示デザインのみ調整 */
+@media(max-width:600px){
+  .title-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+}
+</style>
+
 </head>
 
 <body>
 
-  <h1>POKE STAGE CUP</h1>
-  <p>OFFICIAL WEBSITE Ver.2.0</p>
+<header>
 
-  <div id="status">GASに接続しています...</div>
-  <p id="detail"></p>
+  <img id="brandLogo"
+    class="brand-logo"
+    alt="POKE STAGE CUP"
+    hidden>
 
-  <button onclick="testConnection()">再接続</button>
+  <div id="brandText" class="brand">
+    POKE STAGE CUP
+  </div>
 
-  <script>
-    const API_URL =
-      "https://script.google.com/macros/s/AKfycbx_bwIPPTmn04HQgzmZztbyU9yE0TT2_YN_p5gGsR1gxYcbMfpz1Rgnz05cbvPeyBNjAA/exec";
+  <div class="subtitle">
+    OFFICIAL TOURNAMENT WEBSITE
+  </div>
 
-    async function testConnection() {
-      const status = document.getElementById("status");
-      const detail = document.getElementById("detail");
-      const start = performance.now();
+</header>
 
-      status.textContent = "GASに接続しています...";
-      status.style.color = "#c5b6e5";
-      detail.textContent = "";
+<nav>
+
+  <button class="active"
+    data-page="home"
+    onclick="showPage('home')">
+    HOME
+  </button>
+
+  <button data-page="entry"
+    onclick="showPage('entry')">
+    ENTRY
+  </button>
+
+  <button data-page="ranking"
+    onclick="showPage('ranking')">
+    RANKING
+  </button>
+
+  <button data-page="championsPage"
+    onclick="showPage('championsPage')">
+    CHAMPIONS
+  </button>
+
+  <button data-page="archive"
+    onclick="showPage('archive')">
+    ARCHIVE
+  </button>
+
+  <button data-page="h2h"
+    onclick="openH2H()">
+    MATCH UP
+  </button>
+
+</nav>
+
+<div id="loading">
+  データを読み込んでいます...
+</div>
+
+<main id="main" hidden>
+
+  <div id="updateTime"
+    class="update-time"></div>
+
+  <!-- HOME -->
+
+  <section id="home" class="page active">
+
+    <div id="hero" class="panel hero"></div>
+
+    <div id="newsSection" hidden><h2 class="section-title">NEWS<small>お知らせ</small></h2><div id="newsList" class="panel"></div></div>
+    <h2 class="section-title">TOURNAMENT STATS<small>大会開催実績</small></h2>
+    <div id="homeStats" class="stats"></div>
+    <h2 class="section-title">RECENT CHAMPIONS<small>直近3大会の優勝者</small></h2><div id="champions" class="stats"></div>
+
+    <h2 class="section-title">
+      ALL TIME RECORDS
+      <small>歴代大会記録</small>
+    </h2>
+
+    <div id="recordCards"
+      class="record-grid"></div><button class="guide-link" onclick="openGuide('stage')">階級・実績バッジについて →</button>
+
+    <h2 class="section-title">TOURNAMENT HISTORY<small>大会参加人数の推移</small></h2><div id="attendanceChart" class="panel attendance-chart"></div>
+
+    <h2 class="section-title">
+      PLAYER SEARCH
+      <small>プレイヤー検索</small>
+    </h2>
+
+    <input id="playerSearch"
+      placeholder="プレイヤー名を入力"
+      oninput="searchPlayers()">
+
+    <div id="searchResults"
+      style="margin-top:12px"></div>
+
+  </section>
+
+  <!-- ENTRY -->
+
+  <section id="entry" class="page">
+
+    <h2 class="section-title">
+      ENTRY LIST
+      <small>エントリー者一覧</small>
+    </h2>
+
+    <div id="entryInfo" class="panel"></div>
+
+    <input id="entrySearch"
+      placeholder="エントリー名で検索"
+      oninput="renderEntries()">
+
+    <div id="entryList"
+      class="entry-grid"
+      style="margin-top:15px"></div>
+
+  </section>
+
+  <!-- RANKING -->
+
+  <section id="ranking" class="page">
+
+    <h2 class="section-title">
+      ALL TIME RANKING
+      <small>歴代ランキング</small>
+    </h2>
+
+    <div class="controls">
+
+      <select id="rankingReg" aria-label="対象レギュレーション" onchange="renderRanking()"><option value="">通算</option></select>
+      <select id="rankingType"
+        onchange="renderRanking()">
+
+        <option value="points">累計ポイント</option>
+<option value="championships">優勝回数</option>
+<option value="phase2Count">
+          PhaseⅡ出場数
+        </option>
+
+        <option value="bestRate">
+          歴代最高最終レート
+        </option>
+
+        <option value="winRate">
+          通算勝率
+        </option>
+
+        <option value="wins">
+          通算勝利数
+        </option>
+
+        <option value="appearances">
+          大会参加回数
+        </option>
+
+      </select>
+
+      <input id="rankingSearch"
+        placeholder="掲載中のプレイヤー名で検索"
+        oninput="renderRanking()">
+
+    </div>
+
+    <div id="rankingNote" class="note"></div><button id="rankingGuide" class="guide-link" onclick="openGuide('points')">ポイント・階級制度について →</button>
+
+    <div id="rankingTable"></div>
+
+  </section>
+
+  <!-- ARCHIVE -->
+
+  <!-- CHAMPIONS -->
+  <section id="championsPage" class="page">
+    <div class="champion-history-top">
+      <h2 class="section-title">CHAMPIONS<small>歴代優勝者</small></h2>
+      <select id="championReg" aria-label="レギュレーション" onchange="championRegChanged()">
+        <option value="">すべてのレギュレーション</option>
+      </select>
+    </div>
+    <div id="championList" class="champion-history-list"></div>
+    <div class="champion-history-actions">
+      <button type="button" id="championMore" onclick="championMore()" hidden>もっと見る</button>
+      <button type="button" id="championRetry" onclick="championRetry()" hidden>パーティ画像・情報を再取得</button>
+    </div>
+  </section>
+
+  <section id="archive" class="page">
+
+    <h2 class="section-title">
+      TOURNAMENT ARCHIVE
+      <small>過去大会の結果</small>
+    </h2>
+
+    <div class="controls">
+
+      <select id="archivePhase" onchange="renderArchive()"><option value="1">PhaseⅠ</option><option value="2">PhaseⅡ</option></select>
+      <select id="archiveAct"
+        onchange="renderArchive()">
+      </select>
+
+      <input id="archiveSearch"
+        placeholder="エントリー名で検索"
+        oninput="renderArchive()">
+
+    </div>
+
+    <div id="archiveInfo" class="note"></div>
+
+    <div id="archiveTable"></div>
+
+  </section>
+
+  <!-- PLAYER -->
+
+  <section id="player" class="page">
+
+    <button class="back-button"
+      onclick="showPage(previousPage)">
+      ← 戻る
+    </button>
+
+    <div id="playerProfile"></div>
+
+  </section>
+
+<section id="h2h" class="page"><button class="back-button" onclick="showPage(h2hReturn)">← 戻る</button><h2 class="section-title">MATCH UP<small>プレイヤー間対戦成績</small></h2><p class="note">PLAYER 1を選択すると、過去にPhaseⅠで対戦した相手がPLAYER 2に表示されます。相手を選ぶと対戦成績を確認できます。</p><div class="panel"><div class="h2h-pickers"><div><label for="h2q1">PLAYER 1</label><input id="h2q1" placeholder="固定HNで検索" oninput="h2Options(1)"><select id="h2p1" aria-label="選手1" onchange="h2FirstChanged()"></select></div><div><label for="h2q2">PLAYER 2</label><input id="h2q2" placeholder="固定HNで検索" oninput="h2Options(2)"><select id="h2p2" aria-label="選手2" onchange="h2Search()"></select></div></div><button class="guide-link" onclick="h2Search()">対戦成績を表示 →</button><select id="h2reg" aria-label="レギュレーション" onchange="h2RegChanged()"><option value="">ALL REGULATIONS</option></select></div><div id="h2result" aria-live="polite"></div></section><section id="guide" class="page"><button class="back-button" onclick="closeGuide()">← 戻る</button><h2 class="section-title">STAGE GUIDE<small>階級・ポイント・実績バッジについて</small></h2><div class="guide-tabs"><button onclick="jumpGuide('stage')">階級制度</button><button onclick="jumpGuide('points')">ポイント制度</button><button onclick="jumpGuide('badges')">実績バッジ</button><button onclick="jumpGuide('titles')">称号</button></div><div id="guideContent"></div><button class="back-button" onclick="closeGuide()">← 戻る</button></section></main>
+
+<footer>
+
+  <div id="socialLinks"
+    class="social-links"></div>
+
+  © 2026 POKE STAGE
+
+</footer>
+
+
+<script>
+
+// Ver.2.0 GitHub Pages: JSON APIに接続（認証情報や管理データは含めない）。
+const PSC_API_URL = 'https://script.google.com/macros/s/AKfycbx_bwIPPTmn04HQgzmZztbyU9yE0TT2_YN_p5gGsR1gxYcbMfpz1Rgnz05cbvPeyBNjAA/exec';
+const PSC_API_METHODS = [
+  'getWebsiteData', 'getStageImages', 'getPlayerTitles', 'getPlayerCardAssets',
+  'getPlayerRivals', 'getMatchOpponents', 'getHeadToHead', 'getChampionTeams',
+  'getChampionImages'
+];
+
+async function pscApiCall(name, ...args) {
+  if (!PSC_API_METHODS.includes(name)) throw new Error('未対応のAPIです。');
+  const url = new URL(PSC_API_URL);
+  url.searchParams.set('action', name);
+  url.searchParams.set('args', JSON.stringify(args));
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 60000);
+  try {
+    const response = await fetch(url.toString(), {
+      method: 'GET',
+      credentials: 'omit',
+      cache: 'no-store',
+      redirect: 'follow',
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error('API通信に失敗しました。');
+    const body = await response.json();
+    if (!body || body.success !== true || !Object.prototype.hasOwnProperty.call(body, 'data')) {
+      throw new Error(body && body.message || 'データを取得できませんでした。');
+    }
+    return body.data;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+// 既存の画面・成功時/失敗時ハンドラをそのまま活用する通信アダプター。
+// 呼び出しごとに独立したハンドラを作り、同時通信時の混線を防ぐ。
+function pscRpc() {
+  let success = () => {};
+  let failure = error => console.error(error);
+  const runner = {
+    withSuccessHandler(handler) { success = handler; return runner; },
+    withFailureHandler(handler) { failure = handler; return runner; }
+  };
+  for (const method of PSC_API_METHODS) {
+    runner[method] = (...args) => {
+      pscApiCall(method, ...args).then(success, failure).catch(console.error);
+    };
+  }
+  return runner;
+}
+
+
+
+let DATA = null;
+let STAGE_IMAGES=[];
+function loadStageImages(){pscRpc().withSuccessHandler(images=>{STAGE_IMAGES=images||[];document.querySelectorAll('.stage-mark[data-stage]').forEach(el=>{const i=Number(el.dataset.stage),src=STAGE_IMAGES[i];if(!validArtwork(src))return;const img=document.createElement('img');img.className=el.className;img.dataset.stage=i;img.alt=el.title;img.title=el.title;img.src=src;el.replaceWith(img);});}).withFailureHandler(console.error).getStageImages();}
+function validArtwork(src){return typeof src==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(src);}
+function stageMark(p,large=false){const s=DATA.stages[p.stage],src=STAGE_IMAGES[p.stage],cls='stage-mark'+(large?' large':'');return validArtwork(src)?`<img class="${cls}" data-stage="${p.stage}" src="${esc(src)}" alt="${esc(s.name)}" title="${esc(s.name)}">`:`<span class="${cls}" data-stage="${p.stage}" title="${esc(s.name)}" style="background:linear-gradient(${s.color} 45%,#eee 55%)"></span>`;}
+
+function pointPanel(p){const s=DATA.stages[p.stage],next=DATA.stages[p.stage+1],pct=next?Math.max(0,Math.min(100,(p.points-s.min)/(next.min-s.min)*100)):100;return `<div class="point-panel"><div class="eyebrow" style="color:${s.color}">${esc(s.name)}</div><div class="stat-value">${formatMetric(p.points,'points')}</div><div class="point-bar"><span style="width:${pct}%;background:${s.color}"></span></div><div class="note">${next?esc(next.name)+'まであと '+(next.min-p.points).toLocaleString()+'pt':'最高階級到達'}</div><div class="profile-stats">${stat('PhaseⅠ',p.phase1Points.toLocaleString()+'pt')}${stat('PhaseⅡ',p.phase2Points.toLocaleString()+'pt')}</div></div>`;}
+function phaseTable(rows,clickable=false){return rows.length?`<div class="table-wrap"><table><thead><tr><th>大会</th><th>順位</th><th>使用HN</th><th>獲得pt</th></tr></thead><tbody>${rows.map(r=>`<tr ${clickable?`class="clickable" onclick="openPlayer('${r.playerId}')"`:''}><td>Act.${r.act}</td><td>${({1:'優勝',2:'準優勝',3:'BEST4',5:'BEST8'})[r.rank]}</td><td>${esc(r.name)}</td><td>${r.points.toLocaleString()}pt</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">公開記録がありません。</div>';}
+function streamRow(r){return `<div class="stream-row"><div><strong>Act.${r.act} / Phase ${esc(r.phase.replace('Phase',''))}</strong><div class="note">${esc(r.round)} / vs ${esc(r.opponent)}</div></div>${safeUrl(r.youtube)?`<a href="${safeUrl(r.youtube)}" target="_blank" rel="noopener noreferrer">視聴する</a>`:''}</div>`;}
+function extraProfile(p){return `<h2 class="section-title phase-heading">PhaseⅡ</h2><div class="panel"><div class="profile-stats">${stat('優勝',p.championships+'回')}${stat('準優勝',p.runnerUps+'回')}${stat('BEST4（3位）',p.best4+'回')}</div></div>${phaseTable(p.phase2History)}<h2 class="section-title">STREAM APPEARANCES<small>配信卓登場記録</small></h2><div class="panel">${stat('登録済み配信卓登場数',p.streams.length+'回')}${p.streams.slice(0,5).map(streamRow).join('')}${p.streams.length>5?`<details class="stream-more"><summary>残り${p.streams.length-5}件を表示する</summary>${p.streams.slice(5).map(streamRow).join('')}</details>`:''}</div>`;}
+
+
+
+let currentPage = 'home';
+
+let previousPage = 'home';
+
+let selectedPlayer = null;
+
+let loadingData = false;
+
+
+const RANKING_KEYS = [
+  'points', 'championships',
+
+  'phase2Count',
+
+  'bestRate',
+
+  'winRate',
+
+  'wins',
+
+  'appearances'
+
+];
+
+
+const METRICS = {
+ points:{label:'累計ポイント',unit:'pt',decimals:0,icon:'medal'},
+ championships:{label:'優勝回数',unit:'回',decimals:0,icon:'trophy'},
+
+  phase2Count: {
+    label: 'PhaseⅡ出場数',
+    unit: '回',
+    decimals: 0,
+    icon: 'medal'
+  },
+
+  bestRate: {
+    label: '歴代最高最終レート',
+    unit: '',
+    decimals: 2,
+    icon: 'trophy'
+  },
+
+  winRate: {
+    label: '通算勝率',
+    unit: '%',
+    decimals: 1,
+    icon: 'percent'
+  },
+
+  wins: {
+    label: '通算勝利数',
+    unit: '勝',
+    decimals: 0,
+    icon: 'swords'
+  },
+
+  appearances: {
+    label: '大会参加回数',
+    unit: '回',
+    decimals: 0,
+    icon: 'users'
+  },
+
+  averageRate: {
+    label: '平均最終レート',
+    unit: '',
+    decimals: 2,
+    icon: 'chart'
+  },
+
+  matches: {
+    label: '通算対戦数',
+    unit: '戦',
+    decimals: 0,
+    icon: 'swords'
+  }
+
+};
+
+
+const RANKING_NOTES = {
+ points:'PhaseⅠ勝利ポイントとPhaseⅡ最終順位ポイントの合計です。',
+ championships:'PhaseⅡで優勝した大会数です。',
+
+  phase2Count:
+    '実際にPhaseⅡへ出場した大会数です。',
+
+  bestRate:
+    '各大会終了時点のレートを対象としています。',
+
+  winRate:
+    '通算30戦以上が対象です。',
+
+  wins:
+    '戦績が確認できる大会のみ集計しています。',
+
+  appearances:
+    '過去大会への通算参加回数です。'
+
+};
+
+
+// ========================================
+// エラー処理
+// ========================================
+
+function showError(error, firstLoad) {
+
+  console.error(error);
+
+  loadingData = false;
+
+  if (firstLoad) {
+
+    document.getElementById(
+      'loading'
+    ).hidden = false;
+
+    document.getElementById(
+      'loading'
+    ).textContent =
+      'データの読み込みに失敗しました。' +
+      '再読み込みしてください。';
+
+  } else {
+
+    document.getElementById(
+      'updateTime'
+    ).textContent =
+      '更新に失敗しました。';
+
+  }
+
+}
+
+
+// ========================================
+// ロゴ表示
+// ========================================
+
+function renderLogo(data) {
+
+  if (data.logoStatus) {
+
+    console.log(
+      'ロゴ取得結果：' + data.logoStatus
+    );
+
+  }
+
+  if (!data.logo) return;
+
+  const logo = document.getElementById(
+    'brandLogo'
+  );
+
+  const text = document.getElementById(
+    'brandText'
+  );
+
+  logo.onload = function() {
+
+    logo.hidden = false;
+    text.hidden = true;
+
+  };
+
+  logo.onerror = function() {
+
+    logo.hidden = true;
+    text.hidden = false;
+
+    console.error(
+      'ロゴ画像の表示に失敗しました。'
+    );
+
+  };
+
+  logo.src = data.logo;
+
+}
+
+
+// ========================================
+// データ読み込み
+// ========================================
+
+function loadData() {
+
+  if (loadingData) return;
+
+  loadingData = true;
+
+  const firstLoad = DATA === null;
+
+  pscRpc()
+
+    .withSuccessHandler(function(data) {
 
       try {
-        const response = await fetch(
-          API_URL + "?t=" + Date.now(),
-          { credentials: "omit" }
-        );
 
-        if (!response.ok) {
-          throw new Error("HTTP " + response.status);
+        if (data && data.unchanged) { document.getElementById('updateTime').textContent='最終更新 '+data.updatedAt; return; }
+        if (!data || !Array.isArray(data.players)) {
+          throw new Error(
+            '取得したデータの形式が正しくありません。'
+          );
         }
 
-        const data = await response.json();
+        DATA = data;
+        if(currentPage==='h2h'){const b=document.getElementById('h2p2').value,reg=document.getElementById('h2reg').value;h2Options(1);h2FirstChanged(b,reg);}
+        TITLE_CACHE.clear();
+        RIVAL_CACHE.clear();
 
-        if (data.success === true) {
-          status.textContent = "API 接続成功！";
-          status.style.color = "#66dd99";
+        renderLogo(data);
 
-          detail.textContent =
-            "通信時間：" +
-            ((performance.now() - start) / 1000).toFixed(2) +
-            " 秒";
-        } else {
-          throw new Error("データ形式が正しくありません");
+        setupRegulations();
+        renderHome();
+        renderNews();
+        renderAttendance();
+        if(currentPage==='guide')renderGuide();
+
+        renderEntries();
+
+        renderRanking();
+
+        setupArchive();
+
+        renderArchive();
+
+        searchPlayers();
+
+        renderFooter();
+        championSyncData();
+
+        if (
+          selectedPlayer &&
+          currentPage === 'player'
+        ) {
+          renderPlayer(selectedPlayer);
         }
+
+        document.getElementById(
+          'updateTime'
+        ).textContent =
+          '最終更新 ' + DATA.updatedAt;
+
+        document.getElementById(
+          'loading'
+        ).hidden = true;
+
+        document.getElementById(
+          'main'
+        ).hidden = false;
+        if(firstLoad){loadStageImages();const id=new URL(window.location.href).searchParams.get('player');if(id && /^p[A-Za-z0-9_-]{22}$/.test(id))openPlayer(id);}
 
       } catch (error) {
-        status.textContent = "API 接続失敗";
-        status.style.color = "#ff7777";
-        detail.textContent = error.message;
+
+        if (firstLoad) DATA = null;
+
+        showError(error, firstLoad);
+
+      } finally {
+
+        loadingData = false;
+
       }
+
+    })
+
+    .withFailureHandler(function(error) {
+
+      showError(error, firstLoad);
+
+    })
+
+    .getWebsiteData(firstLoad, DATA ? DATA.revision : null);
+
+}
+
+
+// ========================================
+// HTMLエスケープ
+// ========================================
+
+function esc(value) {
+
+  return String(value ?? '')
+
+    .replace(/&/g, '&amp;')
+
+    .replace(/</g, '&lt;')
+
+    .replace(/>/g, '&gt;')
+
+    .replace(/"/g, '&quot;')
+
+    .replace(/'/g, '&#39;');
+
+}
+
+
+function safeUrl(value) {
+
+  try {
+
+    const url = new URL(value);
+
+    return url.protocol === 'https:'
+      ? esc(url.href)
+      : '';
+
+  } catch (error) {
+
+    return '';
+
+  }
+
+}
+
+
+// ========================================
+// アイコン
+// ========================================
+
+function avatar(name = '') {
+
+  const colors = [
+
+    '#443952',
+    '#35465a',
+    '#4d3848',
+    '#354b48',
+    '#49445d'
+
+  ];
+
+  const hash = Array.from(String(name))
+    .reduce(
+      (sum, c) => sum + c.codePointAt(0),
+      0
+    );
+
+  const color = colors[hash % colors.length];
+
+  return `
+
+    <span class="avatar"
+      style="background:${color}">
+
+      <svg viewBox="0 0 24 24"
+        fill="currentColor">
+
+        <circle cx="12" cy="7" r="4"/>
+
+        <path d="M4 21v-3a8 8 0 0 1 16 0v3z"/>
+
+      </svg>
+
+    </span>
+
+  `;
+
+}
+
+
+function metricIcon(type) {
+
+  const paths = {
+
+    gem: '<path d="M6 3h12l4 6-10 12L2 9zM2 9h20M6 3l6 18 6-18"/>',
+    crown: '<path d="M3 5l5 5 4-7 4 7 5-5-3 13H6zM6 21h12"/>',
+    video: '<rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-4v12l-6-4"/>',
+    trophy:
+      '<path d="M8 21h8M12 17v4M7 4h10v7a5 5 0 0 1-10 0zM7 6H3v3a4 4 0 0 0 4 4M17 6h4v3a4 4 0 0 1-4 4"/>',
+
+    chart:
+      '<path d="M3 3v18h18M6 15l5-5 4 3 6-8"/>',
+
+    swords:
+      '<path d="M4 3l13 13M3 3l1 6 5-5zM20 3L7 16M21 3l-1 6-5-5zM14 14l6 6M4 20l6-6M17 17l-3 3M7 17l3 3"/>',
+
+    percent:
+      '<path d="M5 19L19 5"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/>',
+
+    medal:
+      '<circle cx="12" cy="15" r="6"/><path d="M9 9L5 2h6l1 3 1-3h6l-4 7"/>',
+
+    users:
+      '<circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M17 4a4 4 0 0 1 0 8M22 21v-3a6 6 0 0 0-4-5"/>'
+
+  };
+
+  return `
+
+    <svg viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round">
+
+      ${paths[type] || paths.chart}
+
+    </svg>
+
+  `;
+
+}
+
+
+function stat(label, value) {
+
+  return `
+
+    <div class="stat">
+
+      <div class="stat-label">
+        ${esc(label)}
+      </div>
+
+      <div class="stat-value">
+        ${esc(value)}
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+function formatMetric(value, key) {
+
+  if (
+    value === null ||
+    value === undefined ||
+    !Number.isFinite(Number(value))
+  ) {
+    return '—';
+  }
+
+  const metric = METRICS[key];
+
+  return Number(value).toLocaleString('ja-JP', {
+
+    minimumFractionDigits: metric.decimals,
+
+    maximumFractionDigits: metric.decimals
+
+  }) + metric.unit;
+
+}
+
+
+// ========================================
+// ページ切り替え
+// ========================================
+
+function showPage(page) {
+
+  if (!DATA) return;
+
+  const was = currentPage;
+  currentPage = page;
+
+  document.querySelectorAll('.page')
+    .forEach(el => {
+
+      el.classList.toggle(
+        'active',
+        el.id === page
+      );
+
+    });
+
+  document.querySelectorAll('nav button')
+    .forEach(el => {
+
+      el.classList.toggle(
+        'active',
+        el.dataset.page === page
+      );
+
+    });
+
+  if(page==='championsPage'){
+    if(was!==page && Date.now()-championState.openedAt>300000)championReset();
+    renderChampions();
+  }
+
+  revealActiveNav();
+  window.scrollTo(0, 0);
+
+}
+
+
+// ========================================
+// HOME
+// ========================================
+
+function actLabel(act){return 'Act.'+String(act).padStart(2,'0');}
+function eventLabel(act){const e=DATA.events.find(e=>e.act===Number(act));return actLabel(act)+(e&&e.regulation?' ｜ '+e.regulation:'');}
+function eventDetails(event, fallback='', phase1Only=false){
+  const e=event||{};
+  return [["PhaseⅠ",e.phase1Date||fallback,e.phase1Youtube],["PhaseⅡ",e.phase2Date,e.phase2Youtube]].filter(([phase,date,url])=>(!phase1Only||phase==="PhaseⅠ")&&(date||safeUrl(url))).map(([phase,date,url])=>`<div style="margin:6px 0"><strong>${phase}</strong>${date?'　'+esc(date):''}${safeUrl(url)?`　<a href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">配信を見る</a>`:''}</div>`).join('');
+}
+function renderHome() {
+
+  if (!DATA) return;
+
+  const c = DATA.config;
+  const nextEvent = DATA.events.find(e=>e.act===Number(c.act));
+
+  const discord = safeUrl(c.discord);
+  const rules = safeUrl(c.rules);
+  document.getElementById("champions").innerHTML=DATA.phase2.filter(r=>r.rank===1).slice(0,3).map(r=>`<button class="stat champion-card" onclick="openPlayer('${r.playerId}')"><div class="eyebrow">Act.${r.act}</div><div class="record-name">${esc(r.name)}</div></button>`).join('') || '<div class="empty">公開記録がありません。</div>';
+
+  document.getElementById('hero').innerHTML = `
+
+    <div class="hero-top">
+
+      <div>
+
+        <div class="eyebrow">
+          NEXT TOURNAMENT
+        </div>
+
+        <h1>${esc(actLabel(c.act))}</h1>
+        ${nextEvent&&nextEvent.regulation?`<div class="note">${esc(nextEvent.regulation)}</div>`:""}
+
+        <div class="date">
+          ${eventDetails(nextEvent,c.schedule,true)}
+        </div>
+
+        <div class="status">
+          ${esc(c.status)}
+        </div>
+
+      </div>
+
+      <div class="entry-counter">
+
+        <div class="eyebrow">
+          CURRENT ENTRIES
+        </div>
+
+        <div class="entry-number">
+
+          ${DATA.entryAvailable
+            ? DATA.entries.length +
+              '<small>名</small>'
+            : '—'}
+
+        </div>
+
+        <div class="counter-label">
+          現在の公開エントリー人数
+        </div>
+
+        <button class="entry-link"
+          onclick="showPage('entry')">
+
+          エントリー者一覧を見る
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    ${discord
+      ? `<a class="discord"
+          href="${discord}"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          大会に参加する
+
+        </a>`
+      : ''}
+    ${rules ? `<a class="rules-link" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項を見る</a>` : ''}
+
+  `;
+
+
+  document.getElementById(
+    'homeStats'
+  ).innerHTML =
+
+    stat('開催実績', DATA.stats.tournaments) +
+
+    stat('公開選手数', DATA.stats.players) +
+
+    stat('延べ参加人数', DATA.stats.entries);
+
+
+  document.getElementById(
+    'recordCards'
+  ).innerHTML =
+
+    RANKING_KEYS.map(key => {
+
+      const top = getRankedPlayers(key)[0];
+
+      return `
+
+        <button class="record-card"
+          onclick="openRanking('${key}')">
+
+          <div class="record-icon">
+            ${metricIcon(METRICS[key].icon)}
+          </div>
+
+          <div class="record-label">
+            ${METRICS[key].label}
+          </div>
+
+          <div class="record-name">
+            ${top ? esc(top.name) : '—'}
+          </div>
+
+          <div class="record-value">
+            ${top
+              ? formatMetric(top[key], key)
+              : '—'}
+          </div>
+
+        </button>
+
+      `;
+
+    }).join('');
+
+}
+
+
+// ========================================
+// プレイヤー検索
+// ========================================
+
+function searchPlayers() {
+
+  if (!DATA) return;
+
+  const query = document
+    .getElementById('playerSearch')
+    .value.trim().toLowerCase();
+
+  const result = document.getElementById(
+    'searchResults'
+  );
+
+  if (!query) {
+
+    result.innerHTML =
+      '<p class="note">固定HNでプレイヤーを検索できます。</p>';
+
+    return;
+
+  }
+
+  const players = DATA.players.filter(p =>
+
+    p.name.toLowerCase().includes(query)
+
+  );
+
+  result.innerHTML = players.length
+
+    ? players.map(p => `
+
+      <div class="player-item"
+        onclick="openPlayer('${p.id}')">
+
+        ${avatar(p.name)}
+
+        <strong>${esc(p.name)}</strong>
+
+        <span class="participation">
+          ${p.appearances}大会参加
+        </span>
+
+      </div>
+
+    `).join('')
+
+    : '<div class="empty">該当するプレイヤーがいません。</div>';
+
+}
+
+
+// ========================================
+// ENTRY
+// ========================================
+
+function renderEntries() {
+
+  if (!DATA) return;
+
+  const query = document
+    .getElementById('entrySearch')
+    .value.trim().toLowerCase();
+
+  document.getElementById(
+    'entryInfo'
+  ).innerHTML = `
+
+    <div class="eyebrow">
+      Act.${esc(DATA.config.act)}
+    </div>
+
+    <div class="entry-number">
+
+      ${DATA.entryAvailable
+        ? DATA.entries.length +
+          '<small>名</small>'
+        : '準備中'}
+
+    </div>
+
+    <p class="note">
+
+      ${DATA.entryAvailable
+        ? '運営が確認したエントリー情報を掲載しています。'
+        : '現在、エントリー一覧は公開されていません。'}
+
+    </p>
+
+  `;
+
+  const entries = DATA.entries.filter(p =>
+
+    p.name.toLowerCase().includes(query)
+
+  );
+
+  document.getElementById(
+    'entryList'
+  ).innerHTML =
+
+    entries.length
+
+      ? entries.map(p => `
+
+        <div class="entry-item" ${p.playerId ? `style="cursor:pointer" onclick="openPlayer('${p.playerId}')"` : ''}>
+
+          ${stageMark(p)}
+
+          <strong>${esc(p.name)}</strong>
+
+        </div>
+
+      `).join('')
+
+      : '<div class="empty">表示対象のエントリー者はいません。</div>';
+
+}
+
+
+// ========================================
+// ランキング集計
+// ========================================
+
+// Ver.1.9.4 — 公開ランキングの表示条件（既存の集計・同順位の計算は維持）
+const RANKING_PUBLIC_LIMIT = 30;
+const RANKING_MIN_POINT_STAGE = 1; // 0:ビギナー、1:スーパー
+
+function getRankedPlayers(key, regulation = "", publishedOnly = false) {
+
+  if (!DATA) return [];
+
+  const list = (regulation ? DATA.players.map(p=>regulationStats(p,regulation)) : DATA.players)
+
+    .filter(p => {
+
+      // ポイントランキングは通算階級がスーパー以上の選手のみ。
+      // レギュレーション別の場合も通算階級で判定してから順位を付ける。
+      if (publishedOnly && key === 'points' &&
+          !(Number(p.stage) >= RANKING_MIN_POINT_STAGE)) {
+        return false;
+      }
+
+      if (
+        p[key] === null ||
+        p[key] === undefined
+      ) {
+        return false;
+      }
+
+      // TOP8回数が0回の選手は除外
+
+      if (
+        ['phase2Count','championships'].includes(key) &&
+        p[key] <= 0
+      ) {
+        return false;
+      }
+
+      // 勝率は通算30戦以上
+
+      if (
+        key === 'winRate' &&
+        p.matches < 30
+      ) {
+        return false;
+      }
+
+      // 勝敗不明の選手を除外
+
+      if (
+        key === 'wins' &&
+        p.knownRecords === 0
+      ) {
+        return false;
+      }
+
+      return p.appearances > 0;
+
+    })
+
+    .sort((a, b) =>
+
+      b[key] - a[key] ||
+
+      a.name.localeCompare(b.name, 'ja')
+
+    );
+
+  let position = 1;
+
+  const ranked = list.map((p, i) => {
+
+    if (
+      i > 0 &&
+      p[key] !== list[i - 1][key]
+    ) {
+
+      position = i + 1;
+
     }
 
-    testConnection();
-  </script>
+    return {
 
+      ...p,
+
+      rankingPosition: position
+
+    };
+
+  });
+
+  // 公開範囲は検索より先に確定。ポイント以外は上位30名まで。
+  // 同じ成績は同順位、30名の境界の同値は既存の固定HN順。
+  return publishedOnly && key !== 'points'
+    ? ranked.slice(0, RANKING_PUBLIC_LIMIT)
+    : ranked;
+
+}
+
+
+// ========================================
+// RANKING
+// ========================================
+
+function openRanking(key) {
+  document.getElementById("rankingReg").value="";
+
+  document.getElementById(
+    'rankingType'
+  ).value = key;
+
+  document.getElementById(
+    'rankingSearch'
+  ).value = '';
+
+  renderRanking();
+
+  showPage('ranking');
+
+}
+
+
+function renderRanking() {
+
+  if (!DATA) return;
+
+  const key = document.getElementById(
+    'rankingType'
+  ).value;
+
+  const query = document
+    .getElementById('rankingSearch')
+    .value.trim().toLowerCase();
+
+  const regulation = document.getElementById("rankingReg").value;
+  const players = getRankedPlayers(key,regulation,true)
+
+    .filter(p =>
+      p.name.toLowerCase().includes(query)
+    );
+
+  document.getElementById(
+    'rankingNote'
+  ).textContent = (key==='points'
+    ? 'スーパーステージ以上を掲載。 '
+    : '上位'+RANKING_PUBLIC_LIMIT+'名を掲載（同値は固定HN順）。 ')
+    + (regulation ? regulation+' の成績のみ集計。階級は通算成績に基づきます。 ' : '')
+    + (regulation && key==='winRate' ? '対象レギュレーションで30戦以上。' : (RANKING_NOTES[key] || ''));
+  document.getElementById('rankingGuide').hidden = key !== 'points';
+
+  document.getElementById(
+    'rankingTable'
+  ).innerHTML = `
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>順位</th>
+
+            <th>プレイヤー</th>
+
+            <th>${regulation ? ({points:"獲得ポイント",bestRate:"最高最終レート",winRate:"勝率",wins:"勝利数"}[key] || METRICS[key].label) : METRICS[key].label}</th>
+
+            
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          ${players.map(p => `
+
+            <tr class="clickable"
+              onclick="openPlayer('${p.id}')">
+
+              <td class="rank rank-${p.rankingPosition}">
+                ${p.rankingPosition}
+              </td>
+
+              <td>
+
+                <div class="player-name">
+
+                  ${stageMark(p)}
+
+                  ${esc(p.name)}
+
+                </div>
+
+              </td>
+
+              <td>
+
+                <strong>
+                  ${formatMetric(p[key], key)}
+                </strong>
+
+              </td>
+
+              
+
+            </tr>
+
+          `).join('')}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    ${players.length === 0
+      ? '<div class="empty">該当する掲載記録はありません。</div>'
+      : ''}
+
+  `;
+
+}
+
+
+// ========================================
+// ARCHIVE
+// ========================================
+
+function setupArchive() {
+
+  const select = document.getElementById(
+    'archiveAct'
+  );
+
+  const oldValue = select.value;
+
+  const acts = [...new Set(
+
+    DATA.events.map(e => e.act)
+
+      .concat(DATA.archive.map(r => r.act), DATA.phase2.map(r=>r.act))
+
+  )].sort((a, b) => b - a);
+
+  select.innerHTML = acts.map(act => `
+
+    <option value="${act}">
+      ${esc(eventLabel(act))}
+    </option>
+
+  `).join('');
+
+  if (acts.includes(Number(oldValue))) {
+
+    select.value = oldValue;
+
+  }
+
+}
+
+
+function recordValue(value) {
+
+  return value === null ||
+    value === undefined
+      ? '—'
+      : esc(value);
+
+}
+
+
+function renderArchive() {
+
+  if (!DATA) return;
+
+  const act = Number(
+
+    document.getElementById(
+      'archiveAct'
+    ).value
+
+  );
+
+  const query = document
+    .getElementById('archiveSearch')
+    .value.trim().toLowerCase();
+
+  const event = DATA.events.find(e=>e.act===act);
+  const details = eventDetails(event);
+  if(document.getElementById('archivePhase').value==='2'){
+    const rows=DATA.phase2.filter(r=>r.act===act && r.name.toLowerCase().includes(query));
+    document.getElementById('archiveInfo').innerHTML=esc(eventLabel(act))+' ／ PhaseⅡ 最終結果'+details;
+    document.getElementById('archiveTable').innerHTML=phaseTable(rows,true);return;
+  }
+  const allRows = DATA.archive.filter(
+    r => r.act === act
+  );
+
+  const rows = allRows.filter(r =>
+
+    r.name.toLowerCase().includes(query)
+
+  );
+
+  document.getElementById('archiveInfo').innerHTML = `
+    ${esc(eventLabel(act))} ／ 公開戦績 ${allRows.length}件
+    ${details}
+    ${allRows.some(r =>
+      r.wins === null ||
+      r.losses === null ||
+      r.draws === null
+    )
+      ? '<br>※ 一部の勝敗データが欠損しています。'
+      : ''}
+
+  `;
+
+  document.getElementById(
+    'archiveTable'
+  ).innerHTML = `
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>順位</th>
+
+            <th>エントリー名</th>
+
+            <th>最終レート</th>
+
+            <th>勝</th>
+
+            <th>負</th>
+
+            <th>分</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          ${rows.map(r => `
+
+            <tr class="clickable"
+              onclick="openPlayer('${r.playerId}')">
+
+              <td class="rank rank-${r.rank}">
+                ${r.rank}
+              </td>
+
+              <td>${esc(r.name)}</td>
+
+              <td>
+                ${formatMetric(r.rate, 'bestRate')}
+              </td>
+
+              <td>${recordValue(r.wins)}</td>
+
+              <td>${recordValue(r.losses)}</td>
+
+              <td>${recordValue(r.draws)}</td>
+
+            </tr>
+
+          `).join('')}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    ${rows.length === 0
+      ? '<div class="empty">対象データがありません。</div>'
+      : ''}
+
+  `;
+
+}
+
+
+// ========================================
+// レート推移グラフ
+// ========================================
+
+function rateChart(history) {
+
+  const records = history
+
+    .filter(r => r.rate !== null)
+
+    .slice()
+
+    .sort((a, b) => a.act - b.act);
+
+  if (records.length === 0) {
+
+    return '<div class="empty">レートデータがありません。</div>';
+
+  }
+
+  const width = Math.max(
+    640,
+    records.length * 48 + 90
+  );
+
+  const height = 280;
+
+  const left = 55;
+  const right = 35;
+  const top = 35;
+  const bottom = 230;
+
+  const rates = records.map(r => r.rate);
+
+  const min = Math.floor(
+    Math.min(...rates, 1500) / 50
+  ) * 50 - 50;
+
+  const max = Math.ceil(
+    Math.max(...rates, 1500) / 50
+  ) * 50 + 50;
+
+  const chartWidth = width - left - right;
+
+  const chartHeight = bottom - top;
+
+  const x = i =>
+
+    records.length === 1
+
+      ? left + chartWidth / 2
+
+      : left +
+        i / (records.length - 1) *
+        chartWidth;
+
+  const y = rate =>
+
+    bottom -
+    (rate - min) / (max - min) *
+    chartHeight;
+
+  const points = records.map(
+    (r, i) => `${x(i)},${y(r.rate)}`
+  );
+
+  const step = Math.max(
+    50,
+    Math.ceil((max - min) / 300) * 50
+  );
+
+  let grid = '';
+
+  for (
+    let rate = min;
+    rate <= max;
+    rate += step
+  ) {
+
+    grid += `
+
+      <line
+        x1="${left}"
+        x2="${width - right}"
+        y1="${y(rate)}"
+        y2="${y(rate)}"
+        stroke="#443b50"
+        stroke-dasharray="3 4"/>
+
+      <text
+        x="${left - 10}"
+        y="${y(rate) + 4}"
+        text-anchor="end"
+        class="chart-label">
+
+        ${rate}
+
+      </text>
+
+    `;
+
+  }
+
+  return `
+
+    <div class="chart-wrap">
+
+      <svg
+        viewBox="0 0 ${width} ${height}"
+        role="img"
+        aria-label="大会別最終レート推移">
+
+        ${grid}
+
+        <line
+          x1="${left}"
+          x2="${width - right}"
+          y1="${y(1500)}"
+          y2="${y(1500)}"
+          stroke="#85759f"
+          stroke-dasharray="6 4"/>
+
+        ${records.length > 1
+          ? `<polygon
+              points="${points.join(' ')}
+              ${x(records.length - 1)},${bottom}
+              ${x(0)},${bottom}"
+              fill="#c5b6e5"
+              opacity="0.07"/>`
+          : ''}
+
+        <polyline
+          points="${points.join(' ')}"
+          fill="none"
+          stroke="#c5b6e5"
+          stroke-width="2.5"
+          stroke-linejoin="round"/>
+
+        ${records.map((r, i) => `
+
+          <circle
+            cx="${x(i)}"
+            cy="${y(r.rate)}"
+            r="4.5"
+            fill="#c5b6e5"
+            stroke="#252030"
+            stroke-width="1.5">
+
+            <title>
+              Act.${r.act}：${r.rate.toFixed(2)}
+            </title>
+
+          </circle>
+
+          ${records.length <= 8
+            ? `<text
+                x="${x(i)}"
+                y="${y(r.rate) - 12}"
+                text-anchor="middle"
+                class="chart-value">
+
+                ${r.rate.toFixed(2)}
+
+              </text>`
+            : ''}
+
+          <text
+            x="${x(i)}"
+            y="${bottom + 23}"
+            text-anchor="middle"
+            class="chart-label">
+
+            #${r.act}
+
+          </text>
+
+        `).join('')}
+
+      </svg>
+
+    </div>
+
+    <p class="note">
+      各大会終了時点のレートを表示しています。
+    </p>
+
+  `;
+
+}
+
+
+// ========================================
+// 個人戦績
+// ========================================
+
+function openPlayer(id) {
+
+  if (!DATA) return;
+
+  if (currentPage !== 'player') {
+
+    previousPage = currentPage;
+
+  }
+
+  selectedPlayer = DATA.idAliases?.[id] || id;
+
+  renderPlayer(selectedPlayer);
+
+  showPage('player');
+
+}
+
+
+function renderPlayer(id) {
+  id=DATA.idAliases?.[id] || id;
+  selectedPlayer=id;
+
+  const p = DATA.players.find(
+    p => p.id === id
+  );
+
+  if (!p) {
+
+    document.getElementById(
+      'playerProfile'
+    ).innerHTML =
+      '<div class="empty">公開されていないプレイヤーです。</div>';
+
+    return;
+
+  }
+
+  const oldRivals=document.getElementById('playerRivals');
+  const expandedRivals=oldRivals&&oldRivals.dataset.owner===p.id
+    ? Array.from(oldRivals.querySelectorAll('.rival-row[open]'),r=>r.dataset.rival) : [];
+
+  document.getElementById(
+    'playerProfile'
+  ).innerHTML = `
+
+    <div class="panel">
+
+      <div class="profile-header">
+
+        ${stageMark(p,true)}
+
+        <div>
+
+          <div class="eyebrow">
+            PLAYER PROFILE
+          </div>
+
+          <div class="profile-name">
+            ${esc(p.name)}
+          </div>
+
+        </div>
+
+      </div>
+
+      ${pointPanel(p)}<button class="guide-link" onclick="openGuide('stage')">階級について ⓘ</button>
+      ${sharePanel(p)}<button class="guide-link" onclick="openH2H('${p.id}')">MATCH UP →</button>
+      ${achievementPanel(p)}
+      <div id="playerTitles" hidden></div><h2 class="section-title phase-heading">CAREER RECORDS<small>通算戦績</small></h2>
+      <div class="profile-stats">
+
+        ${stat(
+          '大会参加',
+          p.appearances + '回'
+        )}
+
+        ${stat(
+          'PhaseⅠ最高順位',
+          p.bestRank === null
+            ? '—'
+            : p.bestRank + '位'
+        )}
+
+        ${stat(
+          'PhaseⅡ出場数',
+          p.phase2Count + '回'
+        )}
+
+        ${stat(
+          '最高最終レート',
+          formatMetric(p.bestRate, 'bestRate')
+        )}
+
+        
+
+        
+
+        ${stat(
+          '通算勝利',
+          p.knownRecords
+            ? p.wins + '勝'
+            : '—'
+        )}
+
+${stat(
+          '通算対戦数',
+          p.knownRecords
+            ? p.matches + '戦'
+            : '—'
+        )}
+
+      </div>
+
+      <p class="note">
+
+        勝敗集計対象：${p.knownRecords}大会
+
+        ／ 引き分け：${p.knownRecords
+          ? p.draws + '回'
+          : '—'}
+
+
+
+      </p>
+
+    </div>
+
+    ${recentResults(p)}
+    <div id="playerRivals" data-owner="${p.id}" hidden></div>
+    <h2 class="section-title phase-heading">PhaseⅠ</h2>
+    ${regulationProfile(p)}
+    <h2 class="section-title">
+
+      RATE HISTORY
+
+      <small>最終レート推移</small>
+
+    </h2>
+
+    <div class="panel">
+
+      ${rateChart(p.history)}
+
+    </div>
+
+    <h2 class="section-title">
+
+      TOURNAMENT HISTORY
+
+      <small>大会参加履歴</small>
+
+    </h2>
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>大会</th>
+
+            <th>使用HN</th>
+
+            <th>順位</th>
+
+            <th>最終レート</th>
+
+            <th>勝</th>
+
+            <th>負</th>
+
+            <th>分</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          ${p.history.map((r,i) => `
+
+            <tr ${i>=5?'hidden data-history-extra':''}>
+
+              <td>Act.${r.act}</td>
+
+              <td>${esc(r.name)}</td>
+
+              <td class="rank">
+                ${r.rank}位
+              </td>
+
+              <td>
+                ${formatMetric(r.rate, 'bestRate')}
+              </td>
+
+              <td>${recordValue(r.wins)}</td>
+
+              <td>${recordValue(r.losses)}</td>
+
+              <td>${recordValue(r.draws)}</td>
+
+            </tr>
+
+          `).join('')}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    ${p.history.length>5?`<button class="back-button" aria-expanded="false" onclick="toggleTournamentHistory(this)">すべての大会履歴を表示（残り${p.history.length-5}件）</button>`:''}
+    ${extraProfile(p)}
+    <button class="back-button" onclick="showPage(previousPage)">← 戻る</button>
+  `;
+  loadPlayerTitles(p);
+  loadPlayerRivals(p,expandedRivals);
+}
+
+
+// ========================================
+// フッター
+// ========================================
+
+function renderFooter() {
+
+  const links = [
+
+    ['YouTube', DATA.config.channel],
+
+    ['X', DATA.config.x],
+
+    ['Discord', DATA.config.discord]
+
+  ];
+
+  document.getElementById(
+    'socialLinks'
+  ).innerHTML =
+
+    links.map(([name, url]) => {
+
+      const href = safeUrl(url);
+
+      return href
+
+        ? `<a href="${href}"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            ${name}
+
+          </a>`
+
+        : '';
+
+    }).join('');
+
+}
+
+
+// ========================================
+// 初回読み込み
+// ========================================
+
+
+function regulations(){return [...new Set(DATA.events.map(e=>String(e.regulation||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));}
+function setupRegulations(){const el=document.getElementById('rankingReg'),old=el.value;el.innerHTML='<option value="">通算</option>'+regulations().map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');if([...el.options].some(o=>o.value===old))el.value=old;}
+function regulationStats(p,reg){const acts=new Set(DATA.events.filter(e=>String(e.regulation||'').trim()===reg).map(e=>e.act));const history=p.history.filter(r=>acts.has(r.act)),phase2=p.phase2History.filter(r=>acts.has(r.act));const known=history.filter(r=>[r.wins,r.losses,r.draws].every(v=>v!==null&&Number.isFinite(v)));const wins=known.reduce((n,r)=>n+r.wins,0),matches=known.reduce((n,r)=>n+r.wins+r.losses+r.draws,0),rates=history.map(r=>r.rate).filter(v=>v!==null&&Number.isFinite(v));return {...p,appearances:history.length,knownRecords:known.length,wins,matches,winRate:matches?wins/matches*100:null,bestRate:rates.length?Math.max(...rates):null,phase2Count:phase2.length,championships:phase2.filter(r=>r.rank===1).length,points:history.reduce((n,r)=>n+(r.wins||0)*DATA.pointRules.winPoint,0)+phase2.reduce((n,r)=>n+r.points,0)};}
+function regulationProfile(p){const rows=regulations().map(r=>({reg:r,...regulationStats(p,r)})).filter(r=>r.appearances||r.phase2Count);return `<h2 class="section-title">REGULATION RECORDS<small>レギュレーション別戦績</small></h2>${rows.length?`<div class="table-wrap"><table><thead><tr><th>ルール</th><th>参加</th><th>勝利数</th><th>最高レート</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.reg)}</td><td>${r.appearances}回</td><td>${r.knownRecords?r.wins+'勝':'—'}</td><td>${formatMetric(r.bestRate,'bestRate')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="note">対象記録がありません。</div>'}`;}
+function ordinal(n){return n+([11,12,13].includes(n%100)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));}
+function toggleTournamentHistory(btn){const open=btn.getAttribute('aria-expanded')!=='true';const rows=document.querySelectorAll('[data-history-extra]');rows.forEach(r=>r.hidden=!open);btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'大会履歴を折りたたむ':`すべての大会履歴を表示（残り${rows.length}件）`;}
+function recentResults(p){const score=a=>{const q=p.phase2History.find(r=>r.act===a),r=p.history.find(r=>r.act===a);return q?q.rank:100+(r?r.rank:99999);};const acts=[...new Set([...p.history,...p.phase2History].map(r=>r.act))].sort((a,b)=>score(a)-score(b)||b-a).slice(0,5);return `<h2 class="section-title">BEST RESULTS<small>過去の好成績</small></h2><div class="recent-grid">${acts.map(a=>{const q=p.phase2History.find(r=>r.act===a),r=p.history.find(r=>r.act===a),label=q?({1:'WINNER',2:'2nd',3:'BEST4',5:'BEST8'}[q.rank]):ordinal(r.rank),color=q?({1:'#e6c66d',2:'#c4c9d3',3:'#cd9c76',5:'#a28ac9'}[q.rank]):'#bcb2cc';return `<div class="recent-card" style="${q?'border-color:'+color+';background:'+({1:'#393023',2:'#30323c',3:'#362a28',5:'#30263e'}[q.rank]):''}"><div class="note">${actLabel(a)}</div><strong style="color:${color}">${label}</strong><div class="note">${q?'PhaseⅡ':'PhaseⅠ'}</div></div>`;}).join('')}</div>${acts.length?'':'<div class="note">大会記録がありません。</div>'}`;}
+function renderNews(){const rows=DATA.news||[];document.getElementById('newsSection').hidden=!rows.length;document.getElementById('newsList').innerHTML=rows.map(r=>`<div class="news-item"><div class="note">${esc(r.date)}</div><strong>${esc(r.title)}</strong><div style="white-space:pre-wrap">${esc(r.body)}</div>${safeUrl(r.url)?`<a href="${safeUrl(r.url)}" target="_blank" rel="noopener noreferrer">詳細を見る →</a>`:''}</div>`).join('');}
+
+function playerShareUrl(p){try{const u=new URL(DATA.siteUrl);if(u.protocol!=='https:')return '';u.searchParams.set('player',p.id);return u.href;}catch(e){return '';}}
+function sharePanel(p){const url=playerShareUrl(p);if(!url)return '<div class="share-row"><button id="savePlayerCard" onclick="savePlayerCard()">プレイヤーカードを作成</button></div>';const message=['POKE STAGE CUP 通算戦績',p.name,DATA.stages[p.stage].name+'｜'+p.points+'pt','大会参加：'+p.appearances+'回','PhaseⅡ出場：'+p.phase2Count+'回','優勝：'+p.championships+'回'].join('\n');const x='https://twitter.com/intent/tweet?text='+encodeURIComponent(message)+'&url='+encodeURIComponent(url)+'&hashtags='+encodeURIComponent('PSカップ');return `<div class="share-row"><button id="savePlayerCard" onclick="savePlayerCard()">プレイヤーカードを作成</button><a href="${esc(x)}" target="_blank" rel="noopener noreferrer">Xでシェア</a></div>`;}
+function badgeDefinitions(p={}){return [
+ ['trophy','CHAMPION','優勝回数',p.championships||0,[1,2,3],'回'],
+ ['medal','PHASE Ⅱ','PhaseⅡ出場回数',p.phase2Count||0,[1,3,6],'回'],
+ ['gem','ELITE','最終レート1570以上を達成',(p.history||[]).filter(r=>r.rate!==null&&r.rate>=1570).length,[1,3,6],'回'],
+ ['swords','FIGHTER','PhaseⅠ通算勝利数',p.wins||0,[25,50,100],'勝'],
+ ['users','VETERAN','大会参加回数',p.appearances||0,[5,10,15],'回'],
+ ['video','ON STAGE','配信卓勝利数',p.streamWins||0,[1,3,6],'勝']];}
+const gradeNames=['BRONZE','SILVER','GOLD'],gradeColors=['#bd8965','#bec8d5','#e6c36d'];
+function badgeCard(b,g){return `<div class="achievement graded" style="--grade:${gradeColors[g]}"><span class="medal-ring">${metricIcon(b[0])}</span><strong>${b[1]}</strong><small>${gradeNames[g]}</small></div>`;}
+function achievementPanel(p){const cards=badgeDefinitions(p).map(b=>{const g=b[4].reduce((n,v,i)=>b[3]>=v?i:n,-1);return g<0?'':badgeCard(b,g);}).filter(Boolean);return `<h2 class="section-title">ACHIEVEMENTS<small>実績バッジ</small></h2><button class="guide-link" onclick="openGuide('badges')">獲得条件を見る →</button>${cards.length?`<div class="badge-grid">${cards.join('')}</div>`:'<div class="note">獲得済みの実績バッジはまだありません。</div>'}`;}
+function badgeGuide(){return `<div class="table-wrap"><table><thead><tr><th>バッジ</th>${gradeNames.map((n,i)=>`<th style="color:${gradeColors[i]}">${n}</th>`).join('')}</tr></thead><tbody>${badgeDefinitions().map(b=>`<tr><td>${b[1]}<div class="note">${b[2]}</div></td>${b[4].map((v,i)=>`<td style="color:${gradeColors[i]}">${v}${b[5]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+const TITLE_CACHE=new Map(), TITLE_PENDING=new Map();
+function paintTitles(el,rows){if(!el||!el.isConnected||!rows.length)return;el.innerHTML=`<h2 class="section-title">TITLE<small>称号</small></h2><div class="title-grid">${rows.map(r=>`<div class="title-card" title="${esc([r.name,r.event,r.date].filter(Boolean).join(' / '))}"><div class="title-art">${validArtwork(r.image)?`<img src="${esc(r.image)}" alt="${esc(r.name)}">`:`<span>—</span>`}</div><strong class="title-name">${esc(r.event||r.name)}</strong></div>`).join('')}</div>`;el.hidden=false;}
+function loadPlayerTitles(p){
+  const el=document.getElementById('playerTitles');if(!el||!p.titleCount)return;
+  const revision=DATA.revision,key=revision+':'+p.id;
+  const hit=TITLE_CACHE.get(key);if(hit&&Date.now()-hit.time<60000){paintTitles(el,hit.rows);return;}
+  paintTitles(el,p.titles||[]);
+  if(!TITLE_PENDING.has(key)){
+    const promise=new Promise((resolve,reject)=>pscRpc().withSuccessHandler(resolve).withFailureHandler(reject).getPlayerTitles(p.id));
+    TITLE_PENDING.set(key,promise);promise.then(()=>TITLE_PENDING.delete(key),()=>TITLE_PENDING.delete(key));
+  }
+  TITLE_PENDING.get(key).then(rows=>{if(DATA.revision!==revision||!Array.isArray(rows))return;TITLE_CACHE.set(key,{time:Date.now(),rows});if(el.isConnected){if(rows.length)paintTitles(el,rows);else{el.hidden=true;el.innerHTML='';}}}).catch(console.error);
+}
+
+let guideReturn='home';
+function openGuide(section){if(!DATA)return;if(currentPage!=='guide')guideReturn=currentPage;renderGuide();showPage('guide');jumpGuide(section);}
+function closeGuide(){showPage(guideReturn);}
+function jumpGuide(section){const el=document.getElementById('guide-'+section);if(el)el.scrollIntoView({block:'start'});}
+function renderGuide(){if(!DATA)return;const rules=DATA.pointRules;document.getElementById('guideContent').innerHTML=`<div id="guide-stage" class="panel guide-section"><h2>STAGE SYSTEM</h2><p>大会で獲得した累計ポイントに応じて階級が昇格します。</p>${DATA.stages.map((s,i)=>`<div class="guide-stage">${stageMark({stage:i},true)}<div><strong>${esc(s.name)}</strong><div class="note">${s.min.toLocaleString()} pt ～</div></div></div>`).reverse().join('')}</div><div id="guide-points" class="panel guide-section"><h2>POINT SYSTEM</h2><p>PhaseⅠとPhaseⅡのポイントを合算します。ポイントは大会ごとに累積し、原則として減少しません。</p><div class="table-wrap"><table><thead><tr><th>獲得条件</th><th>ポイント</th></tr></thead><tbody>${[['PhaseⅠ 1勝ごと',rules.winPoint],['PhaseⅡ 優勝',rules.phase2[1]],['PhaseⅡ 準優勝',rules.phase2[2]],['PhaseⅡ BEST4',rules.phase2[3]],['PhaseⅡ BEST8',rules.phase2[5]]].map(([n,v])=>`<tr><td>${n}</td><td>${v.toLocaleString()} pt</td></tr>`).join('')}</tbody></table></div><p class="note">PhaseⅡは最終順位に対応するポイントのみ付与します。</p></div><div id="guide-badges" class="panel guide-section"><h2>ACHIEVEMENTS</h2><p>階級とは別に、条件を達成した実績バッジを獲得できます。</p>${badgeGuide()}</div><div id="guide-titles" class="panel guide-section"><h2>称号（TITLE）</h2><p>大会での優勝など、特別な功績を称えて付与される称号です。</p><p>獲得した称号は、プレイヤー詳細ページに表示されます。</p></div>`;}
+function renderAttendance(){const rows=DATA.attendance||[],el=document.getElementById('attendanceChart');if(!rows.length){el.textContent='大会記録がありません。';return;}const w=Math.max(300,rows.length*42+40),max=Math.max(1,...rows.map(r=>r.count));el.innerHTML=`<svg viewBox="0 0 ${w} 180" style="width:${w}px" role="img" aria-label="大会別参加人数">${rows.map((r,i)=>{const x=20+i*42,b=r.count/max*120;return `<rect x="${x}" y="${145-b}" width="28" height="${b}" rx="3" fill="#9278c4"/><text x="${x+14}" y="${140-b}" text-anchor="middle" fill="#f6f4fa" font-size="11">${r.count}</text><text x="${x+14}" y="162" text-anchor="middle" fill="#a39aaf" font-size="10">${r.act}</text>`;}).join('')}<text x="${w/2}" y="177" text-anchor="middle" fill="#a39aaf" font-size="10">Act.</text></svg>`;}
+
+
+
+let h2hReturn='home',h2Rows=null,h2Token=0,h2OpponentToken=0,h2Opponents=[];
+function h2Options(n,preferred){const q=document.getElementById('h2q'+n).value.trim().toLowerCase(),el=document.getElementById('h2p'+n),old=preferred||el.value,reg=document.getElementById('h2reg').value;const count=id=>{const o=h2Opponents.find(v=>v.id===id);return o?(reg?(o.regs.find(v=>v.reg===reg)||{}).count||0:o.count):0;};const players=DATA.players.filter(p=>(n===1||count(p.id)>0)&&(p.id===old||p.name.toLowerCase().includes(q))).slice().sort((a,b)=>(n===2?count(b.id)-count(a.id):0)||a.name.localeCompare(b.name,'ja'));el.innerHTML='<option value="">選手を選択</option>'+players.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${n===2?'（'+count(p.id)+'戦）':''}</option>`).join('');el.value=players.some(p=>p.id===old)?old:'';}
+function openH2H(id='',opponent=''){if(!DATA)return;if(currentPage==='h2h'&&!id)return;if(currentPage!=='h2h')h2hReturn=currentPage;document.getElementById('h2q1').value='';document.getElementById('h2p1').value='';h2Options(1,id);showPage('h2h');h2FirstChanged(opponent);}
+function h2Changed(){h2Token++;h2Rows=null;document.getElementById('h2result').textContent='対戦相手を選択してください。';}
+function h2FirstChanged(preferred='',preferredReg=''){h2Changed();const token=++h2OpponentToken,a=document.getElementById('h2p1').value,el=document.getElementById('h2result'),p2=document.getElementById('h2p2'),q2=document.getElementById('h2q2'),reg=document.getElementById('h2reg');h2Opponents=[];q2.value='';p2.value='';h2Options(2);p2.disabled=q2.disabled=reg.disabled=true;reg.innerHTML='<option value="">ALL REGULATIONS</option>';if(!a){el.textContent='PLAYER 1を選択してください。';return;}el.textContent='対戦相手を読み込んでいます...';pscRpc().withSuccessHandler(r=>{if(token!==h2OpponentToken)return;if(!r||r.error){el.textContent=r&&r.error||'取得できませんでした。';return;}h2Opponents=r.opponents;const regs=[...new Set(h2Opponents.flatMap(o=>o.regs.map(v=>v.reg)).filter(Boolean))].sort();reg.innerHTML='<option value="">ALL REGULATIONS</option>'+regs.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');p2.disabled=q2.disabled=reg.disabled=false;if(regs.includes(preferredReg))reg.value=preferredReg;h2Options(2,preferred);if(p2.value&&preferred){h2Search();}else el.textContent=h2Opponents.length?'対戦相手を選択してください。':'公開されている対戦相手がいません。';}).withFailureHandler(()=>{if(token===h2OpponentToken)el.textContent='取得できませんでした。PLAYER 1を選び直してください。';}).getMatchOpponents(a);}
+function h2RegChanged(){h2Options(2);if(document.getElementById('h2p2').value){if(h2Rows)h2Render();else h2Search();}else h2Changed();}
+function h2Search(){const a=document.getElementById('h2p1').value,b=document.getElementById('h2p2').value;h2Changed();const token=h2Token,el=document.getElementById('h2result');if(!a||!b||a===b)return;el.textContent='対戦記録を読み込んでいます...';pscRpc().withSuccessHandler(r=>{if(token!==h2Token)return;if(!r||r.error){el.textContent=r&&r.error||'取得できませんでした。';return;}h2Rows=r.matches;h2Render();}).withFailureHandler(()=>{if(token===h2Token)el.textContent='取得できませんでした。再度お試しください。';}).getHeadToHead(a,b);}
+function h2Render(){if(!h2Rows)return;const a=DATA.players.find(p=>p.id===document.getElementById('h2p1').value),b=DATA.players.find(p=>p.id===document.getElementById('h2p2').value);if(!a||!b){h2Changed();return;}const reg=document.getElementById('h2reg').value,rows=h2Rows.filter(m=>!reg||m.reg===reg),n=rows.length,w1=rows.filter(m=>m.winner===1).length,w2=rows.filter(m=>m.winner===2).length,d=n-w1-w2,pct=v=>n?v/n*100:0;document.getElementById('h2result').innerHTML=`<div class="panel" style="margin-top:16px"><div class="note" style="text-align:center">TOTAL MATCHES — ${n}戦</div><div class="h2h-score"><div style="color:#bba5f4">${esc(a.name)}<strong>${w1}</strong>${pct(w1).toFixed(1)}%</div><div>DRAW<strong>${d}</strong></div><div style="color:#8caddf">${esc(b.name)}<strong>${w2}</strong>${pct(w2).toFixed(1)}%</div></div><div class="h2h-bar"><span style="width:${pct(w1)}%;background:#bba5f4"></span><span style="width:${pct(d)}%;background:#625c6d"></span><span style="width:${pct(w2)}%;background:#8caddf"></span></div><div class="note">PhaseⅠの対戦ログのみ。勝利割合は引き分けを含む全対戦数が分母です。</div></div><h2 class="section-title">MATCH HISTORY<small>対戦履歴</small></h2>${n?`<div class="table-wrap"><table><thead><tr><th>大会</th><th>Reg.</th><th>日時</th><th>勝者</th></tr></thead><tbody>${rows.map(m=>`<tr><td>${actLabel(m.act)}</td><td>${esc(m.reg||'—')}</td><td>${esc(m.time)}</td><td style="color:${m.winner===1?'#bba5f4':m.winner===2?'#8caddf':'inherit'}">${esc(m.winner===1?a.name:m.winner===2?b.name:'DRAW')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">対象の対戦記録がありません。</div>'}`;}
+
+// Ver.1.9.2: RIVALS。公開済み・集計済みのデータのみ遅延取得。
+// 初回HOME読み込みには追加のRPCを発生させない。
+const RIVAL_CACHE=new Map(), RIVAL_PENDING=new Map();
+function rivalRowsMarkup(player, rows) {
+  const players=new Map(DATA.players.map(p=>[p.id,p]));
+  const visible=rows.filter(r=>r&&r.id!==player.id&&/^p[A-Za-z0-9_-]{22}$/.test(r.id)&&players.has(r.id)&&Number.isSafeInteger(r.count)&&r.count>=2).slice(0,5);
+  if(!visible.length)return '';
+  const max=Math.max(...visible.map(r=>r.count));
+  return `<h2 class="section-title">RIVALS<small>PhaseⅠ 対戦回数の多いプレイヤー（2戦以上）</small></h2>
+    <div class="rival-list">${visible.map((r,i)=>{
+      const opponent=players.get(r.id);
+      const w=r.wins,l=r.losses,d=r.draws,n=r.count;
+      if(![w,l,d].every(v=>Number.isSafeInteger(v)&&v>=0)||w+l+d!==n)return '';
+      const streams=Array.isArray(r.streams)?r.streams:[];
+      const streamMarkup=s=>{
+        const url=safeUrl(s.youtube), winner=s.winner===1?player.name:s.winner===2?opponent.name:'';
+        return `<div class="rival-stream">
+          <div><strong>${actLabel(s.act)} / Phase${esc(s.phase)}</strong>${s.round?` <span class="rival-stream-round">${esc(s.round)}</span>`:''}${winner?`<div class="rival-stream-winner">勝者：${esc(winner)}</div>`:''}</div>
+          ${url?`<a href="${url}" target="_blank" rel="noopener noreferrer">▶ 配信を見る</a>`:''}
+        </div>`;
+      };
+      return `<details class="rival-row" data-rival="${r.id}">
+        <summary class="rival-summary">
+          <span class="rival-rank rival-rank-${i+1}">${i+1}</span>
+          ${stageMark(opponent)}
+          <span class="rival-name-group"><strong class="rival-name">${esc(opponent.name)}</strong><span class="rival-count-track"><span style="width:${100*n/max}%"></span></span></span>
+          <strong class="rival-count">${n}<small>戦</small></strong>
+          <span aria-hidden="true" class="rival-chevron">⌄</span>
+        </summary>
+        <div class="rival-expanded">
+          <div class="rival-label">PhaseⅠ 対戦成績</div>
+          <div class="rival-score">
+            <div class="rival-score-self"><span>${esc(player.name)}</span><strong>${w}</strong><small>勝利</small></div>
+            <div><span>引き分け</span><strong>${d}</strong></div>
+            <div class="rival-score-other"><span>${esc(opponent.name)}</span><strong>${l}</strong><small>勝利</small></div>
+          </div>
+          <div class="rival-result-bar" role="img" aria-label="${w}勝、${l}敗、${d}分">
+            <span style="flex:${w};background:#bba5f4"></span>
+            <span style="flex:${d};background:#655e70"></span>
+            <span style="flex:${l};background:#8caddf"></span>
+          </div>
+          ${streams.length?`<div class="rival-streams"><div class="rival-label">STREAM MATCHES<small>過去の配信卓（PhaseⅠ・Ⅱ）</small></div>
+            ${streams.slice(0,5).map(streamMarkup).join('')}
+            ${streams.length>5?`<details class="stream-more"><summary>残り${streams.length-5}件を表示する</summary>${streams.slice(5).map(streamMarkup).join('')}</details>`:''}
+          </div>`:''}
+          <button type="button" class="rival-full-match" onclick="openH2H('${player.id}','${r.id}')">全対戦履歴を見る →</button>
+        </div>
+      </details>`;
+    }).join('')}</div>`;
+}
+function paintPlayerRivals(el,player,rows,expandedIds=[]){
+  if(!el||!el.isConnected||selectedPlayer!==player.id)return;
+  const markup=rivalRowsMarkup(player,rows);
+  el.innerHTML=markup;el.hidden=!markup;
+  if(markup&&expandedIds.length)el.querySelectorAll('.rival-row').forEach(row=>{row.open=expandedIds.includes(row.dataset.rival);});
+}
+function loadPlayerRivals(player,expandedIds=[]){
+  const el=document.getElementById('playerRivals');
+  if(!el||!player.appearances)return;
+  const revision=DATA.revision,key=revision+':'+player.id;
+  const hit=RIVAL_CACHE.get(key);
+  if(hit&&Date.now()-hit.time<120000){paintPlayerRivals(el,player,hit.rows,expandedIds);return;}
+  if(!RIVAL_PENDING.has(key)){
+    const promise=new Promise((resolve,reject)=>pscRpc().withSuccessHandler(resolve).withFailureHandler(reject).getPlayerRivals(player.id));
+    RIVAL_PENDING.set(key,promise);
+    promise.then(()=>RIVAL_PENDING.delete(key),()=>RIVAL_PENDING.delete(key));
+  }
+  RIVAL_PENDING.get(key).then(result=>{
+    if(!DATA||DATA.revision!==revision||!el.isConnected||selectedPlayer!==player.id)return;
+    if(!result||result.error||!Array.isArray(result.rows))throw Error('RIVALS');
+    RIVAL_CACHE.set(key,{time:Date.now(),rows:result.rows});
+    paintPlayerRivals(el,player,result.rows,expandedIds);
+  }).catch(()=>{
+    if(!DATA||DATA.revision!==revision||!el.isConnected||selectedPlayer!==player.id)return;
+    el.hidden=false;
+    el.innerHTML='<h2 class="section-title">RIVALS<small>対戦回数の多いプレイヤー</small></h2><div class="note">データを取得できませんでした。 <button type="button" class="guide-link" onclick="retryPlayerRivals()">再取得</button></div>';
+  });
+}
+function retryPlayerRivals(){
+  const p=DATA&&DATA.players.find(v=>v.id===selectedPlayer);
+  if(!p)return;
+  const el=document.getElementById('playerRivals');
+  if(el)el.hidden=true;
+  loadPlayerRivals(p);
+}
+
+// 選択中のナビボタンが画面外にある場合、そのバーだけ横に動かす。
+function revealActiveNav(){
+  const nav=document.querySelector('nav'), tab=nav&&nav.querySelector('button.active');
+  if(!nav||!tab||nav.scrollWidth<=nav.clientWidth)return;
+  const outer=nav.getBoundingClientRect(), inner=tab.getBoundingClientRect();
+  let offset=0;
+  if(inner.left<outer.left+8)offset=inner.left-outer.left-8;
+  else if(inner.right>outer.right-8)offset=inner.right-outer.right+8;
+  if(offset)nav.scrollTo({left:nav.scrollLeft+offset,behavior:'auto'});
+}
+
+// Ver.1.9.1: CHAMPIONS. Team data and artwork are fetched only for visible cards.
+const championState = {
+  limit:5, regulation:'', signature:'', generation:0, openedAt:0,
+  teams:new Map(), teamPending:new Set(), teamFailed:new Set(),
+  images:new Map(), imagePending:new Set(), imageFailed:new Set(), imageBusy:0
+};
+function championWinners(){
+  if(!DATA)return [];
+  const players=new Map(DATA.players.map(p=>[p.id,p]));
+  const events=new Map(DATA.events.map(e=>[e.act,e]));
+  return DATA.phase2.filter(r=>r.rank===1&&players.has(r.playerId)&&/^p[A-Za-z0-9_-]{22}$/.test(r.playerId))
+    .map(r=>({...r,player:players.get(r.playerId),event:events.get(r.act)||{}}))
+    .sort((a,b)=>b.act-a.act);
+}
+function championReset(){
+  championState.generation++;
+  championState.teams.clear();championState.teamPending.clear();championState.teamFailed.clear();
+  championState.images.clear();championState.imagePending.clear();championState.imageFailed.clear();
+  championState.imageBusy=0;
+  championState.openedAt=Date.now();
+}
+function championSyncData(){
+  const signature=JSON.stringify(championWinners().map(r=>[r.act,r.playerId]));
+  if(championState.signature!==signature){
+    championState.signature=signature;
+    championReset();
+  }
+  if(currentPage==='championsPage')renderChampions();
+}
+function championRows(){
+  return championWinners().filter(r=>!championState.regulation||String(r.event.regulation||'').trim()===championState.regulation);
+}
+function championVisible(){return championRows().slice(0,championState.limit);}
+function championRegChanged(){
+  championState.regulation=document.getElementById('championReg').value;
+  championState.limit=5;
+  renderChampions();
+}
+function championMore(){
+  championState.limit+=5;
+  renderChampions();
+}
+function championRetry(){
+  championState.teamFailed.clear();
+  championState.imageFailed.forEach(key=>championState.images.delete(key));
+  championState.imageFailed.clear();
+  renderChampions();
+}
+function renderChampions(){
+  if(!DATA||currentPage!=='championsPage')return;
+  const regs=[...new Set(championWinners().map(r=>String(r.event.regulation||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));
+  const select=document.getElementById('championReg');
+  if(championState.regulation&&!regs.includes(championState.regulation))championState.regulation='';
+  select.innerHTML='<option value="">すべてのレギュレーション</option>'+regs.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');
+  select.value=championState.regulation;
+  const all=championRows(), visible=all.slice(0,championState.limit);
+  document.getElementById('championList').innerHTML=visible.length?visible.map(r=>{
+    const url=safeUrl(r.event.phase2Youtube), reg=String(r.event.regulation||'').trim();
+    return `<article class="champion-history-card">
+      <div class="champion-event"><strong>${actLabel(r.act)}</strong>${reg?`<span>${esc(reg)}</span>`:''}</div>
+      <button type="button" class="champion-winner" onclick="openPlayer('${r.playerId}')" aria-label="${esc(r.player.name)}の個人戦績を見る">${esc(r.player.name)}<span aria-hidden="true"> ›</span></button>
+      <div class="champion-team-label">使用パーティ</div>
+      <div class="champion-team" data-champion-act="${r.act}" data-champion-player="${r.playerId}"></div>
+      ${url?`<a class="champion-archive" href="${url}" target="_blank" rel="noopener noreferrer">▶　PhaseⅡ アーカイブを見る</a>`:''}
+    </article>`;
+  }).join(''):'<div class="empty">公開されている優勝記録がありません。</div>';
+  const more=document.getElementById('championMore');
+  more.hidden=all.length<=visible.length;
+  more.textContent='もっと見る（残り'+Math.max(0,all.length-visible.length)+'大会）';
+  championPaintTeams();
+  championLoadTeams();
+  championLoadArtwork();
+}
+function championRetryState(){
+  const visible=championVisible(), acts=new Set(visible.map(r=>r.act));
+  const keys=new Set();
+  visible.forEach(r=>{const team=championState.teams.get(r.act);if(team&&team.playerId===r.playerId)team.party.forEach(p=>{if(p.key)keys.add(p.key);});});
+  document.getElementById('championRetry').hidden=![...championState.teamFailed].some(a=>acts.has(a))&&![...championState.imageFailed].some(k=>keys.has(k));
+}
+function championPaintTeams(){
+  if(currentPage!=='championsPage')return;
+  document.querySelectorAll('[data-champion-act]').forEach(el=>{
+    const act=Number(el.dataset.championAct), t=championState.teams.get(act);
+    if(!t){
+      el.innerHTML=championState.teamFailed.has(act)?'<div class="champion-team-status">パーティを取得できませんでした。</div>':'<div class="champion-team-status">パーティを読み込んでいます…</div>';
+      return;
+    }
+    if(t.playerId!==el.dataset.championPlayer||!t.party.some(p=>p.name)){
+      el.innerHTML='<div class="champion-team-status">使用パーティ未登録</div>';
+      return;
+    }
+    // 六枠の順番はChampionsシートのD:I列を維持する。
+    el.innerHTML='<div class="champion-party-grid">'+t.party.map(p=>
+      `<div class="champion-pokemon" data-artwork="${esc(p.key||'')}" title="${esc(p.name||'未登録')}"><span class="champion-pokemon-name">${esc(p.name||'—')}</span></div>`
+    ).join('')+'</div>';
+  });
+  championPaintArtwork();
+  championRetryState();
+}
+function championPaintArtwork(){
+  if(currentPage!=='championsPage')return;
+  document.querySelectorAll('.champion-pokemon[data-artwork]').forEach(el=>{
+    const src=championState.images.get(el.dataset.artwork);
+    if(!validArtwork(src)||el.querySelector('img'))return;
+    const img=document.createElement('img');
+    img.alt=el.title;
+    img.onload=()=>el.classList.add('has-image');
+    img.onerror=()=>{el.classList.remove('has-image');img.remove();};
+    el.appendChild(img);
+    img.src=src;
+  });
+}
+function championLoadTeams(){
+  if(currentPage!=='championsPage')return;
+  const acts=[...new Set(championVisible().map(r=>r.act))].filter(a=>!championState.teams.has(a)&&!championState.teamPending.has(a)&&!championState.teamFailed.has(a));
+  for(let i=0;i<acts.length;i+=5){
+    const batch=acts.slice(i,i+5), token=championState.generation;
+    batch.forEach(a=>championState.teamPending.add(a));
+    pscRpc().withSuccessHandler(rows=>{
+      if(token!==championState.generation)return;
+      batch.forEach(a=>{
+        championState.teamPending.delete(a);
+        if(!Array.isArray(rows)){championState.teamFailed.add(a);return;}
+        const row=rows.find(r=>r.act===a&&Array.isArray(r.party));
+        championState.teams.set(a,row||{act:a,playerId:'',party:[]});
+      });
+      if(currentPage==='championsPage'){championPaintTeams();championLoadArtwork();}
+    }).withFailureHandler(()=>{
+      if(token!==championState.generation)return;
+      batch.forEach(a=>{championState.teamPending.delete(a);championState.teamFailed.add(a);});
+      if(currentPage==='championsPage')championPaintTeams();
+    }).getChampionTeams(batch);
+  }
+}
+function championLoadArtwork(){
+  if(currentPage!=='championsPage'||championState.imageBusy>=2)return;
+  // 画像は最大6枚・5大会ずつ。表示中のパーティの画像キーのみを要求。
+  const keys=new Set(), acts=new Set();
+  for(const r of championVisible()){
+    const t=championState.teams.get(r.act);
+    if(!t||t.playerId!==r.playerId||(!acts.has(r.act)&&acts.size>=5))continue;
+    for(const p of t.party){
+      if(keys.size>=6)break;
+      const k=p.key;
+      if(!k||championState.images.has(k)||championState.imagePending.has(k)||keys.has(k))continue;
+      keys.add(k);acts.add(r.act);
+    }
+    if(keys.size>=6)break;
+  }
+  if(!keys.size)return;
+  const requested=[...keys], token=championState.generation;
+  requested.forEach(k=>championState.imagePending.add(k));championState.imageBusy++;
+  const done=(rows,failed)=>{
+    if(token!==championState.generation)return;
+    championState.imageBusy--;
+    requested.forEach(k=>{
+      championState.imagePending.delete(k);
+      const r=Array.isArray(rows)?rows.find(v=>v.key===k):null;
+      championState.images.set(k,r&&validArtwork(r.image)?r.image:'');
+      if(failed||!r||!validArtwork(r.image))championState.imageFailed.add(k);
+    });
+    if(currentPage==='championsPage'){championPaintArtwork();championRetryState();championLoadArtwork();}
+  };
+  pscRpc().withSuccessHandler(rows=>done(rows,false)).withFailureHandler(()=>done([],true)).getChampionImages([...acts],requested);
+  // 二つまで並列にし、同じ画像を重複取得しない。
+  if(championState.imageBusy<2)championLoadArtwork();
+}
+
+
+loadData();
+
+
+// ========================================
+// 60秒ごとの自動更新
+// ========================================
+
+setInterval(function() {
+
+  if (!document.hidden) {
+
+    loadData();
+
+  }
+
+}, 60000);
+
+
+document.addEventListener(
+  'visibilitychange',
+  function() {
+
+    if (!document.hidden) {
+
+      loadData();
+
+    }
+
+  }
+);
+
+let cardBusy=false;
+function showCardPreview(blob,filename){
+ const dialog=document.getElementById('cardPreview');
+ const img=document.getElementById('cardPreviewImage');
+ const save=document.getElementById('cardPreviewSave');
+ const url=URL.createObjectURL(blob);
+ img.src=url;save.href=url;save.download=filename;
+ dialog.scrollTop=0;
+ dialog.addEventListener('close',()=>{img.removeAttribute('src');save.removeAttribute('href');URL.revokeObjectURL(url);},{once:true});
+ dialog.showModal();
+}
+function cardRpc(name,...args){return new Promise((resolve,reject)=>{const runner=pscRpc().withSuccessHandler(resolve).withFailureHandler(reject);runner[name](...args);});}
+function cardImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('画像を読み込めませんでした。'));im.src=src;});}
+async function savePlayerCard(){
+ if(cardBusy||!DATA)return;
+ const p=DATA.players.find(v=>v.id===selectedPlayer);if(!p)return;
+ cardBusy=true;const btn=document.getElementById('savePlayerCard');if(btn){btn.disabled=true;btn.textContent='カード生成中…';}
+ try{
+  const assets=await cardRpc('getPlayerCardAssets',p.id);
+  if(!assets||!assets.logo||!assets.stage)throw Error('ロゴまたは階級画像を取得できませんでした。');
+  if(assets.revision!==DATA.revision||selectedPlayer!==p.id||currentPage!=='player')throw Error('データが更新されました。もう一度お試しください。');
+  const fontLink=document.createElement('link');fontLink.rel='stylesheet';fontLink.href='https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap';
+  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('フォントの読み込みがタイムアウトしました。')),20000);fontLink.onload=()=>{clearTimeout(timer);resolve();};fontLink.onerror=()=>{clearTimeout(timer);reject(Error('フォントを取得できませんでした。'));};document.head.appendChild(fontLink);});
+  const sample=p.name+'大会参加PhaseⅠ最高順位通算勝利対戦数優勝回階級ステージ'+assets.titles.map(t=>t.name).join('');
+  await Promise.all([500,700,900].map(w=>document.fonts.load(`${w} 40px "Noto Sans JP"`,sample)));
+  const badges=badgeDefinitions(p).map(b=>({b,g:b[4].reduce((n,v,i)=>b[3]>=v?i:n,-1)})).filter(x=>x.g>=0);
+  const [logo,stage,titleImages,badgeImages]=await Promise.all([cardImage(assets.logo),cardImage(assets.stage),Promise.all(assets.titles.map(t=>t.image?cardImage(t.image):null)),Promise.all(badges.map(({b,g})=>cardImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(metricIcon(b[0]).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ').replace('currentColor',gradeColors[g])))))]);
+  const W=1200,M=60,C=1080, stats=[['大会参加',p.appearances+'回'],['PhaseⅠ最高順位',p.bestRank==null?'—':p.bestRank+'位'],['最高最終レート',formatMetric(p.bestRate,'bestRate')],['通算勝利',p.knownRecords?p.wins+'勝':'—'],['PhaseⅡ出場',p.phase2Count+'回'],['優勝回数',p.championships+'回']];
+  const H=770+(badges.length?190:0)+(assets.titles.length?64+Math.ceil(assets.titles.length/6)*104:0)+80;
+  if(H>16000)throw Error('称号が多すぎるため画像を生成できません。');
+  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');
+  function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+  function txt(s,x,y,size=32,weight=700,color='#f5f1fa',align='center',max=1000){s=String(s);ctx.font=`${weight} ${size}px "Noto Sans JP",sans-serif`;while(ctx.measureText(s).width>max&&size>12){size--;ctx.font=`${weight} ${size}px "Noto Sans JP",sans-serif`;}ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(s,x,y,max);}
+  function fit(im,x,y,w,h){const k=Math.min(w/im.naturalWidth,h/im.naturalHeight);const a=im.naturalWidth*k,b=im.naturalHeight*k;ctx.drawImage(im,x+(w-a)/2,y+(h-b)/2,a,b);}
+  function line(y){rect(M,y,C,2,'#514461');}
+  function heading(s,y){txt(s,M,y,27,700,'#c5b6e5','left');}
+  rect(0,0,W,H,'#141219');rect(0,0,W,8,'#a88acb');fit(logo,300,25,600,115);txt('OFFICIAL PLAYER CARD',600,166,25,700,'#c5b6e5');line(194);
+  txt('PLAYER NAME',438,258,25,500,'#b8a9cc');txt(p.name,438,338,92,900,'#ffffff','center',720);
+  fit(stage,892,216,116,116);txt(DATA.stages[p.stage].name,950,355,28,700,'#c5b6e5','center',320);txt(Number(p.points).toLocaleString('ja-JP')+' pt',950,400,42,900,'#ffffff','center',320);line(440);
+  heading('CAREER RECORDS',477);stats.forEach(([label,value],i)=>{const x=M+(i%3)*364,y=510+Math.floor(i/3)*118;rect(x,y,352,106,'#252030');txt(label,x+176,y+28,25,500,'#c5b6e5');txt(value,x+176,y+72,43,700);});
+  let y=770;
+  if(badges.length){heading('BADGES',y+15);const bw=Math.min(174,C/badges.length),start=(W-bw*badges.length)/2;badges.forEach(({b,g},i)=>{const x=start+bw*(i+.5),color=gradeColors[g];ctx.beginPath();ctx.arc(x,y+83,39,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();fit(badgeImages[i],x-27,y+56,54,54);txt(b[1],x,y+137,22,700,color,'center',bw-8);txt(gradeNames[g],x,y+162,19,500,color);});y+=190;}
+  if(assets.titles.length){heading('TITLE',y+15);y+=48;const tw=180,cols=6;assets.titles.forEach((t,i)=>{const x=M+(i%cols)*tw+tw/2,yy=y+Math.floor(i/cols)*104;rect(x-78,yy,156,52,'#252030');if(titleImages[i])fit(titleImages[i],x-78,yy,156,52);else txt('—',x,yy+26,22);txt(t.name,x,yy+76,22,700,'#f5f1fa','center',tw-8);});y+=Math.ceil(assets.titles.length/cols)*104+16;}
+  line(y+12);txt('#PSカップ',W-M,y+48,26,700,'#c5b6e5','right');
+  if(DATA.revision!==assets.revision||selectedPlayer!==p.id||currentPage!=='player')throw Error('表示中の選手が変わりました。');
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG生成に失敗しました。')),'image/png'));
+  if(DATA.revision!==assets.revision||selectedPlayer!==p.id||currentPage!=='player')throw Error('表示中の選手が変わりました。');
+  showCardPreview(blob,'POKE_STAGE_CUP_'+p.name.replace(/[\\/:*?"<>|]/g,'_')+'.png');
+ }catch(e){alert('カードを生成できませんでした。\n'+(e.message||'再度お試しください。'));}finally{cardBusy=false;const b=document.getElementById('savePlayerCard');if(b){b.disabled=false;b.textContent='プレイヤーカードを作成';}}
+}
+
+</script>
+
+<dialog id="cardPreview" class="card-preview" aria-labelledby="cardPreviewHeading">
+ <div class="card-preview-head"><strong id="cardPreviewHeading">PLAYER CARD</strong><button type="button" class="card-close-x" onclick="document.getElementById('cardPreview').close()" aria-label="閉じる">✕</button></div>
+ <img id="cardPreviewImage" alt="生成されたプレイヤーカード">
+ <p class="card-save-hint"><span aria-hidden="true">↑</span><span class="card-hint-touch">画像を長押しして保存してください</span><span class="card-hint-desktop">画像を右クリックして保存できます</span></p>
+ <div class="card-preview-actions"><a id="cardPreviewSave">画像を保存</a><button type="button" onclick="document.getElementById('cardPreview').close()">‹　個人ページに戻る</button></div>
+</dialog>
 </body>
+
 </html>
