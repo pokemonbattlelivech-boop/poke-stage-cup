@@ -833,7 +833,7 @@ nav button{white-space:nowrap}
   .rival-count{font-size:17px}
   .rival-expanded{margin:0 6px 6px;padding:13px 10px}
 }
-/* Ver.2.6 — ENTRY優先の導線 / 実績バッジの進捗表示 */
+/* Ver.2.6.1 — ENTRYの配色・情報順 / 数値のみのバッジ進捗 */
 .tournament-participation{min-width:0;flex:1;}
 .tournament-actions{display:grid;gap:8px;margin-top:20px;}
 .tournament-primary,.tournament-secondary{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;width:100%;padding:13px 16px;text-align:center;text-decoration:none;border-radius:7px;font:inherit;font-weight:700;line-height:1.45;overflow-wrap:anywhere;cursor:pointer;}
@@ -843,9 +843,12 @@ nav button{white-space:nowrap}
 .tournament-secondary:hover{background:var(--panel2);}
 .tournament-primary:focus-visible,.tournament-secondary:focus-visible{outline:2px solid #f6f4fa;outline-offset:3px;}
 .tournament-actions .discord{margin:0;min-height:48px;display:flex;align-items:center;justify-content:center;}
+.tournament-actions .discord.tournament-primary{background:var(--discord);border-color:var(--discord);color:#fff;}
 .status.entry-open{background:#283f36;color:#bde9c8;}
 .entry-overview h2{font-size:clamp(30px,5vw,48px);margin:8px 0;line-height:1.2;}
 .entry-overview .hero-top{align-items:center;}
+.entry-overview .entry-schedule{margin-top:16px;padding-top:10px;border-top:1px solid var(--border);font-size:14px;line-height:1.7;}
+.entry-overview .entry-schedule:empty{display:none;}
 .entry-overview .entry-number.is-text,.hero .entry-number.is-text{font-size:clamp(24px,4vw,42px);overflow-wrap:anywhere;}
 .entry-overview .entry-counter{min-width:180px;}
 .entry-overview .entry-counter .note{line-height:1.5;max-width:230px;margin:8px auto 0;}
@@ -855,9 +858,7 @@ nav button{white-space:nowrap}
 .badge-progress-card .badge-progress{width:100%;display:grid;gap:5px;margin-top:2px;}
 .badge-progress-track{height:5px;background:var(--border);border-radius:999px;overflow:hidden;width:100%;}
 .badge-progress-track>span{display:block;background:var(--grade);height:100%;border-radius:999px;}
-.badge-progress-card .badge-progress-count{color:var(--muted);font-size:10px;line-height:1.5;font-variant-numeric:tabular-nums;}
-.badge-progress-card .badge-progress-label{color:var(--white);font-size:11px;line-height:1.5;font-weight:700;overflow-wrap:anywhere;}
-.badge-progress-card .badge-progress-complete{color:var(--grade);letter-spacing:.6px;}
+.badge-progress-card .badge-progress-count{color:var(--grade);font-size:13px;font-weight:700;line-height:1.5;font-variant-numeric:tabular-nums;}
 @media(max-width:600px){
   .tournament-actions{margin-top:16px;}
   .entry-overview .hero-top{align-items:stretch;}
@@ -2019,9 +2020,9 @@ function renderEntries() {
         <div class="eyebrow">TOURNAMENT ENTRY</div>
         <h2>${tournamentActText(c.act)}</h2>
         ${nextEvent&&nextEvent.regulation?`<div class="note">${esc(nextEvent.regulation)}</div>`:''}
-        <div class="date">${eventDetails(nextEvent,c.schedule)}</div>
         ${tournamentStatus(c)}
         ${tournamentParticipationActions(c,'entry')}
+        <div class="date entry-schedule">${eventDetails(nextEvent,c.schedule)}</div>
       </div>
       <div class="entry-counter">
         <div class="eyebrow">CURRENT ENTRIES</div>
@@ -2936,23 +2937,21 @@ function badgeDefinitions(p={}){return [
 const gradeNames=['BRONZE','SILVER','GOLD'],gradeColors=['#bd8965','#bec8d5','#e6c36d'];
 // 個人ページの獲得済みバッジのみ進捗表示。獲得条件・ガイド・PNGカードは変更しない。
 function badgeProgress(b,g) {
-  const value=Number(b[3]), goals=b[4], unit=b[5];
-  const complete=g>=goals.length-1;
-  const target=goals[complete?goals.length-1:g+1];
-  return {value,target,unit,complete,remaining:Math.max(0,target-value),
-    percent:complete?100:Math.max(0,Math.min(100,value/target*100))};
+  const value=Number(b[3]), goals=b[4];
+  // GOLDの分母は既存の最高獲得条件。分子は実績値のまま、上限なし。
+  const target=goals[Math.min(g+1,goals.length-1)];
+  return {value,target,percent:Math.max(0,Math.min(100,value/target*100))};
 }
 function badgeCard(b,g){
   const p=badgeProgress(b,g);
   const current=Math.min(p.value,p.target);
-  const label=p.complete?'最高ランク達成':`次のランクまであと${p.remaining}${p.unit}`;
+  const progressText=`${p.value} / ${p.target}`;
   return `<div class="achievement graded badge-progress-card" style="--grade:${gradeColors[g]}">
     <span class="medal-ring">${metricIcon(b[0])}</span>
     <strong>${b[1]}</strong>
     <div class="badge-progress">
-      <div class="badge-progress-track" role="progressbar" aria-label="${esc(b[2]+' '+label)}" aria-valuemin="0" aria-valuemax="${p.target}" aria-valuenow="${current}"><span style="width:${p.percent}%"></span></div>
-      ${p.complete?`<span class="badge-progress-count">最高ランク達成</span><span class="badge-progress-label badge-progress-complete">COMPLETE</span>`:
-        `<span class="badge-progress-count">${p.value} / ${p.target}${p.unit}</span><span class="badge-progress-label">次まであと${p.remaining}${p.unit}</span>`}
+      <div class="badge-progress-track" role="progressbar" aria-label="${esc(b[2])}" aria-valuemin="0" aria-valuemax="${p.target}" aria-valuenow="${current}" aria-valuetext="${progressText}"><span style="width:${p.percent}%"></span></div>
+      <span class="badge-progress-count">${progressText}</span>
     </div>
   </div>`;
 }
