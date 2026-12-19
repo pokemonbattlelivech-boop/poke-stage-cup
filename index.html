@@ -1155,16 +1155,102 @@ function applyLiveEntries(request) {
     renderEntries();
   }).catch(console.error);
 }
-function loadBrandLogo(){
-  pscApiCall('getBrandLogo').then(data=>{
-    if(data && validArtwork(data.logo)) renderLogo(data);
-  }).catch(console.error);
+// Ver.2.2 — GitHubの同一オリジン画像を優先し、未登録画像はGASへフォールバック。
+const PSC_ASSET_BASE = new URL('assets/', window.location.href);
+const PSC_ASSET_FILE = /^img_[A-Za-z0-9_-]{43}\.(?:png|jpg|webp|gif)$/;
+let PSC_ASSET_PROMISE = null;
+const PSC_IMAGE_PENDING = new Map();
+
+function assetUrl(file) {
+  return typeof file==='string' && PSC_ASSET_FILE.test(file)
+    ? new URL(file, PSC_ASSET_BASE).href : '';
+}
+function staticArtwork(src) {
+  if(typeof src!=='string' || !src.startsWith(PSC_ASSET_BASE.href))return false;
+  return PSC_ASSET_FILE.test(src.slice(PSC_ASSET_BASE.href.length));
+}
+function validArtwork(src) {
+  return staticArtwork(src) || (typeof src==='string' &&
+    /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(src));
+}
+function assetManifest() {
+  if(!PSC_ASSET_PROMISE) {
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),5000);
+    PSC_ASSET_PROMISE=fetch(new URL('manifest.json',PSC_ASSET_BASE).href,{
+      cache:'no-cache',credentials:'same-origin',signal:controller.signal
+    }).then(r=>{
+      if(!r.ok)throw Error('画像マニフェスト未公開');
+      return r.json();
+    }).then(m=>m&&m.version===1&&Array.isArray(m.stages)?m:null)
+      .catch(()=>null).finally(()=>clearTimeout(timer));
+  }
+  return PSC_ASSET_PROMISE;
+}
+function assetMapFile(object,key) {
+  return object&&typeof object==='object'&&Object.prototype.hasOwnProperty.call(object,key)
+    ? object[key] : '';
+}
+// 実際に画像がロードできた時だけ静的URLを採用する。
+// ファイル名の変更・アップロード漏れ・404は従来のAPIへ戻す。
+function checkStaticImage(file) {
+  const src=assetUrl(file);
+  if(!src)return Promise.resolve('');
+  if(PSC_IMAGE_PENDING.has(src))return PSC_IMAGE_PENDING.get(src);
+  const promise=new Promise(resolve=>{
+    const img=new Image();
+    let finished=false;
+    let timer;
+    const done=ok=>{
+      if(finished)return;
+      finished=true;
+      clearTimeout(timer);
+      img.onload=img.onerror=null;
+      resolve(ok?src:'');
+    };
+    timer=setTimeout(()=>done(false),7000);
+    img.onload=()=>done(true);
+    img.onerror=()=>done(false);
+    img.src=src;
+  });
+  PSC_IMAGE_PENDING.set(src,promise);
+  return promise;
 }
 
+async function loadBrandLogo(){
+  const m=await assetManifest();
+  const src=await checkStaticImage(m&&m.logo);
+  if(src){renderLogo({logo:src});return;}
+  try{
+    const data=await pscApiCall('getBrandLogo');
+    if(data&&validArtwork(data.logo))renderLogo(data);
+  }catch(e){console.error(e);}
+}
 
 let STAGE_IMAGES=[];
-function loadStageImages(){pscRpc().withSuccessHandler(images=>{STAGE_IMAGES=images||[];document.querySelectorAll('.stage-mark[data-stage]').forEach(el=>{const i=Number(el.dataset.stage),src=STAGE_IMAGES[i];if(!validArtwork(src))return;const img=document.createElement('img');img.className=el.className;img.dataset.stage=i;img.alt=el.title;img.title=el.title;img.src=src;el.replaceWith(img);});}).withFailureHandler(console.error).getStageImages();}
-function validArtwork(src){return typeof src==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(src);}
+function paintStageImages(){
+  document.querySelectorAll('.stage-mark[data-stage]').forEach(el=>{
+    const i=Number(el.dataset.stage),src=STAGE_IMAGES[i];
+    if(!validArtwork(src)||el.tagName==='IMG'&&el.src===src)return;
+    const img=document.createElement('img');
+    img.className=el.className;img.dataset.stage=i;img.alt=el.title;img.title=el.title;img.src=src;
+    el.replaceWith(img);
+  });
+}
+async function loadStageImages(){
+  const m=await assetManifest();
+  STAGE_IMAGES=await Promise.all(Array.from({length:5},(_,i)=>checkStaticImage(m&&m.stages[i])));
+  paintStageImages();
+  if(STAGE_IMAGES.every(validArtwork))return;
+  try{
+    const fallback=await pscApiCall('getStageImages');
+    if(Array.isArray(fallback)){
+      STAGE_IMAGES=STAGE_IMAGES.map((src,i)=>validArtwork(src)?src:validArtwork(fallback[i])?fallback[i]:'');
+      paintStageImages();
+    }
+  }catch(e){console.error(e);}
+}
+
 function stageMark(p,large=false){const s=DATA.stages[p.stage],src=STAGE_IMAGES[p.stage],cls='stage-mark'+(large?' large':'');return validArtwork(src)?`<img class="${cls}" data-stage="${p.stage}" src="${esc(src)}" alt="${esc(s.name)}" title="${esc(s.name)}">`:`<span class="${cls}" data-stage="${p.stage}" title="${esc(s.name)}" style="background:linear-gradient(${s.color} 45%,#eee 55%)"></span>`;}
 
 function pointPanel(p){const s=DATA.stages[p.stage],next=DATA.stages[p.stage+1],pct=next?Math.max(0,Math.min(100,(p.points-s.min)/(next.min-s.min)*100)):100;return `<div class="point-panel"><div class="eyebrow" style="color:${s.color}">${esc(s.name)}</div><div class="stat-value">${formatMetric(p.points,'points')}</div><div class="point-bar"><span style="width:${pct}%;background:${s.color}"></span></div><div class="note">${next?esc(next.name)+'まであと '+(next.min-p.points).toLocaleString()+'pt':'最高階級到達'}</div><div class="profile-stats">${stat('PhaseⅠ',p.phase1Points.toLocaleString()+'pt')}${stat('PhaseⅡ',p.phase2Points.toLocaleString()+'pt')}</div></div>`;}
@@ -1430,7 +1516,7 @@ function loadData() {
           'main'
         ).hidden = false;
         applyLiveEntries(liveEntries);
-        if(firstLoad){loadBrandLogo();loadStageImages();const id=new URL(window.location.href).searchParams.get('player');if(id && /^p[A-Za-z0-9_-]{22}$/.test(id))openPlayer(id);}
+        if(firstLoad){const id=new URL(window.location.href).searchParams.get('player');if(id && /^p[A-Za-z0-9_-]{22}$/.test(id))openPlayer(id);}
 
       } catch (error) {
 
@@ -2819,14 +2905,33 @@ function paintTitles(el,rows){if(!el||!el.isConnected||!rows.length)return;el.in
 function loadPlayerTitles(p){
   const el=document.getElementById('playerTitles');if(!el||!p.titleCount)return;
   const revision=DATA.revision,key=revision+':'+p.id;
-  const hit=TITLE_CACHE.get(key);if(hit&&Date.now()-hit.time<60000){paintTitles(el,hit.rows);return;}
+  const hit=TITLE_CACHE.get(key);
+  if(hit&&Date.now()-hit.time<60000){paintTitles(el,hit.rows);return;}
   paintTitles(el,p.titles||[]);
   if(!TITLE_PENDING.has(key)){
-    const promise=new Promise((resolve,reject)=>pscRpc().withSuccessHandler(resolve).withFailureHandler(reject).getPlayerTitles(p.id));
-    TITLE_PENDING.set(key,promise);promise.then(()=>TITLE_PENDING.delete(key),()=>TITLE_PENDING.delete(key));
+    const promise=(async()=>{
+      const manifest=await assetManifest();
+      const source=Array.isArray(p.titles)?p.titles:[];
+      const rows=await Promise.all(source.map(async r=>({...r,
+        image:await checkStaticImage(manifest&&assetMapFile(manifest.titles,r.key))
+      })));
+      if(rows.length===p.titleCount&&rows.every(r=>validArtwork(r.image)))return rows;
+      // 新規称号やアップロード漏れは現行公開条件で確認したAPI結果を利用。
+      return pscApiCall('getPlayerTitles',p.id);
+    })();
+    TITLE_PENDING.set(key,promise);
+    promise.then(()=>TITLE_PENDING.delete(key),()=>TITLE_PENDING.delete(key));
   }
-  TITLE_PENDING.get(key).then(rows=>{if(DATA.revision!==revision||!Array.isArray(rows))return;TITLE_CACHE.set(key,{time:Date.now(),rows});if(el.isConnected){if(rows.length)paintTitles(el,rows);else{el.hidden=true;el.innerHTML='';}}}).catch(console.error);
+  TITLE_PENDING.get(key).then(rows=>{
+    if(!DATA||DATA.revision!==revision||!Array.isArray(rows))return;
+    TITLE_CACHE.set(key,{time:Date.now(),rows});
+    if(el.isConnected&&selectedPlayer===p.id){
+      if(rows.length)paintTitles(el,rows);
+      else{el.hidden=true;el.innerHTML='';}
+    }
+  }).catch(console.error);
 }
+
 
 let guideReturn='home';
 function openGuide(section){if(!DATA)return;if(currentPage!=='guide')guideReturn=currentPage;renderGuide();showPage('guide');jumpGuide(section);}
@@ -3106,12 +3211,27 @@ function championLoadArtwork(){
     });
     if(currentPage==='championsPage'){championPaintArtwork();championRetryState();championLoadArtwork();}
   };
-  pscRpc().withSuccessHandler(rows=>done(rows,false)).withFailureHandler(()=>done([],true)).getChampionImages([...acts],requested);
+  (async()=>{
+    const m=await assetManifest();
+    const staticRows=await Promise.all(requested.map(async key=>({
+      key,image:await checkStaticImage(m&&assetMapFile(m.pokemon,key))
+    })));
+    if(token!==championState.generation)return;
+    const available=staticRows.filter(r=>validArtwork(r.image));
+    const missing=staticRows.filter(r=>!validArtwork(r.image)).map(r=>r.key);
+    if(!missing.length){done(available,false);return;}
+    try{
+      const fallback=await pscApiCall('getChampionImages',[...acts],missing);
+      done(available.concat(Array.isArray(fallback)?fallback:[]),false);
+    }catch(e){done(available,false);}
+  })().catch(()=>done([],true));
   // 二つまで並列にし、同じ画像を重複取得しない。
   if(championState.imageBusy<2)championLoadArtwork();
 }
 
 
+loadBrandLogo();
+loadStageImages();
 loadData();
 
 
