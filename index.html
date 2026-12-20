@@ -1113,7 +1113,17 @@ nav button{white-space:nowrap}
 }
 </style>
 
-</head>
+
+<style>
+#player .player-toolbar .back-button{background:none;border:0;padding:6px 0;min-height:36px;color:var(--accent)}
+#player .player-card-cta{display:grid;grid-template-columns:1fr;background:none;border:0;border-top:1px solid #443b50;border-radius:0;padding:24px 0 0;margin:24px 0 18px;gap:10px}
+#player .player-card-cta .section-title{margin:0 0 8px} #player .player-card-cta button{width:100%} .card-generation-note{text-align:center;color:#aaa0b5;font-size:11px}
+#archive .archive-selects{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:8px;margin-bottom:8px} #archive .archive-selects select{width:100%;min-width:0;min-height:40px;padding:8px 26px 8px 10px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23c5b4df' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;font-size:14px}
+#archiveInfo{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:6px 0;font-size:12px}.archive-date{display:inline-flex;align-items:center;gap:6px}#archiveSearch{width:100%;min-height:38px;margin:6px 0 10px;padding:8px 10px}
+.tournament-support-actions.has-rules{grid-template-columns:1fr}.tournament-support-actions .entry-guide-card{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:10px;white-space:normal;padding:12px}.entry-guide-card span:nth-child(2){flex:1}.entry-guide-card strong,.entry-guide-card small{display:block}.entry-guide-card small{font-size:11px;margin-top:3px;color:#b6a9c5}.entry-guide-card svg{flex-shrink:0}
+.title-detail-trigger{font:inherit;color:inherit;background:none;border:0;cursor:pointer;width:100%;padding:0}.title-detail-dialog{background:#252030;color:#f5f1fa;border:1px solid #625276;border-radius:12px;width:min(90vw,420px);padding:20px}.title-detail-dialog::backdrop{background:#0009}.title-detail-dialog img{width:100%;height:auto}.title-detail-dialog p{margin:10px 0}.title-detail-dialog a{color:var(--accent)}
+@media(max-width:700px){nav{display:flex;overflow-x:auto;justify-content:flex-start}nav button{font-size:12px;padding-left:10px;padding-right:10px;flex-shrink:0}#archive .section-title{margin-top:12px;margin-bottom:12px}}
+</style></head>
 
 <body>
 
@@ -1304,20 +1314,12 @@ nav button{white-space:nowrap}
       <small>過去大会の結果</small>
     </h2>
 
-    <div class="controls">
-
-      <select id="archivePhase" onchange="renderArchive()"><option value="1">PhaseⅠ</option><option value="2">PhaseⅡ</option></select>
-      <select id="archiveAct"
-        onchange="renderArchive()">
-      </select>
-
-      <input id="archiveSearch"
-        placeholder="エントリー名で検索"
-        oninput="renderArchive()">
-
+    <div class="controls archive-selects">
+      <select id="archiveAct" aria-label="大会" onchange="renderArchive()"></select>
+      <select id="archivePhase" aria-label="Phase" onchange="renderArchive()"><option value="1">PhaseⅠ</option><option value="2">PhaseⅡ</option></select>
     </div>
-
     <div id="archiveInfo" class="note"></div>
+    <input id="archiveSearch" placeholder="エントリー名で検索" oninput="renderArchive()">
 
     <div id="archiveTable"></div>
 
@@ -1594,7 +1596,7 @@ function playerXLink(p,compact=false){
   const handle=String(p&&p.xHandle||'');
   if(!/^[A-Za-z0-9_]{1,15}$/.test(handle))return '';
   const label=esc(p.name+'のXプロフィールを見る (@'+handle+')');
-  return `<a class="${compact?'champion-x-link':'player-x-link'}" href="https://x.com/${handle}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}"><span class="x-symbol" aria-hidden="true">𝕏</span>${compact?'':`<span>@${handle}</span><span aria-hidden="true">↗</span>`}</a>`;
+  return `<a class="${compact?'champion-x-link':'player-x-link'}" href="https://x.com/${handle}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}"><span class="x-symbol" aria-hidden="true">𝕏</span>${compact?'':`<span>@${handle}</span>`}</a>`;
 }
 function youtubeIcon(){return '<svg class="youtube-symbol" viewBox="0 0 24 17" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 0h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Zm5 4.1v8.8l7-4.4-7-4.4Z"/></svg>';}
 function youtubeWatchLink(value,label,linkClass='youtube-icon-link',visibleLabel=''){
@@ -2258,19 +2260,19 @@ function tournamentParticipationActions(config, page) {
   const open=isEntryOpen(config.status), discord=safeUrl(config.discord), rules=safeUrl(config.rules);
   if(page==='home'){
     return `<div class="tournament-actions">
-      <button type="button" class="tournament-primary" onclick="showPage('entry')">${open?'大会にエントリーする':'大会情報・参加者一覧を見る'} <span aria-hidden="true">→</span></button>
-      ${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項を見る</a>`:''}
+      <button type="button" class="tournament-primary" onclick="showPage('entry')">${open?'大会にエントリーする':'大会詳細・参加者一覧'}</button>
+      ${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項</a>`:''}
     </div>`;
   }
   const primary=discord
     ? `<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">大会に参加する</a>`
     : (open?'<p class="note">参加先の案内をお待ちください。</p>':'');
-  return `<div class="tournament-actions">${primary}<div class="tournament-support-actions${rules?' has-rules':''}">${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項を見る</a>`:''}<button type="button" class="tournament-secondary" onclick="showPage('participationGuide')">大会参加ガイド</button></div></div>`;
+  return `<div class="tournament-actions">${primary}<div class="tournament-support-actions${rules?' has-rules':''}">${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項</a>`:''}<button type="button" class="tournament-secondary entry-guide-card" onclick="showPage('participationGuide')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v15M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-4-1-7-1-10 1Z"/></svg><span><strong>はじめて参加する方へ</strong><small>エントリー方法・当日の対戦の流れ</small></span><span aria-hidden="true">›</span></button></div></div>`;
 }
 function renderParticipationGuide(){
   if(!DATA)return;
   const discord=safeUrl(DATA.config.discord),rules=safeUrl(DATA.config.rules);
-  document.getElementById('participationGuideActions').innerHTML=`<div class="tournament-actions">${discord?`<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">大会に参加する</a>`:''}${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項を見る</a>`:''}</div>`;
+  document.getElementById('participationGuideActions').innerHTML=`<div class="tournament-actions">${discord?`<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">大会に参加する</a>`:''}${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項</a>`:''}</div>`;
 }
 function renderHome() {
 
@@ -2792,7 +2794,7 @@ function setupArchive() {
   select.innerHTML = acts.map(act => `
 
     <option value="${act}">
-      ${esc(eventLabel(act))}
+      ${esc(actLabel(act)+(DATA.events.find(e=>e.act===act)?.regulation?" ｜ "+shortRegulationLabel(DATA.events.find(e=>e.act===act).regulation):""))}
     </option>
 
   `).join('');
@@ -2833,10 +2835,11 @@ function renderArchive() {
     .value.trim().toLowerCase();
 
   const event = DATA.events.find(e=>e.act===act);
-  const details = eventDetails(event);
+  const phaseTwo=document.getElementById("archivePhase").value==="2";
+  const details=`<span class="archive-date">${esc((phaseTwo?event?.phase2Date:event?.phase1Date)||"")} ${youtubeWatchLink(phaseTwo?event?.phase2Youtube:event?.phase1Youtube,"配信を見る")}</span>`;
   if(document.getElementById('archivePhase').value==='2'){
     const rows=DATA.phase2.filter(r=>r.act===act && r.name.toLowerCase().includes(query));
-    document.getElementById('archiveInfo').innerHTML=esc(eventLabel(act))+' ／ PhaseⅡ 最終結果'+details;
+    document.getElementById('archiveInfo').innerHTML=details+`<span>公開戦績 ${DATA.phase2.filter(r=>r.act===act).length}件</span>`;
     document.getElementById('archiveTable').innerHTML=phaseTable(rows,true);return;
   }
   const allRows = DATA.archive.filter(
@@ -2850,8 +2853,7 @@ function renderArchive() {
   );
 
   document.getElementById('archiveInfo').innerHTML = `
-    ${esc(eventLabel(act))} ／ 公開戦績 ${allRows.length}件
-    ${details}
+    ${details}<span>公開戦績 ${allRows.length}件</span>
     ${allRows.some(r =>
       r.wins === null ||
       r.losses === null ||
@@ -3192,7 +3194,7 @@ function renderPlayer(id) {
       ${achievementPanel(p)}
       <div id="playerTitles" hidden></div>
       ${sharePanel(p)}
-      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button class="guide-link" onclick="openH2H('${p.id}')">MATCH UP →</button></div><h2 class="section-title phase-heading">CAREER RECORDS<small>通算戦績</small></h2>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button class="guide-link" onclick="openH2H('${p.id}')">MATCH UP｜対戦成績比較</button></div><h2 class="section-title phase-heading">CAREER RECORDS<small>通算戦績</small></h2>
       <div class="profile-stats">
 
         ${stat(
@@ -3410,7 +3412,7 @@ function playerCardPostUrl(p){
   return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(message);
 }
 function sharePanel(p){
-  return `<div class="player-card-cta"><div><strong>PLAYER CARD</strong><p>大会戦績や実績を1枚の画像に。保存してXでシェアしよう。</p></div><button id="savePlayerCard" type="button" onclick="savePlayerCard()">プレイヤーカードを作成</button></div>`;
+  return `<div class="player-card-cta"><div><h2 class="section-title">PLAYER CARD<small>プレイヤーカード</small></h2><p>大会戦績や実績を1枚の画像に。保存してXでシェアしよう。</p></div><button id="savePlayerCard" type="button" onclick="savePlayerCard()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg>プレイヤーカードを作成</button><small class="card-generation-note">画像の生成には10秒ほどかかります。</small></div>`;
 }
 function badgeDefinitions(p={}){return [
  ['trophy','CHAMPION','優勝回数',p.championships||0,[1,2,3],'回'],
@@ -3443,7 +3445,7 @@ function badgeCard(b,g){
 function achievementPanel(p){const cards=badgeDefinitions(p).map(b=>{const g=b[4].reduce((n,v,i)=>b[3]>=v?i:n,-1);return g<0?'':badgeCard(b,g);}).filter(Boolean);return `<h2 class="section-title">ACHIEVEMENTS<small>実績バッジ</small></h2><button class="guide-link" onclick="openGuide('badges')">獲得条件を見る →</button>${cards.length?`<div class="badge-grid">${cards.join('')}</div>`:'<div class="note">獲得済みの実績バッジはまだありません。</div>'}`;}
 function badgeGuide(){return `<div class="table-wrap"><table><thead><tr><th>バッジ</th>${gradeNames.map((n,i)=>`<th style="color:${gradeColors[i]}">${n}</th>`).join('')}</tr></thead><tbody>${badgeDefinitions().map(b=>`<tr><td>${b[1]}<div class="note">${b[2]}</div></td>${b[4].map((v,i)=>`<td style="color:${gradeColors[i]}">${v}${b[5]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
 const TITLE_CACHE=new Map(), TITLE_PENDING=new Map();
-function paintTitles(el,rows){if(!el||!el.isConnected||!rows.length)return;el.innerHTML=`<h2 class="section-title">TITLE<small>称号</small></h2><div class="title-grid">${rows.map(r=>`<div class="title-card" title="${esc([r.name,r.event,r.date].filter(Boolean).join(' / '))}"><div class="title-art">${validArtwork(r.image)?`<img src="${esc(r.image)}" alt="${esc(r.name)}">`:`<span>—</span>`}</div><strong class="title-name">${esc(r.event||r.name)}</strong></div>`).join('')}</div>`;el.hidden=false;}
+function paintTitles(el,rows){if(!el||!el.isConnected||!rows.length)return;el.innerHTML=`<h2 class="section-title">TITLE<small>称号</small></h2><div class="title-grid">${rows.map((r,i)=>`<button type="button" class="title-card title-detail-trigger" data-title-index="${i}" title="${esc([r.name,r.event,r.date].filter(Boolean).join(' / '))}"><div class="title-art">${validArtwork(r.image)?`<img src="${esc(r.image)}" alt="${esc(r.name)}">`:`<span>—</span>`}</div><strong class="title-name">${esc(r.event||r.name)}</strong></button>`).join('')}</div>`;el.querySelectorAll(".title-detail-trigger").forEach(btn=>btn.onclick=()=>showTitleDetail(rows[Number(btn.dataset.titleIndex)]));el.hidden=false;}
 function loadPlayerTitles(p){
   const el=document.getElementById('playerTitles');if(!el||!p.titleCount)return;
   const revision=DATA.revision,key=revision+':'+p.id;
@@ -3908,6 +3910,10 @@ async function savePlayerCard(){
  <p class="card-save-hint"><span aria-hidden="true">↑</span><span class="card-hint-touch">画像を長押しして保存してください</span><span class="card-hint-desktop">画像を右クリックして保存できます</span></p>
  <div class="card-preview-actions"><a id="cardPreviewSave">画像を保存</a><a id="cardPreviewShare" target="_blank" rel="noopener noreferrer" hidden><span class="x-symbol" aria-hidden="true">𝕏</span> Xに投稿する</a><p class="card-share-hint">先に画像を保存し、Xの投稿画面で画像を添付してください。</p><button type="button" onclick="document.getElementById('cardPreview').close()">‹　個人ページに戻る</button></div>
 </dialog>
-</body>
+<dialog id="titleDetailDialog" class="title-detail-dialog"><div id="titleDetailContent"></div><button class="back-button" onclick="document.getElementById('titleDetailDialog').close()">閉じる</button></dialog>
+<script>
+function showTitleDetail(r){if(!r)return;const url=safeUrl(r.url||r.eventUrl||r.link||'');document.getElementById('titleDetailContent').innerHTML=`${validArtwork(r.image)?`<img src="${esc(r.image)}" alt="${esc(r.name)}">`:''}<h3>${esc(r.name||'')}</h3>${r.event?`<p>${esc(r.event)}</p>`:''}${r.condition?`<p>獲得条件：${esc(r.condition)}</p>`:''}${r.date?`<p>獲得日：${esc(r.date)}</p>`:''}${url?`<p><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">大会情報を見る</a></p>`:''}`;document.getElementById('titleDetailDialog').showModal();}
+(function(){const n=document.querySelector('nav');if(!n)return;function update(){if(innerWidth>700){n.style.maskImage='';return;}const l=n.scrollLeft>2,r=n.scrollLeft+n.clientWidth<n.scrollWidth-2;n.style.maskImage=`linear-gradient(to right,${l?'transparent, black 12px':'black'},${r?'black calc(100% - 12px), transparent':'black'})`;}n.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();})();
+</script></body>
 
 </html>
