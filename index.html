@@ -993,6 +993,88 @@ nav button{white-space:nowrap}
   #home #hero .entry-link{margin-top:6px}
 }
 
+/* Ver.2.8 — 応募導線・SNS・配信リンク・プレイヤーカード */
+.youtube-symbol{width:22px;height:16px;display:block;flex:none}
+.youtube-icon-link,.champion-youtube-link{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;color:var(--accent);border:1px solid var(--border);border-radius:8px;background:var(--panel2);text-decoration:none;}
+.youtube-icon-link:hover,.champion-youtube-link:hover,.player-youtube-link:hover{color:var(--white);border-color:var(--accent)}
+.youtube-icon-link:focus-visible,.champion-youtube-link:focus-visible,.player-youtube-link:focus-visible,.entry-search-toggle:focus-visible,.player-card-cta button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.player-social-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px;margin-top:3px;min-width:0}
+.player-youtube-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:12px;min-height:32px;text-decoration:none}
+.player-social-links .player-x-link{max-width:100%;overflow-wrap:anywhere}
+.player-social-links .player-x-link span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.champion-social-links{display:flex;align-items:center;gap:6px;flex:none}
+.champion-winner-row .champion-winner{overflow-wrap:anywhere}
+.champion-archive{gap:8px}
+.event-detail-row{display:flex;align-items:center;gap:10px;min-height:44px;flex-wrap:wrap}
+.event-detail-row strong{white-space:nowrap}
+.event-detail-row .event-date{min-width:0;overflow-wrap:anywhere}
+.event-detail-row .youtube-icon-link{width:44px;height:44px;background:transparent;border-color:transparent;margin-left:0}
+.entry-overview .entry-schedule{display:flex;flex-wrap:wrap;gap:0 24px;margin:16px 0 0;padding-top:8px;}
+.entry-overview .entry-schedule:empty{display:none}
+.entry-overview .entry-counter .entry-number{font-size:clamp(50px,8vw,90px);line-height:1.05}
+.entry-overview .entry-counter .entry-number.is-text{font-size:clamp(22px,4vw,38px)}
+.entry-list-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+#entry .entry-list-bar .entry-list-heading{margin:0}
+.entry-search-toggle{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:1px solid var(--border);border-radius:7px;background:var(--panel2);color:var(--accent)}
+.entry-search-toggle svg{width:20px;height:20px}
+.entry-search-toggle[aria-expanded=true]{background:#3b304b}
+#entrySearchWrap{margin-top:10px}
+#entrySearchWrap input{margin:0;width:100%;height:44px}
+.stream-row{padding:8px 0;gap:8px;min-height:56px}
+.stream-row .note{margin:3px 0 0}
+.stream-row .youtube-icon-link{flex:none}
+.player-card-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 16px;padding:13px 14px;background:linear-gradient(115deg,#33293f,#252030);border:1px solid #625276;border-radius:10px}
+.player-card-cta>div{min-width:0;flex:1}
+.player-card-cta strong{display:block;color:var(--white);font-size:14px;letter-spacing:.8px}
+.player-card-cta p{margin:4px 0 0;font-size:12px;color:#c5bbd2;line-height:1.5}
+.player-card-cta button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;flex:none;padding:10px 15px;background:var(--accent);border:1px solid var(--accent);color:#1c1625;font:inherit;font-weight:700;font-size:13px;cursor:pointer;border-radius:7px}
+.player-card-cta button:disabled{opacity:.6;cursor:wait}
+.card-preview-actions #cardPreviewShare{background:var(--accent);color:#1c1625;border-color:var(--accent);font-weight:700;gap:8px;text-decoration:none}
+.card-preview-actions .card-share-hint{font-size:12px;color:var(--muted);text-align:center;margin:0;line-height:1.5}
+@media(max-width:600px){
+  .entry-overview .entry-counter{padding:10px 0 2px}
+  .entry-overview .entry-counter .entry-number{font-size:46px}
+  .entry-overview .entry-counter .entry-number.is-text{font-size:24px}
+  .entry-overview .entry-counter .counter-label{margin-top:3px}
+  .entry-overview .entry-schedule{margin:10px 0 0;padding-top:4px;gap:0}
+  .entry-overview .entry-schedule .event-detail-row{width:100%;font-size:13px;gap:8px}
+  .entry-overview .entry-schedule .youtube-icon-link{margin-left:auto}
+  .entry-list-bar{margin-top:12px}
+  .player-card-cta{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:9px 0 12px;padding:10px}
+  .player-card-cta button{width:100%}
+  .player-card-cta p{font-size:11px}
+  .champion-winner-row{gap:8px}
+  .champion-social-links{gap:4px}
+}
+
+/* Ver.2.9 — CONTACT / 大会主催者向けコラボ導線 */
+.contact-intro{margin:0 0 18px;line-height:1.7;color:var(--muted);font-size:14px}
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.contact-card{display:flex;gap:14px;align-items:flex-start;padding:17px;border:1px solid var(--border);border-radius:10px;background:var(--panel);min-width:0}
+.contact-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border);border-radius:8px;color:var(--accent);background:var(--panel2);flex:none}
+.contact-icon svg{width:22px;height:22px}
+.contact-card h3{font-size:15px;margin:0 0 6px;line-height:1.4;overflow-wrap:anywhere}
+.contact-card p{color:var(--muted);font-size:13px;margin:0;line-height:1.65;overflow-wrap:anywhere}
+.contact-actions{margin:18px 0 0;display:grid;justify-items:stretch;gap:10px}
+.contact-primary{display:flex;align-items:center;justify-content:center;min-height:48px;gap:9px;padding:12px 16px;border-radius:7px;background:var(--accent);border:1px solid var(--accent);color:#21182b;font:inherit;font-weight:700;text-decoration:none;text-align:center;cursor:pointer}
+.contact-primary:hover{filter:brightness(1.1)}
+.contact-primary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.contact-primary.is-unavailable{background:var(--panel2);border-color:var(--border);color:var(--muted);cursor:default}
+.contact-scope{margin:0;font-size:12px;color:var(--muted);line-height:1.7}
+.title-collab-callout{border-top:1px solid var(--border);padding-top:15px;margin-top:16px}
+.title-collab-callout strong{color:var(--accent);font-size:14px}
+.title-collab-callout p{margin:7px 0 11px;color:var(--muted);font-size:13px;line-height:1.7}
+.title-collab-callout .contact-primary{font-size:13px}
+.entry-promo-note{margin:0 0 9px;font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:600px){
+ .contact-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .contact-intro{margin-bottom:12px;font-size:13px}
+ .contact-card{padding:12px;gap:11px}
+ .contact-card h3{font-size:14px;margin-bottom:4px}
+ .contact-card p{font-size:12px}
+ .contact-actions{margin-top:12px}
+}
+
 </style>
 
 </head>
@@ -1047,6 +1129,10 @@ nav button{white-space:nowrap}
   <button data-page="h2h"
     onclick="openH2H()">
     MATCH UP
+  </button>
+
+  <button data-page="contact" type="button" onclick="showPage('contact')">
+    CONTACT
   </button>
 
 </nav>
@@ -1106,10 +1192,15 @@ nav button{white-space:nowrap}
 
     <div id="entryInfo" class="panel hero entry-overview"></div>
 
-    <h3 id="entryListHeading" class="section-title entry-list-heading">ENTRY LIST<small>エントリー者一覧</small></h3>
-    <input id="entrySearch"
-      placeholder="エントリー名で検索"
-      oninput="renderEntries()">
+    <div class="entry-list-bar">
+      <h3 id="entryListHeading" class="section-title entry-list-heading">ENTRY LIST<small>エントリー者一覧</small></h3>
+      <button id="entrySearchToggle" class="entry-search-toggle" type="button" aria-label="エントリー名検索を開く" aria-controls="entrySearchWrap" aria-expanded="false" onclick="toggleEntrySearch()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+      </button>
+    </div>
+    <div id="entrySearchWrap" hidden>
+      <input id="entrySearch" aria-label="エントリー名で検索" placeholder="エントリー名で検索" oninput="renderEntries()">
+    </div>
 
     <div id="entryList"
       class="entry-grid"
@@ -1206,7 +1297,37 @@ nav button{white-space:nowrap}
 
   </section>
 
-<section id="h2h" class="page"><button class="back-button" onclick="showPage(h2hReturn)">← 戻る</button><h2 class="section-title">MATCH UP<small>プレイヤー間対戦成績</small></h2><p class="note">PLAYER 1を選択すると、過去にPhaseⅠで対戦した相手がPLAYER 2に表示されます。相手を選ぶと対戦成績を確認できます。</p><div class="panel"><div class="h2h-pickers"><div><label for="h2q1">PLAYER 1</label><input id="h2q1" placeholder="固定HNで検索" oninput="h2Options(1)"><select id="h2p1" aria-label="選手1" onchange="h2FirstChanged()"></select></div><div><label for="h2q2">PLAYER 2</label><input id="h2q2" placeholder="固定HNで検索" oninput="h2Options(2)"><select id="h2p2" aria-label="選手2" onchange="h2Search()"></select></div></div><button class="guide-link" onclick="h2Search()">対戦成績を表示 →</button><select id="h2reg" aria-label="レギュレーション" onchange="h2RegChanged()"><option value="">ALL REGULATIONS</option></select></div><div id="h2result" aria-live="polite"></div></section><section id="guide" class="page"><button class="back-button" onclick="closeGuide()">← 戻る</button><h2 class="section-title">STAGE GUIDE<small>階級・ポイント・実績バッジについて</small></h2><div class="guide-tabs"><button onclick="jumpGuide('stage')">階級制度</button><button onclick="jumpGuide('points')">ポイント制度</button><button onclick="jumpGuide('badges')">実績バッジ</button><button onclick="jumpGuide('titles')">称号</button></div><div id="guideContent"></div><button class="back-button" onclick="closeGuide()">← 戻る</button></section></main>
+<section id="h2h" class="page"><button class="back-button" onclick="showPage(h2hReturn)">← 戻る</button><h2 class="section-title">MATCH UP<small>プレイヤー間対戦成績</small></h2><p class="note">PLAYER 1を選択すると、過去にPhaseⅠで対戦した相手がPLAYER 2に表示されます。相手を選ぶと対戦成績を確認できます。</p><div class="panel"><div class="h2h-pickers"><div><label for="h2q1">PLAYER 1</label><input id="h2q1" placeholder="固定HNで検索" oninput="h2Options(1)"><select id="h2p1" aria-label="選手1" onchange="h2FirstChanged()"></select></div><div><label for="h2q2">PLAYER 2</label><input id="h2q2" placeholder="固定HNで検索" oninput="h2Options(2)"><select id="h2p2" aria-label="選手2" onchange="h2Search()"></select></div></div><button class="guide-link" onclick="h2Search()">対戦成績を表示 →</button><select id="h2reg" aria-label="レギュレーション" onchange="h2RegChanged()"><option value="">ALL REGULATIONS</option></select></div><div id="h2result" aria-live="polite"></div></section><section id="guide" class="page"><button class="back-button" onclick="closeGuide()">← 戻る</button><h2 class="section-title">STAGE GUIDE<small>階級・ポイント・実績バッジ・称号について</small></h2><div class="guide-tabs"><button onclick="jumpGuide('stage')">階級制度</button><button onclick="jumpGuide('points')">ポイント制度</button><button onclick="jumpGuide('badges')">実績バッジ</button><button onclick="jumpGuide('titles')">称号</button></div><div id="guideContent"></div><button class="back-button" onclick="closeGuide()">← 戻る</button></section>
+
+<section id="contact" class="page">
+  <button id="contactBack" class="back-button" type="button" hidden onclick="returnToTitleGuide()">← 戻る</button>
+  <h2 class="section-title">CONTACT<small>配信・企画に関するご相談</small></h2>
+  <p class="contact-intro">Poke Stageへの配信オファー、企画連携、キャスターとしての参加希望を受け付けています。</p>
+  <div class="contact-grid">
+    <article class="contact-card">
+      <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span>
+      <div><h3>大会配信のご依頼</h3><p>大会の実況・解説、配信協力などのオファー。</p></div>
+    </article>
+    <article id="contactCollab" class="contact-card">
+      <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12 5 8a3.5 3.5 0 0 1 5-5l2 2m3 7 4-4a3.5 3.5 0 0 0-5-5l-2 2M9 12l-3 3a3.5 3.5 0 0 0 5 5l1-1m3-7 3 3a3.5 3.5 0 0 1-5 5l-1-1M9 12l3-3 3 3-3 3z"/></svg></span>
+      <div><h3>コラボレーション</h3><p>大会連携、限定称号の制作・付与、共同企画など。</p></div>
+    </article>
+    <article class="contact-card">
+      <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></span>
+      <div><h3>キャスター募集</h3><p>実況・解説に興味のある方、挑戦してみたい方のご応募。</p></div>
+    </article>
+    <article class="contact-card">
+      <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/></svg></span>
+      <div><h3>協賛・企画のご提案</h3><p>スポンサーシップやPoke Stageの活動に関する企画のご相談。</p></div>
+    </article>
+  </div>
+  <div class="contact-actions">
+    <a id="contactFormLink" class="contact-primary" target="_blank" rel="noopener noreferrer" hidden>ご相談・応募フォームを開く <span aria-hidden="true">↗</span></a>
+    <div id="contactFormPending" class="contact-primary is-unavailable">フォーム準備中</div>
+    <p class="contact-scope">本窓口は配信・企画・協業・キャスター応募専用です。大会運営、ルール、個別の戦績等へのお問い合わせには対応しておりません。内容を確認のうえ、必要に応じてご連絡いたします。</p>
+  </div>
+</section>
+</main>
 
 <footer>
 
@@ -1412,11 +1533,39 @@ function playerXLink(p,compact=false){
   const label=esc(p.name+'のXプロフィールを見る (@'+handle+')');
   return `<a class="${compact?'champion-x-link':'player-x-link'}" href="https://x.com/${handle}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}"><span class="x-symbol" aria-hidden="true">𝕏</span>${compact?'':`<span>@${handle}</span><span aria-hidden="true">↗</span>`}</a>`;
 }
+function youtubeIcon(){return '<svg class="youtube-symbol" viewBox="0 0 24 17" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 0h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Zm5 4.1v8.8l7-4.4-7-4.4Z"/></svg>';}
+function youtubeWatchLink(value,label,linkClass='youtube-icon-link',visibleLabel=''){
+  const url=safeUrl(value);if(!url)return '';
+  return `<a class="${linkClass}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)}" title="${esc(label)}">${youtubeIcon()}${visibleLabel?'<span>'+esc(visibleLabel)+'</span>':''}</a>`;
+}
+function normalizeYouTubeChannel(value){
+  const raw=String(value==null?'':value).trim();
+  const match=raw.match(/^https:\/\/(?:www\.)?youtube\.com\/(\@[^\/?#\s]+|(?:channel|c|user)\/[^\/?#\s]+)\/?(?:\?[^\s#]*)?(?:#[^\s]*)?$/i);
+  if(!match)return '';
+  const path=match[1];
+  if(/^channel\//i.test(path)){
+    const id=path.slice(8);
+    return /^UC[A-Za-z0-9_-]{22}$/.test(id)?'https://www.youtube.com/channel/'+id:'';
+  }
+  const prefix=path.startsWith('@')?'@':path.slice(0,path.indexOf('/')+1).toLowerCase();
+  let name;
+  try{name=decodeURIComponent(path.slice(prefix.length));}catch(e){return '';}
+  if(!/^[\p{L}\p{N}\p{M}_.-]{1,100}$/u.test(name)||name==='.'||name==='..')return '';
+  return 'https://www.youtube.com/'+prefix+encodeURIComponent(name);
+}
+function playerYouTubeLink(p,compact=false){
+  const url=normalizeYouTubeChannel(p&&p.youtubeUrl);if(!url)return '';
+  return youtubeWatchLink(url,p.name+'のYouTubeチャンネルを見る',compact?'champion-youtube-link':'player-youtube-link',compact?'':'YouTube');
+}
+function playerSocialLinks(p,compact=false){
+  const links=playerXLink(p,compact)+playerYouTubeLink(p,compact);
+  return links?`<div class="${compact?'champion-social-links':'player-social-links'}">${links}</div>`:'';
+}
 function stageMark(p,large=false){const s=DATA.stages[p.stage],src=STAGE_IMAGES[p.stage],cls='stage-mark'+(large?' large':'');return validArtwork(src)?`<img class="${cls}" data-stage="${p.stage}" src="${esc(src)}" alt="${esc(s.name)}" title="${esc(s.name)}">`:`<span class="${cls}" data-stage="${p.stage}" title="${esc(s.name)}" style="background:linear-gradient(${s.color} 45%,#eee 55%)"></span>`;}
 
 function pointPanel(p){const s=DATA.stages[p.stage],next=DATA.stages[p.stage+1],pct=next?Math.max(0,Math.min(100,(p.points-s.min)/(next.min-s.min)*100)):100;return `<div class="point-panel"><div class="point-heading"><div><div class="point-caption">累計ポイント</div><div class="stat-value">${formatMetric(p.points,'points')}</div></div><button class="guide-link" onclick="openGuide('stage')">階級について ⓘ</button></div><div class="point-bar"><span style="width:${pct}%;background:${s.color}"></span></div><div class="note">${next?esc(next.name)+'まであと '+(next.min-p.points).toLocaleString()+'pt':'最高階級到達'}</div><div class="profile-stats">${stat('PhaseⅠ',p.phase1Points.toLocaleString()+'pt')}${stat('PhaseⅡ',p.phase2Points.toLocaleString()+'pt')}</div></div>`;}
 function phaseTable(rows,clickable=false){return rows.length?`<div class="table-wrap"><table><thead><tr><th>大会</th><th>順位</th><th>使用HN</th><th>獲得pt</th></tr></thead><tbody>${rows.map(r=>`<tr ${clickable?`class="clickable" onclick="openPlayer('${r.playerId}')"`:''}><td>Act.${r.act}</td><td>${({1:'優勝',2:'準優勝',3:'BEST4',5:'BEST8'})[r.rank]}</td><td>${esc(r.name)}</td><td>${r.points.toLocaleString()}pt</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">公開記録がありません。</div>';}
-function streamRow(r){return `<div class="stream-row"><div><strong>Act.${r.act} / Phase ${esc(r.phase.replace('Phase',''))}</strong><div class="note">${esc(r.round)} / vs ${esc(r.opponent)}</div></div>${safeUrl(r.youtube)?`<a href="${safeUrl(r.youtube)}" target="_blank" rel="noopener noreferrer">視聴する</a>`:''}</div>`;}
+function streamRow(r){return `<div class="stream-row"><div><strong>Act.${r.act} / Phase ${esc(r.phase.replace('Phase',''))}</strong><div class="note">${esc(r.round)} / vs ${esc(r.opponent)}</div></div>${youtubeWatchLink(r.youtube,'Act.'+r.act+' / '+r.phase+'の配信を見る')}</div>`;}
 function extraProfile(p){return `<h2 class="section-title phase-heading">PhaseⅡ</h2><div class="panel"><div class="profile-stats">${stat('優勝',p.championships+'回')}${stat('準優勝',p.runnerUps+'回')}${stat('BEST4（3位）',p.best4+'回')}</div></div>${phaseTable(p.phase2History)}<h2 class="section-title">STREAM APPEARANCES<small>配信卓登場記録</small></h2><div class="panel">${stat('登録済み配信卓登場数',p.streams.length+'回')}${p.streams.slice(0,5).map(streamRow).join('')}${p.streams.length>5?`<details class="stream-more"><summary>残り${p.streams.length-5}件を表示する</summary>${p.streams.slice(5).map(streamRow).join('')}</details>`:''}</div>`;}
 
 
@@ -1642,6 +1791,7 @@ function loadData() {
         setupRegulations();
         renderHome();
         renderNews();
+        renderContact();
         renderAttendance();
         if(currentPage==='guide')renderGuide();
 
@@ -1917,6 +2067,7 @@ function showPage(page) {
   if(page==='ranking'){syncRankingResponsive();renderRanking();}
   if(page==='home'||page==='entry')refreshTournamentThumbnail();
   if(page==='archive')renderArchive();
+  if(page==='contact'){document.getElementById('contactBack').hidden=was!=='guide';renderContact();}
   if(page==='championsPage'){
     if(was!==page && Date.now()-championState.openedAt>300000)championReset();
     renderChampions();
@@ -1933,14 +2084,55 @@ function showPage(page) {
 
 
 // ========================================
-// HOME
+// CONTACT / HOME
 // ========================================
+function normalizeContactFormUrl(value){
+  const raw=String(value==null?'':value).trim();
+  const full=raw.match(/^https:\/\/docs\.google\.com\/forms\/d\/(?:e\/)?[A-Za-z0-9_-]+\/viewform\/?(?:\?[^\s#]*)?(?:#[^\s]*)?$/);
+  const short=raw.match(/^https:\/\/forms\.gle\/[A-Za-z0-9_-]+\/?(?:\?[^\s#]*)?(?:#[^\s]*)?$/);
+  return full||short?raw.split(/[?#]/)[0].replace(/\/$/,''):'';
+}
+function renderContact(){
+  if(!DATA)return;
+  const url=normalizeContactFormUrl(DATA.config.contactForm);
+  const link=document.getElementById('contactFormLink'),pending=document.getElementById('contactFormPending');
+  link.hidden=!url;pending.hidden=Boolean(url);
+  if(url)link.href=url;else link.removeAttribute('href');
+}
+function returnToTitleGuide(){showPage('guide');jumpGuide('titles');}
+function advertisedActNote(config){
+  const q=new URL(window.location.href).searchParams;
+  const expected=q.get('act');
+  if(q.get('page')!=='entry'||!expected||!/^\d{1,6}$/.test(expected)||Number(expected)===Number(config.act))return '';
+  return '<p class="entry-promo-note">このリンクは'+esc(actLabel(Number(expected)))+'の告知です。現在の開催情報を表示しています。</p>';
+}
 
 function actLabel(act){return 'Act.'+String(act).padStart(2,'0');}
 function eventLabel(act){const e=DATA.events.find(e=>e.act===Number(act));return actLabel(act)+(e&&e.regulation?' ｜ '+e.regulation:'');}
 function eventDetails(event, fallback='', phase1Only=false){
   const e=event||{};
-  return [["PhaseⅠ",e.phase1Date||fallback,e.phase1Youtube],["PhaseⅡ",e.phase2Date,e.phase2Youtube]].filter(([phase,date,url])=>(!phase1Only||phase==="PhaseⅠ")&&(date||safeUrl(url))).map(([phase,date,url])=>`<div style="margin:6px 0"><strong>${phase}</strong>${date?'　'+esc(date):''}${safeUrl(url)?`　<a href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">配信を見る</a>`:''}</div>`).join('');
+  return [["PhaseⅠ",e.phase1Date||fallback,e.phase1Youtube],["PhaseⅡ",e.phase2Date,e.phase2Youtube]]
+    .filter(([phase,date,url])=>(!phase1Only||phase==="PhaseⅠ")&&(date||safeUrl(url)))
+    .map(([phase,date,url])=>`<div class="event-detail-row"><strong>${phase}</strong>${date?`<span class="event-date">${esc(date)}</span>`:''}${youtubeWatchLink(url,phase+'の配信を見る')}</div>`).join('');
+}
+function tournamentDateKey(value){
+  const text=String(value||'').normalize('NFKC');
+  const m=text.match(/(?:^|[^0-9])(\d{4})\s*[\/年.\-]\s*(\d{1,2})\s*[\/月.\-]\s*(\d{1,2})(?!\d)/);
+  if(!m)return '';
+  const year=Number(m[1]),month=Number(m[2]),day=Number(m[3]);
+  const date=new Date(Date.UTC(year,month-1,day));
+  if(date.getUTCFullYear()!==year||date.getUTCMonth()!==month-1||date.getUTCDate()!==day)return '';
+  return date.toISOString().slice(0,10);
+}
+function homeTournamentHeading(config,event,now=Date.now()){
+  const status=String(config.status||'').normalize('NFKC').replace(/[\s！!。]+/g,'');
+  if(['大会開催中','開催中','大会進行中','進行中','PhaseI開催中','PhaseII開催中','Phase1開催中','Phase2開催中'].includes(status))return 'LIVE TOURNAMENT';
+  if(['大会終了','開催終了','大会終了済み','終了済み','大会終了しました','終了'].includes(status))return 'LATEST TOURNAMENT';
+  if(isEntryOpen(status))return 'NEXT TOURNAMENT';
+  const dates=[event?.phase1Date,event?.phase2Date,config.schedule].map(tournamentDateKey).filter(Boolean).sort();
+  const today=new Date(now+9*60*60*1000).toISOString().slice(0,10);
+  if(dates.length)return dates[dates.length-1]<today?'LATEST TOURNAMENT':'NEXT TOURNAMENT';
+  return 'NEXT TOURNAMENT';
 }
 // Config「募集状況」が明示的に受付中の場合のみENTRYを初期表示する。
 // 一覧の公開設定は募集状況とは別。定期更新、タブ切り替えでは強制移動しない。
@@ -1953,7 +2145,7 @@ function openInitialPage() {
   const id=params.get('player');
   if(id && /^p[A-Za-z0-9_-]{22}$/.test(id)){openPlayer(id);return;}
   const page=params.get('page');
-  if(page==='home'||page==='entry'){showPage(page);return;}
+  if(page==='home'||page==='entry'||page==='contact'){showPage(page);return;}
   if(isEntryOpen(DATA.config.status))showPage('entry');
 }
 function showEntryList(){
@@ -1982,7 +2174,7 @@ function tournamentParticipationActions(config, page) {
     </div>`;
   }
   const primary=discord
-    ? `<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">${open?'Discordでエントリーする':'大会Discordを見る'} <span aria-hidden="true">↗</span></a>`
+    ? `<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">大会に参加する <span aria-hidden="true">↗</span></a>`
     : (open?'<p class="note">参加先の案内をお待ちください。</p>':'');
   return `<div class="tournament-actions">${primary}${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項を見る</a>`:''}</div>`;
 }
@@ -1999,7 +2191,7 @@ function renderHome() {
     <div class="hero-top">
       <div class="tournament-participation">
         <div class="home-banner">
-          <div class="eyebrow">NEXT TOURNAMENT</div>
+          <div class="eyebrow">${homeTournamentHeading(c,nextEvent)}</div>
           <h1>${tournamentActText(c.act)}</h1>
           ${nextEvent&&nextEvent.regulation?`<div class="note">${esc(nextEvent.regulation)}</div>`:""}
           <div class="date">${eventDetails(nextEvent,c.schedule,true)}</div>
@@ -2155,6 +2347,15 @@ function refreshTournamentThumbnail(){
     }).catch(()=>{ENTRY_THUMBNAIL_URL='';paintTournamentThumbnail();})
     .finally(()=>{clearTimeout(timer);entryThumbnailPending=null;});
 }
+function toggleEntrySearch(){
+  const wrap=document.getElementById('entrySearchWrap'),button=document.getElementById('entrySearchToggle'),input=document.getElementById('entrySearch');
+  const open=wrap.hidden;
+  wrap.hidden=!open;
+  button.setAttribute('aria-expanded',String(open));
+  button.setAttribute('aria-label',open?'エントリー名検索を閉じる':'エントリー名検索を開く');
+  if(open)input.focus();
+  else{input.value='';renderEntries();}
+}
 function renderEntries() {
 
   if (!DATA) return;
@@ -2166,6 +2367,7 @@ function renderEntries() {
   const c=DATA.config;
   const nextEvent=DATA.events.find(e=>e.act===Number(c.act));
   document.getElementById('entryInfo').innerHTML = `
+    ${advertisedActNote(c)}
     <div class="hero-top">
       <div class="tournament-participation">
         <div class="entry-banner">
@@ -2175,7 +2377,6 @@ function renderEntries() {
           ${tournamentStatus(c)}
         </div>
         ${tournamentParticipationActions(c,'entry')}
-        <div class="date entry-schedule">${eventDetails(nextEvent,c.schedule)}</div>
       </div>
       <div class="entry-counter">
         <div class="eyebrow">CURRENT ENTRIES</div>
@@ -2186,6 +2387,7 @@ function renderEntries() {
           : '現在、エントリー一覧は公開されていません。'}</p>
       </div>
     </div>
+    <div class="date entry-schedule">${eventDetails(nextEvent,c.schedule)}</div>
   `;
 
   paintTournamentThumbnail();
@@ -2889,13 +3091,14 @@ function renderPlayer(id) {
         <div class="profile-identity">
           <div class="profile-name">${esc(p.name)}</div>
           <div class="profile-stage-name" style="color:${DATA.stages[p.stage].color}">${esc(DATA.stages[p.stage].name)}</div>
-          ${playerXLink(p)}
+          ${playerSocialLinks(p)}
         </div>
       </div>
       ${pointPanel(p)}
+      ${sharePanel(p)}
       ${achievementPanel(p)}
       <div id="playerTitles" hidden></div>
-      ${sharePanel(p)}<button class="guide-link" onclick="openH2H('${p.id}')">MATCH UP →</button><h2 class="section-title phase-heading">CAREER RECORDS<small>通算戦績</small></h2>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">${profileShareLink(p)}<button class="guide-link" onclick="openH2H('${p.id}')">MATCH UP →</button></div><h2 class="section-title phase-heading">CAREER RECORDS<small>通算戦績</small></h2>
       <div class="profile-stats">
 
         ${stat(
@@ -3096,7 +3299,8 @@ function renderFooter() {
 
 
 function regulations(){return [...new Set(DATA.events.map(e=>String(e.regulation||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));}
-function setupRegulations(){const el=document.getElementById('rankingReg'),old=el.value;el.innerHTML='<option value="">通算</option>'+regulations().map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');if([...el.options].some(o=>o.value===old))el.value=old;}
+function shortRegulationLabel(reg){return String(reg).replace(/^レギュレーション[\s:：]*/,'').trim()||reg;}
+function setupRegulations(){const el=document.getElementById('rankingReg'),old=el.value;el.innerHTML='<option value="">通算</option>'+regulations().map(r=>`<option value="${esc(r)}">${esc(shortRegulationLabel(r))}</option>`).join('');if([...el.options].some(o=>o.value===old))el.value=old;}
 function regulationStats(p,reg){const acts=new Set(DATA.events.filter(e=>String(e.regulation||'').trim()===reg).map(e=>e.act));const history=p.history.filter(r=>acts.has(r.act)),phase2=p.phase2History.filter(r=>acts.has(r.act));const known=history.filter(r=>[r.wins,r.losses,r.draws].every(v=>v!==null&&Number.isFinite(v)));const wins=known.reduce((n,r)=>n+r.wins,0),matches=known.reduce((n,r)=>n+r.wins+r.losses+r.draws,0),rates=history.map(r=>r.rate).filter(v=>v!==null&&Number.isFinite(v));return {...p,appearances:history.length,knownRecords:known.length,wins,matches,winRate:matches?wins/matches*100:null,bestRate:rates.length?Math.max(...rates):null,phase2Count:phase2.length,championships:phase2.filter(r=>r.rank===1).length,points:history.reduce((n,r)=>n+(r.wins||0)*DATA.pointRules.winPoint,0)+phase2.reduce((n,r)=>n+r.points,0)};}
 function regulationProfile(p){const rows=regulations().map(r=>({reg:r,...regulationStats(p,r)})).filter(r=>r.appearances||r.phase2Count);return `<h2 class="section-title">REGULATION RECORDS<small>レギュレーション別戦績</small></h2>${rows.length?`<div class="table-wrap"><table><thead><tr><th>ルール</th><th>参加</th><th>勝利数</th><th>最高レート</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.reg)}</td><td>${r.appearances}回</td><td>${r.knownRecords?r.wins+'勝':'—'}</td><td>${formatMetric(r.bestRate,'bestRate')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="note">対象記録がありません。</div>'}`;}
 function ordinal(n){return n+([11,12,13].includes(n%100)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));}
@@ -3105,7 +3309,20 @@ function recentResults(p){const score=a=>{const q=p.phase2History.find(r=>r.act=
 function renderNews(){const rows=DATA.news||[];document.getElementById('newsSection').hidden=!rows.length;document.getElementById('newsList').innerHTML=rows.map(r=>`<div class="news-item"><div class="note">${esc(r.date)}</div><strong>${esc(r.title)}</strong><div style="white-space:pre-wrap">${esc(r.body)}</div>${safeUrl(r.url)?`<a href="${safeUrl(r.url)}" target="_blank" rel="noopener noreferrer">詳細を見る →</a>`:''}</div>`).join('');}
 
 function playerShareUrl(p){try{const u=new URL(DATA.siteUrl);if(u.protocol!=='https:')return '';u.searchParams.set('player',p.id);return u.href;}catch(e){return '';}}
-function sharePanel(p){const url=playerShareUrl(p);if(!url)return '<div class="share-row"><button id="savePlayerCard" onclick="savePlayerCard()">プレイヤーカードを作成</button></div>';const message=['POKE STAGE CUP 通算戦績',p.name,DATA.stages[p.stage].name+'｜'+p.points+'pt','大会参加：'+p.appearances+'回','PhaseⅡ出場：'+p.phase2Count+'回','優勝：'+p.championships+'回'].join('\n');const x='https://twitter.com/intent/tweet?text='+encodeURIComponent(message)+'&url='+encodeURIComponent(url)+'&hashtags='+encodeURIComponent('PSカップ');return `<div class="share-row"><button id="savePlayerCard" onclick="savePlayerCard()">プレイヤーカードを作成</button><a href="${esc(x)}" target="_blank" rel="noopener noreferrer">Xでシェア</a></div>`;}
+function playerCardPostUrl(p){
+  const url=playerShareUrl(p);
+  if(!url)return '';
+  const message=['POKE STAGE CUPのプレイヤーカードを作成しました！','','▼ 自分の大会戦績',url,'','#PSカップ'].join('\n');
+  return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(message);
+}
+function sharePanel(p){
+  return `<div class="player-card-cta"><div><strong>PLAYER CARD</strong><p>大会戦績や実績を1枚の画像に。保存してXでシェアしよう。</p></div><button id="savePlayerCard" type="button" onclick="savePlayerCard()">プレイヤーカードを作成</button></div>`;
+}
+function profileShareLink(p){
+  const url=playerShareUrl(p);if(!url)return '';
+  const message=['POKE STAGE CUP｜大会戦績','','▼ '+p.name+'の個人ページ',url,'','#PSカップ'].join('\n');
+  return `<a class="guide-link" href="${esc('https://twitter.com/intent/tweet?text='+encodeURIComponent(message))}" target="_blank" rel="noopener noreferrer">個人ページをXでシェア</a>`;
+}
 function badgeDefinitions(p={}){return [
  ['trophy','CHAMPION','優勝回数',p.championships||0,[1,2,3],'回'],
  ['medal','PHASE Ⅱ','PhaseⅡ出場回数',p.phase2Count||0,[1,3,6],'回'],
@@ -3173,7 +3390,7 @@ let guideReturn='home';
 function openGuide(section){if(!DATA)return;if(currentPage!=='guide')guideReturn=currentPage;renderGuide();showPage('guide');jumpGuide(section);}
 function closeGuide(){showPage(guideReturn);}
 function jumpGuide(section){const el=document.getElementById('guide-'+section);if(el)el.scrollIntoView({block:'start'});}
-function renderGuide(){if(!DATA)return;const rules=DATA.pointRules;document.getElementById('guideContent').innerHTML=`<div id="guide-stage" class="panel guide-section"><h2>STAGE SYSTEM</h2><p>大会で獲得した累計ポイントに応じて階級が昇格します。</p>${DATA.stages.map((s,i)=>`<div class="guide-stage">${stageMark({stage:i},true)}<div><strong>${esc(s.name)}</strong><div class="note">${s.min.toLocaleString()} pt ～</div></div></div>`).reverse().join('')}</div><div id="guide-points" class="panel guide-section"><h2>POINT SYSTEM</h2><p>PhaseⅠとPhaseⅡのポイントを合算します。ポイントは大会ごとに累積し、原則として減少しません。</p><div class="table-wrap"><table><thead><tr><th>獲得条件</th><th>ポイント</th></tr></thead><tbody>${[['PhaseⅠ 1勝ごと',rules.winPoint],['PhaseⅡ 優勝',rules.phase2[1]],['PhaseⅡ 準優勝',rules.phase2[2]],['PhaseⅡ BEST4',rules.phase2[3]],['PhaseⅡ BEST8',rules.phase2[5]]].map(([n,v])=>`<tr><td>${n}</td><td>${v.toLocaleString()} pt</td></tr>`).join('')}</tbody></table></div><p class="note">PhaseⅡは最終順位に対応するポイントのみ付与します。</p></div><div id="guide-badges" class="panel guide-section"><h2>ACHIEVEMENTS</h2><p>階級とは別に、条件を達成した実績バッジを獲得できます。</p>${badgeGuide()}</div><div id="guide-titles" class="panel guide-section"><h2>称号（TITLE）</h2><p>大会での優勝など、特別な功績を称えて付与される称号です。</p><p>獲得した称号は、プレイヤー詳細ページに表示されます。</p></div>`;}
+function renderGuide(){if(!DATA)return;const rules=DATA.pointRules;document.getElementById('guideContent').innerHTML=`<div id="guide-stage" class="panel guide-section"><h2>STAGE SYSTEM</h2><p>大会で獲得した累計ポイントに応じて階級が昇格します。</p>${DATA.stages.map((s,i)=>`<div class="guide-stage">${stageMark({stage:i},true)}<div><strong>${esc(s.name)}</strong><div class="note">${s.min.toLocaleString()} pt ～</div></div></div>`).reverse().join('')}</div><div id="guide-points" class="panel guide-section"><h2>POINT SYSTEM</h2><p>PhaseⅠとPhaseⅡのポイントを合算します。ポイントは大会ごとに累積し、原則として減少しません。</p><div class="table-wrap"><table><thead><tr><th>獲得条件</th><th>ポイント</th></tr></thead><tbody>${[['PhaseⅠ 1勝ごと',rules.winPoint],['PhaseⅡ 優勝',rules.phase2[1]],['PhaseⅡ 準優勝',rules.phase2[2]],['PhaseⅡ BEST4',rules.phase2[3]],['PhaseⅡ BEST8',rules.phase2[5]]].map(([n,v])=>`<tr><td>${n}</td><td>${v.toLocaleString()} pt</td></tr>`).join('')}</tbody></table></div><p class="note">PhaseⅡは最終順位に対応するポイントのみ付与します。</p></div><div id="guide-badges" class="panel guide-section"><h2>ACHIEVEMENTS</h2><p>階級とは別に、条件を達成した実績バッジを獲得できます。</p>${badgeGuide()}</div><div id="guide-titles" class="panel guide-section"><h2>称号（TITLE）</h2><p>大会での優勝など、特別な功績を称えて付与される称号です。</p><p>獲得した称号は、プレイヤー詳細ページに表示されます。</p><div class="title-collab-callout"><strong>大会主催者の皆さまへ</strong><p>主催大会の優勝者などに限定称号を付与するコラボレーションもご相談いただけます。大会名や企画内容を添えて、CONTACTよりご連絡ください。</p><button class="contact-primary" type="button" onclick="showPage('contact')">称号コラボのご相談 →</button></div></div>`;}
 function renderAttendance(){const rows=DATA.attendance||[],el=document.getElementById('attendanceChart');if(!rows.length){el.textContent='大会記録がありません。';return;}const w=Math.max(300,rows.length*42+40),max=Math.max(1,...rows.map(r=>r.count));el.innerHTML=`<svg viewBox="0 0 ${w} 180" style="width:${w}px" role="img" aria-label="大会別参加人数">${rows.map((r,i)=>{const x=20+i*42,b=r.count/max*120;return `<rect x="${x}" y="${145-b}" width="28" height="${b}" rx="3" fill="#9278c4"/><text x="${x+14}" y="${140-b}" text-anchor="middle" fill="#f6f4fa" font-size="11">${r.count}</text><text x="${x+14}" y="162" text-anchor="middle" fill="#a39aaf" font-size="10">${r.act}</text>`;}).join('')}<text x="${w/2}" y="177" text-anchor="middle" fill="#a39aaf" font-size="10">Act.</text></svg>`;}
 
 
@@ -3354,13 +3571,13 @@ function renderChampions(){
   select.value=championState.regulation;
   const all=championRows(), visible=all.slice(0,championState.limit);
   document.getElementById('championList').innerHTML=visible.length?visible.map(r=>{
-    const url=safeUrl(r.event.phase2Youtube), reg=String(r.event.regulation||'').trim();
+    const reg=String(r.event.regulation||'').trim();
     return `<article class="champion-history-card">
       <div class="champion-event"><strong>${actLabel(r.act)}</strong>${reg?`<span>${esc(reg)}</span>`:''}</div>
-      <div class="champion-winner-row"><button type="button" class="champion-winner" onclick="openPlayer('${r.playerId}')" aria-label="${esc(r.player.name)}の個人戦績を見る">${esc(r.player.name)}<span aria-hidden="true"> ›</span></button>${playerXLink(r.player,true)}</div>
+      <div class="champion-winner-row"><button type="button" class="champion-winner" onclick="openPlayer('${r.playerId}')" aria-label="${esc(r.player.name)}の個人戦績を見る">${esc(r.player.name)}<span aria-hidden="true"> ›</span></button>${playerSocialLinks(r.player,true)}</div>
       <div class="champion-team-label">使用パーティ</div>
       <div class="champion-team" data-champion-act="${r.act}" data-champion-player="${r.playerId}"></div>
-      ${url?`<a class="champion-archive" href="${url}" target="_blank" rel="noopener noreferrer">▶　PhaseⅡ アーカイブを見る</a>`:''}
+      ${youtubeWatchLink(r.event.phase2Youtube,'PhaseⅡ アーカイブを見る','champion-archive','PhaseⅡ アーカイブ')}
     </article>`;
   }).join(''):'<div class="empty">公開されている優勝記録がありません。</div>';
   const more=document.getElementById('championMore');
@@ -3540,14 +3757,18 @@ document.addEventListener(
 );
 
 let cardBusy=false;
-function showCardPreview(blob,filename){
+function showCardPreview(blob,filename,p){
  const dialog=document.getElementById('cardPreview');
  const img=document.getElementById('cardPreviewImage');
  const save=document.getElementById('cardPreviewSave');
+ const share=document.getElementById('cardPreviewShare');
+ const postUrl=playerCardPostUrl(p);
+ share.hidden=!postUrl;
+ if(postUrl)share.href=postUrl;else share.removeAttribute('href');
  const url=URL.createObjectURL(blob);
  img.src=url;save.href=url;save.download=filename;
  dialog.scrollTop=0;
- dialog.addEventListener('close',()=>{img.removeAttribute('src');save.removeAttribute('href');URL.revokeObjectURL(url);},{once:true});
+ dialog.addEventListener('close',()=>{img.removeAttribute('src');save.removeAttribute('href');share.removeAttribute('href');share.hidden=true;URL.revokeObjectURL(url);},{once:true});
  dialog.showModal();
 }
 function cardRpc(name,...args){return new Promise((resolve,reject)=>{const runner=pscRpc().withSuccessHandler(resolve).withFailureHandler(reject);runner[name](...args);});}
@@ -3586,7 +3807,7 @@ async function savePlayerCard(){
   if(DATA.revision!==assets.revision||selectedPlayer!==p.id||currentPage!=='player')throw Error('表示中の選手が変わりました。');
   const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG生成に失敗しました。')),'image/png'));
   if(DATA.revision!==assets.revision||selectedPlayer!==p.id||currentPage!=='player')throw Error('表示中の選手が変わりました。');
-  showCardPreview(blob,'POKE_STAGE_CUP_'+p.name.replace(/[\\/:*?"<>|]/g,'_')+'.png');
+  showCardPreview(blob,'POKE_STAGE_CUP_'+p.name.replace(/[\\/:*?"<>|]/g,'_')+'.png',p);
  }catch(e){alert('カードを生成できませんでした。\n'+(e.message||'再度お試しください。'));}finally{cardBusy=false;const b=document.getElementById('savePlayerCard');if(b){b.disabled=false;b.textContent='プレイヤーカードを作成';}}
 }
 
@@ -3596,7 +3817,7 @@ async function savePlayerCard(){
  <div class="card-preview-head"><strong id="cardPreviewHeading">PLAYER CARD</strong><button type="button" class="card-close-x" onclick="document.getElementById('cardPreview').close()" aria-label="閉じる">✕</button></div>
  <img id="cardPreviewImage" alt="生成されたプレイヤーカード">
  <p class="card-save-hint"><span aria-hidden="true">↑</span><span class="card-hint-touch">画像を長押しして保存してください</span><span class="card-hint-desktop">画像を右クリックして保存できます</span></p>
- <div class="card-preview-actions"><a id="cardPreviewSave">画像を保存</a><button type="button" onclick="document.getElementById('cardPreview').close()">‹　個人ページに戻る</button></div>
+ <div class="card-preview-actions"><a id="cardPreviewSave">画像を保存</a><a id="cardPreviewShare" target="_blank" rel="noopener noreferrer" hidden><span class="x-symbol" aria-hidden="true">𝕏</span> Xに投稿する</a><p class="card-share-hint">先に画像を保存し、Xの投稿画面で画像を添付してください。</p><button type="button" onclick="document.getElementById('cardPreview').close()">‹　個人ページに戻る</button></div>
 </dialog>
 </body>
 
