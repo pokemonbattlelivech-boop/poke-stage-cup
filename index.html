@@ -833,11 +833,11 @@ nav button{white-space:nowrap}
   .rival-count{font-size:17px}
   .rival-expanded{margin:0 6px 6px;padding:13px 10px}
 }
-/* Ver.2.6.1 — ENTRYの配色・情報順 / 数値のみのバッジ進捗 */
+/* Ver.2.6.2 — HOME・ENTRYの主要ボタンをDiscordブルーに統一 */
 .tournament-participation{min-width:0;flex:1;}
 .tournament-actions{display:grid;gap:8px;margin-top:20px;}
 .tournament-primary,.tournament-secondary{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;width:100%;padding:13px 16px;text-align:center;text-decoration:none;border-radius:7px;font:inherit;font-weight:700;line-height:1.45;overflow-wrap:anywhere;cursor:pointer;}
-.tournament-primary{background:var(--accent);border:1px solid var(--accent);color:#211a2b;}
+.tournament-primary{background:var(--discord);border:1px solid var(--discord);color:#fff;}
 .tournament-primary:hover{filter:brightness(1.1);}
 .tournament-secondary{background:transparent;border:1px solid #625772;color:var(--accent);font-size:13px;}
 .tournament-secondary:hover{background:var(--panel2);}
@@ -1861,7 +1861,7 @@ function tournamentParticipationActions(config, page) {
     </div>`;
   }
   const primary=discord
-    ? `<a class="${open?'discord tournament-primary':'tournament-secondary'}" href="${discord}" target="_blank" rel="noopener noreferrer">${open?'Discordでエントリーする':'大会Discordを見る'} <span aria-hidden="true">↗</span></a>`
+    ? `<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">${open?'Discordでエントリーする':'大会Discordを見る'} <span aria-hidden="true">↗</span></a>`
     : (open?'<p class="note">参加先の案内をお待ちください。</p>':'');
   return `<div class="tournament-actions">${primary}${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項を見る</a>`:''}</div>`;
 }
