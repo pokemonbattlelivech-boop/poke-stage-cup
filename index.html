@@ -1063,8 +1063,9 @@ nav button{white-space:nowrap}
 .contact-scope{margin:0;font-size:12px;color:var(--muted);line-height:1.7}
 .title-collab-callout{border-top:1px solid var(--border);padding-top:15px;margin-top:16px}
 .title-collab-callout strong{color:var(--accent);font-size:14px}
-.title-collab-callout p{margin:7px 0 11px;color:var(--muted);font-size:13px;line-height:1.7}
-.title-collab-callout .contact-primary{font-size:13px}
+.title-collab-callout p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+.title-collab-link{display:inline;padding:0;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.title-collab-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 .entry-promo-note{margin:0 0 9px;font-size:12px;color:var(--muted);line-height:1.5}
 @media(max-width:600px){
  .contact-grid{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -1082,6 +1083,34 @@ nav button{white-space:nowrap}
 .entry-sync-status .sync-time{color:var(--muted);font-size:11px}
 .entry-sync-status .sync-label{font-weight:700}
 
+/* Ver.3.0.1 — PhaseⅠ 参加ガイド / 個人ページのカード導線 */
+.tournament-support-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.tournament-support-actions.has-rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tournament-support-actions .tournament-secondary{min-width:0;min-height:44px;padding:9px 8px;gap:5px;white-space:nowrap}
+.play-guide-intro{color:var(--muted);margin:0 0 18px;font-size:13px;line-height:1.65}
+.play-guide-group{border:1px solid var(--border);background:var(--panel);border-radius:12px;overflow:hidden;margin:0 0 12px}
+.play-guide-group h3{margin:0;padding:12px 16px;background:var(--panel2);color:var(--accent);font-size:13px;letter-spacing:.06em;border-bottom:1px solid var(--border)}
+.play-guide-steps{list-style:none;padding:0;margin:0}
+.play-guide-steps>li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:13px;padding:16px;align-items:start}
+.play-guide-steps>li+li{border-top:1px solid var(--border)}
+.play-guide-number{display:grid;place-items:center;width:32px;height:32px;line-height:1;color:var(--accent);background:var(--panel2);border:1px solid #625276;border-radius:9px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.play-guide-steps h4{margin:0 0 5px;color:var(--white);font-size:15px;line-height:1.5}
+.play-guide-steps p{margin:0;color:var(--muted);font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.play-guide-steps p+p{margin-top:5px}
+.play-guide-steps strong{color:var(--white);font-weight:700}
+.play-guide-actions{margin:16px 0 0}
+.play-guide-actions .tournament-actions{margin-top:0}
+#playerTitles:not([hidden])+.player-card-cta{margin-top:24px}
+@media(max-width:600px){
+ .tournament-support-actions{gap:6px}
+ .tournament-support-actions .tournament-secondary{font-size:12px;padding:8px 5px}
+ .play-guide-intro{margin-bottom:12px}
+ .play-guide-group h3{padding:10px 12px}
+ .play-guide-steps>li{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px}
+ .play-guide-number{width:30px;height:30px;font-size:14px}
+ .play-guide-steps h4{font-size:14px}
+ #playerTitles:not([hidden])+.player-card-cta{margin-top:16px}
+}
 </style>
 
 </head>
@@ -1305,6 +1334,29 @@ nav button{white-space:nowrap}
   </section>
 
 <section id="h2h" class="page"><button class="back-button" onclick="showPage(h2hReturn)">← 戻る</button><h2 class="section-title">MATCH UP<small>プレイヤー間対戦成績</small></h2><p class="note">PLAYER 1を選択すると、過去にPhaseⅠで対戦した相手がPLAYER 2に表示されます。相手を選ぶと対戦成績を確認できます。</p><div class="panel"><div class="h2h-pickers"><div><label for="h2q1">PLAYER 1</label><input id="h2q1" placeholder="固定HNで検索" oninput="h2Options(1)"><select id="h2p1" aria-label="選手1" onchange="h2FirstChanged()"></select></div><div><label for="h2q2">PLAYER 2</label><input id="h2q2" placeholder="固定HNで検索" oninput="h2Options(2)"><select id="h2p2" aria-label="選手2" onchange="h2Search()"></select></div></div><button class="guide-link" onclick="h2Search()">対戦成績を表示 →</button><select id="h2reg" aria-label="レギュレーション" onchange="h2RegChanged()"><option value="">ALL REGULATIONS</option></select></div><div id="h2result" aria-live="polite"></div></section><section id="guide" class="page"><button class="back-button" onclick="closeGuide()">← 戻る</button><h2 class="section-title">STAGE GUIDE<small>階級・ポイント・実績バッジ・称号について</small></h2><div class="guide-tabs"><button onclick="jumpGuide('stage')">階級制度</button><button onclick="jumpGuide('points')">ポイント制度</button><button onclick="jumpGuide('badges')">実績バッジ</button><button onclick="jumpGuide('titles')">称号</button></div><div id="guideContent"></div><button class="back-button" onclick="closeGuide()">← 戻る</button></section>
+
+<section id="participationGuide" class="page">
+  <button class="back-button" type="button" onclick="showPage('entry')">← ENTRYに戻る</button>
+  <h2 class="section-title">HOW TO PLAY<small>PhaseⅠ 大会参加ガイド</small></h2>
+  <p class="play-guide-intro">Discordで参加登録、対戦相手の検索、対戦結果の報告を行います。</p>
+  <div class="play-guide-group">
+    <h3>大会開始前</h3>
+    <ol class="play-guide-steps" role="list">
+      <li><span class="play-guide-number" aria-hidden="true">1</span><div><h4>大会Discordに参加する</h4><p>ENTRYページの「大会に参加する」から、大会のDiscordサーバーに参加します。</p></div></li>
+      <li><span class="play-guide-number" aria-hidden="true">2</span><div><h4>PRPで参加登録する</h4><p>Discordの「✅｜参加登録」チャンネルを開き、PRPの大会募集メッセージにある緑色の<strong>「参加登録」</strong>ボタンを押します。</p></div></li>
+    </ol>
+  </div>
+  <div class="play-guide-group">
+    <h3>大会開始後</h3>
+    <ol class="play-guide-steps" role="list" start="3">
+      <li><span class="play-guide-number" aria-hidden="true">3</span><div><h4>対戦相手を探す</h4><p>大会の開始時刻になったら、「⚔️｜マッチング」チャンネルから対戦相手を探します。マッチングが成立すると、PRPが対戦用のスレッドを作成します。</p></div></li>
+      <li><span class="play-guide-number" aria-hidden="true">4</span><div><h4>対戦ルームを作成する</h4><p>マッチング成立メッセージで<strong>左に名前が表示されているプレイヤー</strong>が、ゲーム内でプライベートマッチのルームを作成します。</p><p>作成したルームIDを、PRPが作った対戦用スレッドにテキストメッセージで送信します。もう一方のプレイヤーはルームIDを使用して入室し、対戦を開始します。</p></div></li>
+      <li><span class="play-guide-number" aria-hidden="true">5</span><div><h4>対戦結果を報告する</h4><p>対戦終了後、勝利したプレイヤーがスレッド内の自分の名前が付いた<strong>「〇〇の勝利」</strong>ボタンを押します。</p><p>引き分けの場合は「引き分け（両者敗北）」ボタンを押します。</p></div></li>
+      <li><span class="play-guide-number" aria-hidden="true">6</span><div><h4>対戦結果を承認する</h4><p>勝利報告後、負けたプレイヤーに承認・拒否のボタンが表示されます。結果に間違いがなければ<strong>「承認」</strong>、間違っていれば「拒否」を押します。</p><p>承認されると対戦結果が確定します。</p></div></li>
+    </ol>
+  </div>
+  <div id="participationGuideActions" class="play-guide-actions"></div>
+</section>
 
 <section id="contact" class="page">
   <button id="contactBack" class="back-button" type="button" hidden onclick="returnToTitleGuide()">← 戻る</button>
@@ -1805,6 +1857,7 @@ function loadData() {
         renderContact();
         renderAttendance();
         if(currentPage==='guide')renderGuide();
+        if(currentPage==='participationGuide')renderParticipationGuide();
 
         renderEntries();
 
@@ -2070,7 +2123,7 @@ function showPage(page) {
 
       el.classList.toggle(
         'active',
-        el.dataset.page === page
+        el.dataset.page === (page==='participationGuide'?'entry':page)
       );
 
     });
@@ -2078,6 +2131,7 @@ function showPage(page) {
   if(page==='ranking'){syncRankingResponsive();renderRanking();}
   if(page==='home'||page==='entry')refreshTournamentThumbnail();
   if(page==='archive')renderArchive();
+  if(page==='participationGuide')renderParticipationGuide();
   if(page==='contact'){document.getElementById('contactBack').hidden=was!=='guide';renderContact();}
   if(page==='championsPage'){
     if(was!==page && Date.now()-championState.openedAt>300000)championReset();
@@ -2156,6 +2210,7 @@ function openInitialPage() {
   const id=params.get('player');
   if(id && /^p[A-Za-z0-9_-]{22}$/.test(id)){openPlayer(id);return;}
   const page=params.get('page');
+  if(page==='play-guide'){showPage('participationGuide');return;}
   if(page==='home'||page==='entry'||page==='contact'){showPage(page);return;}
   if(isEntryOpen(DATA.config.status))showPage('entry');
 }
@@ -2208,9 +2263,14 @@ function tournamentParticipationActions(config, page) {
     </div>`;
   }
   const primary=discord
-    ? `<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">大会に参加する <span aria-hidden="true">↗</span></a>`
+    ? `<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">大会に参加する</a>`
     : (open?'<p class="note">参加先の案内をお待ちください。</p>':'');
-  return `<div class="tournament-actions">${primary}${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項を見る</a>`:''}</div>`;
+  return `<div class="tournament-actions">${primary}<div class="tournament-support-actions${rules?' has-rules':''}">${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項を見る</a>`:''}<button type="button" class="tournament-secondary" onclick="showPage('participationGuide')">大会参加ガイド</button></div></div>`;
+}
+function renderParticipationGuide(){
+  if(!DATA)return;
+  const discord=safeUrl(DATA.config.discord),rules=safeUrl(DATA.config.rules);
+  document.getElementById('participationGuideActions').innerHTML=`<div class="tournament-actions">${discord?`<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">大会に参加する</a>`:''}${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項を見る</a>`:''}</div>`;
 }
 function renderHome() {
 
@@ -3129,10 +3189,10 @@ function renderPlayer(id) {
         </div>
       </div>
       ${pointPanel(p)}
-      ${sharePanel(p)}
       ${achievementPanel(p)}
       <div id="playerTitles" hidden></div>
-      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">${profileShareLink(p)}<button class="guide-link" onclick="openH2H('${p.id}')">MATCH UP →</button></div><h2 class="section-title phase-heading">CAREER RECORDS<small>通算戦績</small></h2>
+      ${sharePanel(p)}
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button class="guide-link" onclick="openH2H('${p.id}')">MATCH UP →</button></div><h2 class="section-title phase-heading">CAREER RECORDS<small>通算戦績</small></h2>
       <div class="profile-stats">
 
         ${stat(
@@ -3352,11 +3412,6 @@ function playerCardPostUrl(p){
 function sharePanel(p){
   return `<div class="player-card-cta"><div><strong>PLAYER CARD</strong><p>大会戦績や実績を1枚の画像に。保存してXでシェアしよう。</p></div><button id="savePlayerCard" type="button" onclick="savePlayerCard()">プレイヤーカードを作成</button></div>`;
 }
-function profileShareLink(p){
-  const url=playerShareUrl(p);if(!url)return '';
-  const message=['POKE STAGE CUP｜大会戦績','','▼ '+p.name+'の個人ページ',url,'','#PSカップ'].join('\n');
-  return `<a class="guide-link" href="${esc('https://twitter.com/intent/tweet?text='+encodeURIComponent(message))}" target="_blank" rel="noopener noreferrer">個人ページをXでシェア</a>`;
-}
 function badgeDefinitions(p={}){return [
  ['trophy','CHAMPION','優勝回数',p.championships||0,[1,2,3],'回'],
  ['medal','PHASE Ⅱ','PhaseⅡ出場回数',p.phase2Count||0,[1,3,6],'回'],
@@ -3424,7 +3479,7 @@ let guideReturn='home';
 function openGuide(section){if(!DATA)return;if(currentPage!=='guide')guideReturn=currentPage;renderGuide();showPage('guide');jumpGuide(section);}
 function closeGuide(){showPage(guideReturn);}
 function jumpGuide(section){const el=document.getElementById('guide-'+section);if(el)el.scrollIntoView({block:'start'});}
-function renderGuide(){if(!DATA)return;const rules=DATA.pointRules;document.getElementById('guideContent').innerHTML=`<div id="guide-stage" class="panel guide-section"><h2>STAGE SYSTEM</h2><p>大会で獲得した累計ポイントに応じて階級が昇格します。</p>${DATA.stages.map((s,i)=>`<div class="guide-stage">${stageMark({stage:i},true)}<div><strong>${esc(s.name)}</strong><div class="note">${s.min.toLocaleString()} pt ～</div></div></div>`).reverse().join('')}</div><div id="guide-points" class="panel guide-section"><h2>POINT SYSTEM</h2><p>PhaseⅠとPhaseⅡのポイントを合算します。ポイントは大会ごとに累積し、原則として減少しません。</p><div class="table-wrap"><table><thead><tr><th>獲得条件</th><th>ポイント</th></tr></thead><tbody>${[['PhaseⅠ 1勝ごと',rules.winPoint],['PhaseⅡ 優勝',rules.phase2[1]],['PhaseⅡ 準優勝',rules.phase2[2]],['PhaseⅡ BEST4',rules.phase2[3]],['PhaseⅡ BEST8',rules.phase2[5]]].map(([n,v])=>`<tr><td>${n}</td><td>${v.toLocaleString()} pt</td></tr>`).join('')}</tbody></table></div><p class="note">PhaseⅡは最終順位に対応するポイントのみ付与します。</p></div><div id="guide-badges" class="panel guide-section"><h2>ACHIEVEMENTS</h2><p>階級とは別に、条件を達成した実績バッジを獲得できます。</p>${badgeGuide()}</div><div id="guide-titles" class="panel guide-section"><h2>称号（TITLE）</h2><p>大会での優勝など、特別な功績を称えて付与される称号です。</p><p>獲得した称号は、プレイヤー詳細ページに表示されます。</p><div class="title-collab-callout"><strong>大会主催者の皆さまへ</strong><p>主催大会の優勝者などに限定称号を付与するコラボレーションもご相談いただけます。大会名や企画内容を添えて、CONTACTよりご連絡ください。</p><button class="contact-primary" type="button" onclick="showPage('contact')">称号コラボのご相談 →</button></div></div>`;}
+function renderGuide(){if(!DATA)return;const rules=DATA.pointRules;document.getElementById('guideContent').innerHTML=`<div id="guide-stage" class="panel guide-section"><h2>STAGE SYSTEM</h2><p>大会で獲得した累計ポイントに応じて階級が昇格します。</p>${DATA.stages.map((s,i)=>`<div class="guide-stage">${stageMark({stage:i},true)}<div><strong>${esc(s.name)}</strong><div class="note">${s.min.toLocaleString()} pt ～</div></div></div>`).reverse().join('')}</div><div id="guide-points" class="panel guide-section"><h2>POINT SYSTEM</h2><p>PhaseⅠとPhaseⅡのポイントを合算します。ポイントは大会ごとに累積し、原則として減少しません。</p><div class="table-wrap"><table><thead><tr><th>獲得条件</th><th>ポイント</th></tr></thead><tbody>${[['PhaseⅠ 1勝ごと',rules.winPoint],['PhaseⅡ 優勝',rules.phase2[1]],['PhaseⅡ 準優勝',rules.phase2[2]],['PhaseⅡ BEST4',rules.phase2[3]],['PhaseⅡ BEST8',rules.phase2[5]]].map(([n,v])=>`<tr><td>${n}</td><td>${v.toLocaleString()} pt</td></tr>`).join('')}</tbody></table></div><p class="note">PhaseⅡは最終順位に対応するポイントのみ付与します。</p></div><div id="guide-badges" class="panel guide-section"><h2>ACHIEVEMENTS</h2><p>階級とは別に、条件を達成した実績バッジを獲得できます。</p>${badgeGuide()}</div><div id="guide-titles" class="panel guide-section"><h2>称号（TITLE）</h2><p>大会での優勝など、特別な功績を称えて付与される称号です。</p><p>獲得した称号は、プレイヤー詳細ページに表示されます。</p><div class="title-collab-callout"><strong>大会主催者の皆さまへ</strong><p>主催大会の優勝者などへの限定称号の付与についてもご相談いただけます。大会名や企画内容を添えて、<button class="title-collab-link" type="button" onclick="showPage('contact')">こちら</button>からご連絡ください。</p></div></div>`;}
 function renderAttendance(){const rows=DATA.attendance||[],el=document.getElementById('attendanceChart');if(!rows.length){el.textContent='大会記録がありません。';return;}const w=Math.max(300,rows.length*42+40),max=Math.max(1,...rows.map(r=>r.count));el.innerHTML=`<svg viewBox="0 0 ${w} 180" style="width:${w}px" role="img" aria-label="大会別参加人数">${rows.map((r,i)=>{const x=20+i*42,b=r.count/max*120;return `<rect x="${x}" y="${145-b}" width="28" height="${b}" rx="3" fill="#9278c4"/><text x="${x+14}" y="${140-b}" text-anchor="middle" fill="#f6f4fa" font-size="11">${r.count}</text><text x="${x+14}" y="162" text-anchor="middle" fill="#a39aaf" font-size="10">${r.act}</text>`;}).join('')}<text x="${w/2}" y="177" text-anchor="middle" fill="#a39aaf" font-size="10">Act.</text></svg>`;}
 
 
