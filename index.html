@@ -1075,6 +1075,13 @@ nav button{white-space:nowrap}
  .contact-actions{margin-top:12px}
 }
 
+/* Ver.3.0 — PRPリアルタイム参加者連携 */
+.entry-sync-status{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 7px;margin:5px 0 0;font-size:11px;line-height:1.4;color:var(--muted)}
+.entry-sync-status.is-live{color:#9bdcb1}
+.entry-sync-status .live-dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#75be8d;flex:none}
+.entry-sync-status .sync-time{color:var(--muted);font-size:11px}
+.entry-sync-status .sync-label{font-weight:700}
+
 </style>
 
 </head>
@@ -1412,6 +1419,7 @@ function applyLiveEntries(request) {
     if(token!==entryRequestToken || !DATA) return;
     DATA.entryLoading=false;
     DATA.entryError=false;
+    DATA.entrySource='none'; DATA.entrySync='manual'; DATA.entryUpdatedAt=null;
     if(error || !value || !Array.isArray(value.entries) ||
        String(value.act)!==String(DATA.config.act)) {
       DATA.entries=[];
@@ -1421,6 +1429,9 @@ function applyLiveEntries(request) {
     } else {
       const players=new Map(DATA.players.map(p=>[p.id,p]));
       DATA.entryAvailable=value.entryAvailable===true;
+      DATA.entrySource=['prp','manual','none'].includes(value.entrySource)?value.entrySource:(DATA.entryAvailable?'manual':'none');
+      DATA.entrySync=['live','last','final','waiting','manual'].includes(value.entrySync)?value.entrySync:'manual';
+      DATA.entryUpdatedAt=typeof value.entryUpdatedAt==='string'?value.entryUpdatedAt:null;
       DATA.entries=DATA.entryAvailable ? value.entries.map(e=>{
         const p=players.get(e.playerId);
         return {name:String(e.name||''),stage:p?p.stage:0,playerId:p?p.id:null};
@@ -1782,7 +1793,7 @@ function loadData() {
         }
 
         DATA = data;
-        DATA.entries=[]; DATA.entryAvailable=false; DATA.entryLoading=true; DATA.entryError=false;
+        DATA.entries=[]; DATA.entryAvailable=false; DATA.entryLoading=true; DATA.entryError=false; DATA.entrySource='none'; DATA.entrySync='manual'; DATA.entryUpdatedAt=null;
         if(currentPage==='h2h'){const b=document.getElementById('h2p2').value,reg=document.getElementById('h2reg').value;h2Options(1);h2FirstChanged(b,reg);}
         TITLE_CACHE.clear();
         RIVAL_CACHE.clear();
@@ -2162,8 +2173,31 @@ function tournamentStatus(config) {
 function entryCountMarkup() {
   if(DATA.entryLoading)return '<div class="entry-number is-text">取得中</div>';
   if(DATA.entryError)return '<div class="entry-number is-text">取得失敗</div>';
-  if(!DATA.entryAvailable)return '<div class="entry-number is-text">準備中</div>';
+  if(!DATA.entryAvailable)return '<div class="entry-number is-text">'+(DATA.entrySync==='waiting'?'同期待ち':'準備中')+'</div>';
   return `<div class="entry-number">${DATA.entries.length}<small>名</small></div>`;
+}
+function entrySyncMarkup(){
+  if(!DATA||DATA.entryLoading||DATA.entryError)return '';
+  if(DATA.entrySource==='prp'&&DATA.entryAvailable){
+    const t=DATA.entryUpdatedAt?new Date(DATA.entryUpdatedAt):null;
+    const time=t&&Number.isFinite(t.getTime())?new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(t):'';
+    const live=DATA.entrySync==='live'&&t&&Date.now()-t.getTime()<=3*60*1000;
+    const label=live?'LIVE UPDATE':DATA.entrySync==='final'?'PRP 最終取得':'PRP 更新待ち';
+    return `<div class="entry-sync-status${live?' is-live':''}">${live?'<span class="live-dot" aria-hidden="true"></span>':''}<span class="sync-label">${label}</span>${time?`<span class="sync-time">最終更新 ${esc(time)}</span>`:''}</div>`;
+  }
+  if(DATA.entrySync==='waiting'&&DATA.entryAvailable)return '<div class="entry-sync-status">PRP同期待ち・手動公開情報</div>';
+  return '';
+}
+function entryDescription(){
+  if(DATA.entryLoading)return '現在のエントリー情報を読み込んでいます。';
+  if(DATA.entryError)return 'エントリー情報を取得できませんでした。次の更新をお待ちください。';
+  if(DATA.entrySource==='prp'&&DATA.entryAvailable){
+    if(DATA.entrySync==='live')return '';
+    if(DATA.entrySync==='final')return 'PRPから最後に取得した参加者情報です。';
+    return '前回正常に取得した参加者情報を表示しています。';
+  }
+  if(DATA.entrySync==='waiting'&&!DATA.entryAvailable)return 'PRPの対象大会の情報を確認しています。';
+  return DATA.entryAvailable?'運営が確認したエントリー情報を掲載しています。':'現在、エントリー一覧は公開されていません。';
 }
 function tournamentParticipationActions(config, page) {
   const open=isEntryOpen(config.status), discord=safeUrl(config.discord), rules=safeUrl(config.rules);
@@ -2203,6 +2237,7 @@ function renderHome() {
         <div class="eyebrow">CURRENT ENTRIES</div>
         ${entryCountMarkup()}
         <div class="counter-label">現在の公開エントリー人数</div>
+        ${entrySyncMarkup()}
         <button type="button" class="entry-link" onclick="showEntryList()">エントリー者一覧を見る</button>
       </div>
     </div>
@@ -2382,9 +2417,8 @@ function renderEntries() {
         <div class="eyebrow">CURRENT ENTRIES</div>
         ${entryCountMarkup()}
         <div class="counter-label">現在の公開エントリー人数</div>
-        <p class="note">${DATA.entryLoading ? '現在のエントリー情報を読み込んでいます。' : DATA.entryError ? 'エントリー情報を取得できませんでした。次の更新をお待ちください。' : DATA.entryAvailable
-          ? '運営が確認したエントリー情報を掲載しています。'
-          : '現在、エントリー一覧は公開されていません。'}</p>
+        ${entrySyncMarkup()}
+        ${entryDescription()?`<p class="note">${esc(entryDescription())}</p>`:''}
       </div>
     </div>
     <div class="date entry-schedule">${eventDetails(nextEvent,c.schedule)}</div>
