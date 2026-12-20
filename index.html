@@ -969,6 +969,30 @@ nav button{white-space:nowrap}
   #entry .entry-list-heading{margin:12px 0 8px;font-size:17px}
 }
 
+/* Ver.2.7.1 — HOME・ENTRYで大会サムネを共有。CTAと参加人数の表示は維持。 */
+.home-banner{position:relative;min-width:0;border-radius:8px;padding:12px 16px;overflow:hidden;background:linear-gradient(110deg,#342a44,#252030)}
+.home-banner.has-thumbnail{background-image:linear-gradient(90deg,rgba(23,18,32,.96) 0%,rgba(23,18,32,.91) 30%,rgba(23,18,32,.64) 57%,rgba(23,18,32,.30) 100%),var(--entry-thumb);background-size:cover;background-position:center,right center;background-repeat:no-repeat}
+.home-banner.has-thumbnail .note{color:#e2dae9}
+.home-banner h1{margin:6px 0 3px;line-height:1.1}
+.home-banner .note{margin:3px 0;line-height:1.5}
+.home-banner .date{margin-top:6px;font-size:16px;line-height:1.65}
+.home-banner .status{margin-top:5px}
+#home #hero .tournament-actions{margin-top:10px}
+@media(max-width:600px){
+  #home #hero{padding:12px;margin-bottom:14px}
+  #home #hero .hero-top{gap:10px}
+  .home-banner{padding:11px 12px}
+  .home-banner.has-thumbnail{background-image:linear-gradient(90deg,rgba(23,18,32,.97) 0%,rgba(23,18,32,.88) 45%,rgba(23,18,32,.55) 100%),var(--entry-thumb)}
+  .home-banner h1{font-size:34px;margin:4px 0}
+  .home-banner .date{font-size:13px;margin-top:4px}
+  .home-banner .eyebrow{font-size:10px}
+  #home #hero .tournament-actions{gap:6px;margin-top:8px}
+  #home #hero .tournament-primary,#home #hero .tournament-secondary{min-height:44px;padding:9px}
+  #home #hero .entry-counter{min-width:0;padding:9px 0 0}
+  #home #hero .entry-number{font-size:32px;line-height:1.1}
+  #home #hero .entry-link{margin-top:6px}
+}
+
 </style>
 
 </head>
@@ -1891,7 +1915,7 @@ function showPage(page) {
     });
 
   if(page==='ranking'){syncRankingResponsive();renderRanking();}
-  if(page==='entry')refreshEntryThumbnail();
+  if(page==='home'||page==='entry')refreshTournamentThumbnail();
   if(page==='archive')renderArchive();
   if(page==='championsPage'){
     if(was!==page && Date.now()-championState.openedAt>300000)championReset();
@@ -1974,11 +1998,13 @@ function renderHome() {
   document.getElementById('hero').innerHTML = `
     <div class="hero-top">
       <div class="tournament-participation">
-        <div class="eyebrow">NEXT TOURNAMENT</div>
-        <h1>${tournamentActText(c.act)}</h1>
-        ${nextEvent&&nextEvent.regulation?`<div class="note">${esc(nextEvent.regulation)}</div>`:""}
-        <div class="date">${eventDetails(nextEvent,c.schedule,true)}</div>
-        ${tournamentStatus(c)}
+        <div class="home-banner">
+          <div class="eyebrow">NEXT TOURNAMENT</div>
+          <h1>${tournamentActText(c.act)}</h1>
+          ${nextEvent&&nextEvent.regulation?`<div class="note">${esc(nextEvent.regulation)}</div>`:""}
+          <div class="date">${eventDetails(nextEvent,c.schedule,true)}</div>
+          ${tournamentStatus(c)}
+        </div>
         ${tournamentParticipationActions(c,'home')}
       </div>
       <div class="entry-counter">
@@ -1990,6 +2016,9 @@ function renderHome() {
     </div>
   `;
 
+
+  paintTournamentThumbnail();
+  if(currentPage==='home')refreshTournamentThumbnail();
 
   document.getElementById(
     'homeStats'
@@ -2102,15 +2131,16 @@ function searchPlayers() {
 // ========================================
 
 let ENTRY_THUMBNAIL_URL='', entryThumbnailLastCheck=0, entryThumbnailPending=null;
-function paintEntryThumbnail(){
-  const banner=document.querySelector('#entryInfo .entry-banner');
-  if(!banner)return;
+// 同じ画像URLを両ページの現在のバナーへ適用（60秒ごとの再描画にも対応）。
+function paintTournamentThumbnail(){
   const src=validArtwork(ENTRY_THUMBNAIL_URL)&&staticArtwork(ENTRY_THUMBNAIL_URL)?ENTRY_THUMBNAIL_URL:'';
-  banner.classList.toggle('has-thumbnail',Boolean(src));
-  if(src)banner.style.setProperty('--entry-thumb','url("'+src+'")');
-  else banner.style.removeProperty('--entry-thumb');
+  document.querySelectorAll('#hero .home-banner, #entryInfo .entry-banner').forEach(banner=>{
+    banner.classList.toggle('has-thumbnail',Boolean(src));
+    if(src)banner.style.setProperty('--entry-thumb','url("'+src+'")');
+    else banner.style.removeProperty('--entry-thumb');
+  });
 }
-function refreshEntryThumbnail(){
+function refreshTournamentThumbnail(){
   if(entryThumbnailPending||Date.now()-entryThumbnailLastCheck<60000)return;
   entryThumbnailLastCheck=Date.now();
   const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),5000);
@@ -2121,8 +2151,8 @@ function refreshEntryThumbnail(){
       const file=m&&m.version===1?m.file:'';
       const src=await checkStaticImage(file);
       if(!src&&assetUrl(file))PSC_IMAGE_PENDING.delete(assetUrl(file));
-      ENTRY_THUMBNAIL_URL=src;paintEntryThumbnail();
-    }).catch(()=>{ENTRY_THUMBNAIL_URL='';paintEntryThumbnail();})
+      ENTRY_THUMBNAIL_URL=src;paintTournamentThumbnail();
+    }).catch(()=>{ENTRY_THUMBNAIL_URL='';paintTournamentThumbnail();})
     .finally(()=>{clearTimeout(timer);entryThumbnailPending=null;});
 }
 function renderEntries() {
@@ -2158,8 +2188,8 @@ function renderEntries() {
     </div>
   `;
 
-  paintEntryThumbnail();
-  if(currentPage==='entry')refreshEntryThumbnail();
+  paintTournamentThumbnail();
+  if(currentPage==='home'||currentPage==='entry')refreshTournamentThumbnail();
   const entries = DATA.entries.filter(p =>
 
     p.name.toLowerCase().includes(query)
@@ -3488,7 +3518,7 @@ setInterval(function() {
   if (!document.hidden) {
 
     loadData();
-    if(currentPage==='entry')refreshEntryThumbnail();
+    if(currentPage==='home'||currentPage==='entry')refreshTournamentThumbnail();
 
   }
 
@@ -3502,6 +3532,7 @@ document.addEventListener(
     if (!document.hidden) {
 
       loadData();
+      if(currentPage==='home'||currentPage==='entry')refreshTournamentThumbnail();
 
     }
 
