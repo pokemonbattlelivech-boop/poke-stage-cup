@@ -1476,7 +1476,7 @@ nav button{white-space:nowrap}
 
 <script>
 
-// Ver.2.0 GitHub Pages: JSON APIに接続（認証情報や管理データは含めない）。
+// Ver.3.3 GitHub Pages: 6階級・最新大会のSTAGE NEWS（認証情報や管理データは含めない）。
 const PSC_API_URL = 'https://script.google.com/macros/s/AKfycbx_bwIPPTmn04HQgzmZztbyU9yE0TT2_YN_p5gGsR1gxYcbMfpz1Rgnz05cbvPeyBNjAA/exec';
 const PSC_API_METHODS = [
   'getWebsiteData', 'getStageImages', 'getPlayerTitles', 'getPlayerCardAssets',
@@ -1642,10 +1642,21 @@ async function loadBrandLogo(){
   }catch(e){console.error(e);}
 }
 
-let STAGE_IMAGES=[];
+// Ver.3.3: 画像を階級名で紐付ける。旧5階級のmanifestでも誤表示しない。
+const PSC_STAGE_NAMES=['ビギナーステージ','モンスターステージ','スーパーステージ','ハイパーステージ','マスターステージ','チャンピオンステージ'];
+const PSC_STAGE_NAMES_V1=PSC_STAGE_NAMES.filter(n=>n!=='モンスターステージ');
+const STAGE_IMAGES=new Map();
+function stageImageNames(values){
+  return Array.isArray(values)&&values.length===PSC_STAGE_NAMES.length ? PSC_STAGE_NAMES :
+    Array.isArray(values)&&values.length===PSC_STAGE_NAMES_V1.length ? PSC_STAGE_NAMES_V1 : [];
+}
+function stageImageSrc(index){
+  const name=DATA?.stages?.[index]?.name;
+  return STAGE_IMAGES.get(name)||'';
+}
 function paintStageImages(){
   document.querySelectorAll('.stage-mark[data-stage]').forEach(el=>{
-    const i=Number(el.dataset.stage),src=STAGE_IMAGES[i];
+    const i=Number(el.dataset.stage),src=stageImageSrc(i);
     if(!validArtwork(src)||el.tagName==='IMG'&&el.src===src)return;
     const img=document.createElement('img');
     img.className=el.className;img.dataset.stage=i;img.alt=el.title;img.title=el.title;img.src=src;
@@ -1654,15 +1665,21 @@ function paintStageImages(){
 }
 async function loadStageImages(){
   const m=await assetManifest();
-  STAGE_IMAGES=await Promise.all(Array.from({length:5},(_,i)=>checkStaticImage(m&&m.stages[i])));
+  const names=stageImageNames(m&&m.stages);
+  // 旧manifestのビギナー画像は差し替え前のため利用しない。
+  const staticPairs=await Promise.all(names.map(async (name,i)=>[
+    name,names.length===5&&name==='ビギナーステージ'?'':await checkStaticImage(m.stages[i])
+  ]));
+  staticPairs.forEach(([name,src])=>{if(validArtwork(src))STAGE_IMAGES.set(name,src);});
   paintStageImages();
-  if(STAGE_IMAGES.every(validArtwork))return;
+  // 画像が未登録、または旧manifestのビギナー／モンスターはDrive上のConfig画像へ。
+  if(PSC_STAGE_NAMES.every(n=>validArtwork(STAGE_IMAGES.get(n))))return;
   try{
     const fallback=await pscApiCall('getStageImages');
-    if(Array.isArray(fallback)){
-      STAGE_IMAGES=STAGE_IMAGES.map((src,i)=>validArtwork(src)?src:validArtwork(fallback[i])?fallback[i]:'');
-      paintStageImages();
-    }
+    stageImageNames(fallback).forEach((name,i)=>{
+      if(!validArtwork(STAGE_IMAGES.get(name))&&validArtwork(fallback[i]))STAGE_IMAGES.set(name,fallback[i]);
+    });
+    paintStageImages();
   }catch(e){console.error(e);}
 }
 
@@ -1700,7 +1717,7 @@ function playerSocialLinks(p,compact=false){
   const links=playerXLink(p,compact)+playerYouTubeLink(p,compact);
   return links?`<div class="${compact?'champion-social-links':'player-social-links'}">${links}</div>`:'';
 }
-function stageMark(p,large=false){const s=DATA.stages[p.stage],src=STAGE_IMAGES[p.stage],cls='stage-mark'+(large?' large':'');return validArtwork(src)?`<img class="${cls}" data-stage="${p.stage}" src="${esc(src)}" alt="${esc(s.name)}" title="${esc(s.name)}">`:`<span class="${cls}" data-stage="${p.stage}" title="${esc(s.name)}" style="background:linear-gradient(${s.color} 45%,#eee 55%)"></span>`;}
+function stageMark(p,large=false){const s=DATA.stages[p.stage],src=stageImageSrc(p.stage),cls='stage-mark'+(large?' large':'');return validArtwork(src)?`<img class="${cls}" data-stage="${p.stage}" src="${esc(src)}" alt="${esc(s.name)}" title="${esc(s.name)}">`:`<span class="${cls}" data-stage="${p.stage}" title="${esc(s.name)}" style="background:linear-gradient(${s.color} 45%,#eee 55%)"></span>`;}
 
 function pointPanel(p){
  const s=DATA.stages[p.stage],next=DATA.stages[p.stage+1],pct=next?Math.max(0,Math.min(100,(p.points-s.min)/(next.min-s.min)*100)):100;
@@ -2608,7 +2625,8 @@ function renderEntries() {
 
 // Ver.1.9.4 — 公開ランキングの表示条件（既存の集計・同順位の計算は維持）
 const RANKING_PUBLIC_LIMIT = 30;
-const RANKING_MIN_POINT_STAGE = 1; // 0:ビギナー、1:スーパー
+// スーパー以上という既存の掲載条件を維持（6階級化後は番号2）。
+function rankingMinPointStage(){const i=DATA?.stages?.findIndex(s=>s.name==='スーパーステージ');return i>=0?i:Number.POSITIVE_INFINITY;}
 
 function getRankedPlayers(key, regulation = "", publishedOnly = false) {
 
@@ -2621,7 +2639,7 @@ function getRankedPlayers(key, regulation = "", publishedOnly = false) {
       // ポイントランキングは通算階級がスーパー以上の選手のみ。
       // レギュレーション別の場合も通算階級で判定してから順位を付ける。
       if (publishedOnly && key === 'points' &&
-          !(Number(p.stage) >= RANKING_MIN_POINT_STAGE)) {
+          !(Number(p.stage) >= rankingMinPointStage())) {
         return false;
       }
 
@@ -2737,9 +2755,8 @@ function syncRankingResponsive(){
 rankingMobile.addEventListener?.('change',syncRankingResponsive);
 if(!rankingMobile.addEventListener&&rankingMobile.addListener)rankingMobile.addListener(syncRankingResponsive);
 let pscRankingMode='stage';
-const pscExpandedStages=new Set([4,3]);
-let pscNewsAll=false;
-const pscStageEnglish=['BEGINNER','SUPER','HYPER','MASTER','CHAMPION'];
+const pscExpandedStages=new Set(['チャンピオンステージ','マスターステージ']);
+const pscStageEnglish={'ビギナーステージ':'BEGINNER','モンスターステージ':'MONSTER','スーパーステージ':'SUPER','ハイパーステージ':'HYPER','マスターステージ':'MASTER','チャンピオンステージ':'CHAMPION'};
 function pscRankMode(mode,render=true){pscRankingMode=mode==='records'?'records':'stage';pscSyncRankMode();if(render)renderRanking();}
 function pscSyncRankMode(){
  const stage=pscRankingMode==='stage';
@@ -2752,7 +2769,7 @@ function pscPlayerRow(p,mark=null){
  const pp=mark===null?p:{stage:mark};
  return `<div class="psc-stage-player"><button type="button" class="psc-stage-profile" onclick="openPlayer('${esc(p.id)}')">${stageMark(pp)}<span>${esc(p.name)}</span></button>${playerXLink(p,true)}<span class="psc-stage-chev" aria-hidden="true">›</span></div>`;
 }
-function pscRememberStage(el,i){if(el.open)pscExpandedStages.add(i);else pscExpandedStages.delete(i);}
+function pscRememberStage(el,i){const name=DATA?.stages?.[i]?.name;if(!name)return;if(el.open)pscExpandedStages.add(name);else pscExpandedStages.delete(name);}
 function pscRenderStageList(){
  const query=document.getElementById('rankingSearch').value.trim().toLowerCase();
  const players=DATA.players.filter(p=>p.appearances>0);
@@ -2762,20 +2779,29 @@ function pscRenderStageList(){
   const all=players.filter(p=>p.stage===i).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name,'ja'));
   const shown=all.filter(p=>p.name.toLowerCase().includes(query));
   if(query&&!shown.length)return '';
-  return `<details class="psc-stage-group panel" ${query||pscExpandedStages.has(i)?'open':''} ontoggle="pscRememberStage(this,${i})"><summary>${stageMark({stage:i},true)}<span class="psc-stage-label"><strong>${pscStageEnglish[i]} STAGE</strong><small>${esc(st.name)}</small></span><span class="psc-stage-count">${query?shown.length+'/'+all.length:all.length}人</span></summary><div class="psc-stage-grid">${shown.map(p=>pscPlayerRow(p)).join('')||'<div class="note">所属選手はまだいません。</div>'}</div></details>`;
+  return `<details class="psc-stage-group panel" ${query||pscExpandedStages.has(st.name)?'open':''} ontoggle="pscRememberStage(this,${i})"><summary>${stageMark({stage:i},true)}<span class="psc-stage-label"><strong>${pscStageEnglish[st.name]||esc(st.name)} STAGE</strong><small>${esc(st.name)}</small></span><span class="psc-stage-count">${query?shown.length+'/'+all.length:all.length}人</span></summary><div class="psc-stage-grid">${shown.map(p=>pscPlayerRow(p)).join('')||'<div class="note">所属選手はまだいません。</div>'}</div></details>`;
  }).reverse().join('')||'<div class="empty">該当する選手がいません。</div>';
 }
 function pscRenderStageNews(){
- const el=document.getElementById('stageNewsList'), map=new Map(DATA.players.map(p=>[p.id,p]));
- const rows=(DATA.promotions||[]).filter(r=>map.has(r.playerId));
- if(!rows.length){el.innerHTML='<div class="note">大会終了後、階級昇格者を掲載します。</div>';return;}
- const acts=[...new Set(rows.map(r=>r.act))].sort((a,b)=>b-a);
- const latestCompleted=Math.max(0,...(DATA.completedActs||(DATA.phase2||[]).map(r=>r.act)));
- const displayed=pscNewsAll?acts:[latestCompleted||acts[0]];
- el.innerHTML=displayed.map(act=>{
-  const group=rows.filter(r=>r.act===act).sort((a,b)=>b.to-a.to||map.get(a.playerId).name.localeCompare(map.get(b.playerId).name,'ja'));
-  return `<section class="psc-news-act"><div class="psc-pt-row"><strong>Act.${act}</strong><small>${act<=17?'新制度換算 · ':''}${group.length}人昇格</small></div>${(()=>{const item=r=>{const p=map.get(r.playerId);return `<div class="psc-stage-news-row">${pscPlayerRow(p,r.to)}<small style="color:${DATA.stages[r.to].color}">${esc(DATA.stages[r.to].name)} に昇格</small></div>`;};return group.slice(0,6).map(item).join('')+(group.length>6?`<details class="psc-news-more"><summary>ほか${group.length-6}人を見る</summary>${group.slice(6).map(item).join('')}</details>`:'')||(group.length?'':'<div class="note">昇格者はいませんでした。</div>');})()}</section>`;
- }).join('')+(acts.some(a=>a!==latestCompleted)?`<button type="button" class="guide-link" onclick="pscNewsAll=!pscNewsAll;pscRenderStageNews()">${pscNewsAll?'最新大会のみ表示':'過去の昇格ニュースを見る'}</button>`:'');
+ const el=document.getElementById('stageNewsList');
+ if(!DATA||!el)return;
+ const map=new Map(DATA.players.map(p=>[p.id,p]));
+ // 最新の昇格者がいた大会ではなく、最新の「確定大会」を表示。
+ // 昇格者が0人の大会でも過去大会に遡らない。
+ const completed=Array.isArray(DATA.completedActs)?DATA.completedActs:
+   (DATA.phase2||[]).filter(r=>Number(r.rank)===1).map(r=>r.act);
+ const latestCompleted=Math.max(0,...completed.map(Number).filter(a=>Number.isSafeInteger(a)&&a>0));
+ if(!latestCompleted){el.innerHTML='<div class="note">大会終了後、階級昇格者を掲載します。</div>';return;}
+ const group=(DATA.promotions||[]).filter(r=>Number(r.act)===latestCompleted&&map.has(r.playerId)&&DATA.stages[r.to])
+   .sort((a,b)=>b.to-a.to||map.get(a.playerId).name.localeCompare(map.get(b.playerId).name,'ja'));
+ const item=r=>{
+   const p=map.get(r.playerId),stage=DATA.stages[r.to];
+   return `<div class="psc-stage-news-row">${pscPlayerRow(p,r.to)}<small style="color:${stage.color}">${esc(stage.name)} に昇格</small></div>`;
+ };
+ const body=group.length?group.slice(0,6).map(item).join('')+
+   (group.length>6?`<details class="psc-news-more"><summary>ほか${group.length-6}人を見る</summary>${group.slice(6).map(item).join('')}</details>`:''):
+   '<div class="note">昇格者はいませんでした。</div>';
+ el.innerHTML=`<section class="psc-news-act"><div class="psc-pt-row"><strong>Act.${latestCompleted}</strong><small>${latestCompleted<=17?'新制度換算 · ':''}${group.length}人昇格</small></div>${body}</section>`;
 }
 
 function openRanking(key) {
