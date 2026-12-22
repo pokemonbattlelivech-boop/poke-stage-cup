@@ -1218,6 +1218,61 @@ nav button{white-space:nowrap}
   .ranking-title-row .section-title small{display:none}
   #ranking .ranking-controls{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 }
+
+/* Ver.3.5 — 承認済み要項レイアウトと四つのナビゲーション */
+nav{justify-content:center}
+nav button{flex:1;max-width:200px}
+#entry .entry-overview-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+#entry .entry-banner.entry-combined{min-height:178px;padding:15px 20px}
+#entry .entry-combined.has-thumbnail{background-image:linear-gradient(90deg,#211b2c 0%,rgba(33,27,44,.98) 23%,rgba(33,27,44,.85) 41%,rgba(33,27,44,.22) 68%,transparent 100%),var(--entry-thumb);background-size:100% 100%,76% auto;background-repeat:no-repeat;background-position:center,right center}
+#entry .entry-act-line{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+#entry .entry-act-line h2{font-size:28px;margin:0}
+#entry .entry-act-line .note{border:1px solid #6b5b83;border-radius:4px;padding:1px 5px;font-size:12px}
+#entry .entry-act-line .note:empty{display:none}
+#entry .entry-number{font-size:59px;line-height:1.05;font-weight:900}
+#entry .entry-number.is-text{font-size:24px;color:var(--accent)}
+#entry .entry-number small{font-size:17px;color:var(--accent);margin-left:5px}
+#entry .entry-link{display:inline-block;text-decoration:underline;text-underline-offset:3px;margin:5px 0 0;padding:0;background:none;border:0;color:var(--accent);font-size:12px}
+#entry .entry-state{text-align:center}
+#entry .entry-description{margin:0;font-size:11px}
+#entry .entry-schedule.published-schedule{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#entry .published-schedule .phase{padding:9px 12px;background:var(--panel2);border:1px solid var(--border);border-radius:7px}
+#entry .published-schedule .phase-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#entry .published-schedule .phase-line span{color:var(--accent);font-size:11px}
+#entry .published-schedule .date{font-size:14px;margin:3px 0 0;line-height:1.5}
+#entryRules{font-size:15px;line-height:1.8}
+#entryRules .toc{margin:14px 0 22px;padding:12px 16px;border:1px solid var(--border);border-radius:10px;background:var(--panel2)}
+#entryRules .toc h2{font-size:14px;margin:0 0 6px}
+#entryRules .toc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 6px}
+#entryRules .toc li{margin:0}
+#entryRules .toc a{display:block;padding:5px 3px;color:var(--white);font-size:13px;line-height:1.35;text-decoration:underline;text-underline-offset:3px}
+#entryRules section{scroll-margin-top:64px}
+#entryRules .section-title{font-size:20px;letter-spacing:0;margin:25px 0 10px}
+#entryRules .panel{padding:16px}
+#entryRules .part+.part{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+#entryRules h3{font-size:16px;color:var(--accent);margin:0 0 8px}
+#entryRules p{margin:0 0 9px}
+#entryRules p:last-child{margin-bottom:0}
+#entryRules ul,#entryRules ol{padding-left:1.4em;margin:8px 0}
+#entryRules li{margin:4px 0}
+#entryRules li strong{display:block;color:var(--accent)}
+#entryRules dl{display:grid;grid-template-columns:110px 1fr;gap:5px 10px;margin:0}
+#entryRules dt{color:var(--muted)}#entryRules dd{margin:0}
+#entryRules .emphasis{font-weight:700;color:var(--accent)}
+#entryRules .link,#entryRules a{color:var(--accent);text-underline-offset:3px}
+#entryRules .credit{border-top:1px solid var(--border);margin:24px 0;padding:17px 0 2px;color:var(--muted);font-size:12px}
+@media(max-width:600px){
+ #entry .entry-banner.entry-combined{min-height:138px;padding:11px 14px}
+ #entry .entry-act-line h2{font-size:24px}
+ #entry .entry-number{font-size:46px}
+ #entry .entry-schedule.published-schedule{grid-template-columns:1fr}
+ #entry .published-schedule .phase{display:grid;grid-template-columns:95px minmax(0,1fr);align-items:center;gap:7px;padding:7px 9px}
+ #entry .published-schedule .phase-line{display:block;line-height:1.35}
+ #entry .published-schedule .phase-line span{display:block;font-size:10px}
+ #entry .published-schedule .date{margin:0;font-size:13px}
+ #entryRules{font-size:14px}
+}
+@media(max-width:350px){#entryRules .toc ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 
 <body>
@@ -1254,26 +1309,12 @@ nav button{white-space:nowrap}
 
   <button data-page="ranking"
     onclick="showPage('ranking')">
-    RANKING
-  </button>
-
-  <button data-page="championsPage"
-    onclick="showPage('championsPage')">
-    CHAMPIONS
+    STAGE
   </button>
 
   <button data-page="archive"
     onclick="showPage('archive')">
     ARCHIVE
-  </button>
-
-  <button data-page="h2h"
-    onclick="openH2H()">
-    MATCH UP
-  </button>
-
-  <button data-page="contact" type="button" onclick="showPage('contact')">
-    CONTACT
   </button>
 
 </nav>
@@ -1296,16 +1337,9 @@ nav button{white-space:nowrap}
     <div id="newsSection" hidden><h2 class="section-title">NEWS<small>お知らせ</small></h2><div id="newsList" class="panel"></div></div>
     <h2 class="section-title">TOURNAMENT STATS<small>大会開催実績</small></h2>
     <div id="homeStats" class="stats"></div>
-    <h2 class="section-title">STAGE NEWS<small>階級昇格ニュース</small></h2><div id="stageNewsList" class="panel"></div>
     <h2 class="section-title">RECENT CHAMPIONS<small>直近3大会の優勝者</small></h2><div id="champions" class="stats"></div>
 
-    <h2 class="section-title">
-      ALL TIME RECORDS
-      <small>歴代大会記録</small>
-    </h2>
-
-    <div id="recordCards"
-      class="record-grid"></div><button class="guide-link" onclick="openGuide('stage')">階級・実績バッジについて →</button>
+    <button class="guide-link" onclick="showPage('championsPage')">歴代優勝者を見る</button>
 
     <h2 class="section-title">TOURNAMENT HISTORY<small>大会参加人数の推移</small></h2><div id="attendanceChart" class="panel attendance-chart"></div>
 
@@ -1318,8 +1352,9 @@ nav button{white-space:nowrap}
       placeholder="プレイヤー名を入力"
       oninput="searchPlayers()">
 
-    <div id="searchResults"
-      style="margin-top:12px"></div>
+    <div id="searchResults" style="margin-top:12px"></div>
+    <button class="guide-link" onclick="openH2H()">対戦成績を比較する</button>
+    <h2 class="section-title">STAGE NEWS<small>階級昇格ニュース</small></h2><div id="stageNewsList" class="panel"></div>
 
   </section>
 
@@ -1328,6 +1363,7 @@ nav button{white-space:nowrap}
   <section id="entry" class="page">
 
     <div id="entryInfo" class="panel hero entry-overview"></div>
+    <div id="entryRules" aria-live="off"></div>
 
     <div class="entry-list-bar">
       <h2 id="entryListHeading" class="section-title entry-list-heading">ENTRY LIST<small>エントリー者一覧</small></h2>
@@ -1350,32 +1386,19 @@ nav button{white-space:nowrap}
   <section id="ranking" class="page">
 
     <div class="ranking-title-row">
-      <h2 class="section-title">RANKING<small>階級・歴代実績</small></h2>
+      <h2 class="section-title">STAGE<small>ステージ別プレイヤー一覧</small></h2>
       <button id="rankingSearchToggle" class="ranking-search-toggle" type="button" aria-label="プレイヤー名検索を開く" aria-controls="rankingSearchWrap" aria-expanded="false" onclick="toggleRankingSearch()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
       </button>
     </div>
 
-    <div class="psc-stage-tabs" role="group" aria-label="ランキング表示"><button id="pscStageTab" type="button" aria-pressed="true" onclick="pscRankMode('stage')">STAGE</button><button id="pscRecordsTab" type="button" aria-pressed="false" onclick="pscRankMode('records')">RECORDS</button></div>
-    <div id="rankingFilters" class="controls ranking-controls" hidden>
-      <select id="rankingType" aria-label="ランキング項目" onchange="renderRanking()">
-        
-        <option value="championships">優勝回数</option>
-        <option value="phase2Count">PhaseⅡ出場</option>
-        <option value="bestRate">最高レート</option>
-        <option value="winRate">勝率</option>
-        <option value="wins">予選勝利数</option>
-        <option value="appearances">参加回数</option>
-      </select>
-      <select id="rankingReg" aria-label="対象レギュレーション" onchange="renderRanking()"><option value="">通算</option></select>
-    </div>
     <div id="rankingSearchWrap" class="ranking-search-wrap">
         <input id="rankingSearch" aria-label="掲載中のプレイヤー名で検索" placeholder="プレイヤー名で検索" oninput="rankingSearchChanged()">
       </div>
     <details id="rankingInfo" class="ranking-info">
-      <summary>集計条件・ポイント制度</summary>
+      <summary>ステージ・バッジについて</summary>
       <div id="rankingNote" class="note"></div>
-      <button id="rankingGuide" class="guide-link" onclick="openGuide('points')">ポイント・階級制度について →</button>
+      <button id="rankingGuide" class="guide-link" onclick="openGuide('stage')">階級・バッジについて</button>
     </details>
     <div id="rankingTable"></div>
 
@@ -1414,6 +1437,7 @@ nav button{white-space:nowrap}
     <input id="archiveSearch" placeholder="エントリー名で検索" oninput="renderArchive()">
 
     <div id="archiveTable"></div>
+    <button class="guide-link" onclick="showPage('championsPage')">歴代優勝者を見る</button>
 
   </section>
 
@@ -1484,6 +1508,7 @@ nav button{white-space:nowrap}
 
 <footer>
 
+  <button type="button" class="guide-link" onclick="showPage('contact')">CONTACT</button>
   <div id="socialLinks"
     class="social-links"></div>
 
@@ -1494,7 +1519,7 @@ nav button{white-space:nowrap}
 
 <script>
 
-// Ver.3.4 GitHub Pages: 6階級・最新大会のSTAGE NEWS（認証情報や管理データは含めない）。
+// Ver.3.5 GitHub Pages: 6階級・最新大会のSTAGE NEWS（認証情報や管理データは含めない）。
 const PSC_API_URL = 'https://script.google.com/macros/s/AKfycbx_bwIPPTmn04HQgzmZztbyU9yE0TT2_YN_p5gGsR1gxYcbMfpz1Rgnz05cbvPeyBNjAA/exec';
 const PSC_API_METHODS = [
   'getWebsiteData', 'getStageImages', 'getPlayerTitles', 'getPlayerCardAssets',
@@ -1761,20 +1786,7 @@ let selectedPlayer = null;
 let loadingData = false;
 
 
-const RANKING_KEYS = [
-  'championships',
 
-  'phase2Count',
-
-  'bestRate',
-
-  'winRate',
-
-  'wins',
-
-  'appearances'
-
-];
 
 
 const METRICS = {
@@ -1833,26 +1845,7 @@ const METRICS = {
 };
 
 
-const RANKING_NOTES = {
- points:'PhaseⅠ勝敗・PhaseⅡ最終順位・VETERAN BONUSの合計です。',
- championships:'PhaseⅡで優勝した大会数です。',
 
-  phase2Count:
-    '実際にPhaseⅡへ出場した大会数です。',
-
-  bestRate:
-    '各大会終了時点のレートを対象としています。',
-
-  winRate:
-    '通算30戦以上が対象です。',
-
-  wins:
-    '戦績が確認できる大会のみ集計しています。',
-
-  appearances:
-    '過去大会への通算参加回数です。'
-
-};
 
 
 // ========================================
@@ -1969,7 +1962,6 @@ function loadData() {
         RIVAL_CACHE.clear();
 
 
-        setupRegulations();
         renderHome();
         pscRenderStageNews();
         renderNews();
@@ -2242,7 +2234,7 @@ function showPage(page) {
 
       el.classList.toggle(
         'active',
-        el.dataset.page === (page==='participationGuide'?'entry':page)
+        el.dataset.page === (page==='participationGuide'?'entry':page==='championsPage'?'archive':page)
       );
 
     });
@@ -2252,6 +2244,7 @@ function showPage(page) {
     syncRankingResponsive();renderRanking();
   }
   if(page==='home'||page==='entry')refreshTournamentThumbnail();
+  if(page==='entry')syncEntryRules();
   if(page==='archive')renderArchive();
   if(page==='participationGuide')renderParticipationGuide();
   if(page==='contact'){document.getElementById('contactBack').hidden=was!=='guide';renderContact();}
@@ -2339,12 +2332,15 @@ function openInitialPage() {
     if(act&&/^\d{1,6}$/.test(act)&&Array.from(select.options).some(o=>o.value===String(Number(act))))select.value=String(Number(act));
     showPage('archive');return;
   }
+  if(page==='stage'){showPage('ranking');return;}
+  if(page==='entry'&&params.get('list')==='1'){showEntryList();return;}
   if(['home','entry','contact','ranking','championsPage'].includes(page)){showPage(page);return;}
   if(isEntryOpen(DATA.config.status))showPage('entry');
 }
-function showEntryList(){
-  showPage('entry');
-  document.getElementById('entryListHeading')?.scrollIntoView({block:'start'});
+async function showEntryList(){
+  if(currentPage!=='entry')showPage('entry');
+  await syncEntryRules();
+  if(currentPage==='entry')document.getElementById('entryListHeading')?.scrollIntoView({block:'start'});
 }
 function tournamentActText(act){
   return String(act??'').trim() ? esc(actLabel(act)) : '開催情報';
@@ -2386,6 +2382,52 @@ function tournamentRulesUrl(act){
   const raw=String(act??'').trim().replace(/^Act\.\s*/i,'');
   return /^\d{1,6}$/.test(raw)&&Number(raw)>0?new URL('rules/act'+Number(raw)+'/',window.location.href).href:'';
 }
+// Published Act rule page is both the immutable X/OGP destination and ENTRY body source.
+let entryRulesState={act:0,time:0,pending:null,doc:null,shown:false};
+function cleanRuleNode(node,source){
+  if(node.nodeType===3)return document.createTextNode(node.textContent);
+  if(node.nodeType!==1||!['DIV','SECTION','H2','H3','P','UL','OL','LI','STRONG','EM','SPAN','DL','DT','DD','A','BR'].includes(node.tagName))return document.createDocumentFragment();
+  const el=document.createElement(node.tagName.toLowerCase());
+  if(node.className&&typeof node.className==='string')el.className=node.className;
+  if(node.id)el.id='entry-rule-'+node.id;
+  if(node.tagName==='A'){
+    const href=node.getAttribute('href')||'';
+    if(href.startsWith('#'))el.href='#entry-rule-'+href.slice(1);
+    else try{const u=new URL(href,source);if(u.protocol==='https:'){el.href=u.href;if(u.origin===location.origin&&u.searchParams.get('page')==='participationGuide'){el.addEventListener('click',e=>{e.preventDefault();showPage('participationGuide');});}else if(u.origin!==location.origin){el.target='_blank';el.rel='noopener noreferrer';}}}catch(e){}
+  }
+  node.childNodes.forEach(n=>el.appendChild(cleanRuleNode(n,source)));return el;
+}
+function applyEntryRulesSchedule(){
+  const state=entryRulesState,doc=state.doc;
+  if(!doc||state.act!==Number(DATA?.config?.act))return;
+  const schedule=document.getElementById('entryRulesSchedule'),src=doc.querySelector('main .hero .schedule');
+  if(schedule&&src){schedule.replaceChildren(...Array.from(src.children,n=>cleanRuleNode(n,tournamentRulesUrl(state.act))));schedule.classList.add('published-schedule');}
+  const reg=doc.querySelector('.entry-summary .act-line span'), badge=document.getElementById('entryRegBadge');
+  if(reg&&badge)badge.textContent=reg.textContent;
+}
+function syncEntryRules(){
+  const box=document.getElementById('entryRules'),act=Number(DATA?.config?.act),url=tournamentRulesUrl(act);
+  if(!box||currentPage!=='entry')return Promise.resolve();
+  if(!url){box.replaceChildren();return Promise.resolve();}
+  if(entryRulesState.act!==act){entryRulesState={act,time:0,pending:null,doc:null,shown:false};box.replaceChildren();}
+  const state=entryRulesState;
+  if(state.pending)return state.pending;
+  if(Date.now()-state.time<60000){applyEntryRulesSchedule();return Promise.resolve();}
+  state.time=Date.now();
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),7000);
+  state.pending=fetch(url,{cache:'no-cache',credentials:'same-origin',signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error('未公開');return r.text();}).then(html=>{
+    if(state!==entryRulesState)return;
+    if(state.html===html&&state.shown){applyEntryRulesSchedule();return;}
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    if(doc.querySelector('meta[property="og:url"]')?.content!==url)throw Error('Act不一致');
+    const toc=doc.querySelector('main .toc'), sections=Array.from(doc.querySelectorAll('main section[id]')),credit=doc.querySelector('main .credit');
+    if(!toc||sections.length!==9||!credit)throw Error('要項形式未対応');
+    const next= [toc,...sections,credit].map(n=>cleanRuleNode(n,url));
+    state.html=html;state.doc=doc;box.replaceChildren(...next);state.shown=true;applyEntryRulesSchedule();
+  }).catch(()=>{if(state===entryRulesState&&!state.shown)box.innerHTML='<p class="note">大会要項は準備中です。</p>';})
+    .finally(()=>{clearTimeout(timer);state.pending=null;});
+  return state.pending;
+}
 function currentRulesUrl(config){
   const expected=tournamentRulesUrl(config.act);
   try{return expected&&new URL(config.rules).href===expected?esc(expected):'';}catch(e){return '';}
@@ -2401,7 +2443,7 @@ function tournamentParticipationActions(config, page) {
   const primary=discord
     ? `<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">大会に参加する</a>`
     : (open?'<p class="note">参加先の案内をお待ちください。</p>':'');
-  return `<div class="tournament-actions">${primary}<div class="tournament-support-actions${rules?' has-rules':''}">${rules?`<a class="tournament-secondary" href="${rules}">大会要項</a>`:''}<button type="button" class="tournament-secondary entry-guide-card" onclick="showPage('participationGuide')">初めて参加する方へ</button></div></div>`;
+  return `<div class="tournament-actions">${primary}<div class="tournament-support-actions"><button type="button" class="tournament-secondary entry-guide-card" onclick="showPage('participationGuide')">初めて参加する方へ</button></div></div>`;
 }
 function renderParticipationGuide(){
   if(!DATA)return;
@@ -2454,42 +2496,6 @@ function renderHome() {
     stat('延べ参加人数', DATA.stats.entries);
 
 
-  document.getElementById(
-    'recordCards'
-  ).innerHTML =
-
-    RANKING_KEYS.map(key => {
-
-      const top = getRankedPlayers(key)[0];
-
-      return `
-
-        <button class="record-card"
-          onclick="openRanking('${key}')">
-
-          <div class="record-icon">
-            ${metricIcon(METRICS[key].icon)}
-          </div>
-
-          <div class="record-label">
-            ${METRICS[key].label}
-          </div>
-
-          <div class="record-name">
-            ${top ? esc(top.name) : '—'}
-          </div>
-
-          <div class="record-value">
-            ${top
-              ? formatMetric(top[key], key)
-              : '—'}
-          </div>
-
-        </button>
-
-      `;
-
-    }).join('');
 
 }
 
@@ -2523,7 +2529,7 @@ function searchPlayers() {
 
     p.name.toLowerCase().includes(query)
 
-  );
+  ).sort((a,b)=>a.name.localeCompare(b.name,'ja'));
 
   result.innerHTML = players.length
 
@@ -2536,9 +2542,7 @@ function searchPlayers() {
 
         <strong>${esc(p.name)}</strong>
 
-        <span class="participation">
-          ${p.appearances}大会参加
-        </span>
+
 
       </div>
 
@@ -2602,26 +2606,26 @@ function renderEntries() {
   document.getElementById('entryInfo').innerHTML = `
     ${advertisedActNote(c)}
     <div class="entry-overview-grid">
-      <div class="entry-banner">
-        <div>
-          <h2>${tournamentActText(c.act)}</h2>
-          ${nextEvent&&nextEvent.regulation?`<div class="note">${esc(nextEvent.regulation)}</div>`:''}
+      <div class="entry-banner entry-combined">
+        <div class="entry-summary">
+          <div class="entry-act-line"><h2>${tournamentActText(c.act)}</h2><span id="entryRegBadge" class="note">${esc(shortRegulationLabel(nextEvent?.regulation||''))}</span></div>
+          <div class="entry-count-heading">エントリー人数</div>
+          ${entryCountMarkup()}
+          ${entrySyncMarkup()}
+          <button type="button" class="entry-link" onclick="showEntryList()">エントリーリストを見る</button>
         </div>
-        ${tournamentStatus(c)}
       </div>
-      <div class="entry-counter">
-        <div class="entry-count-heading">エントリー人数</div>
-        ${entryCountMarkup()}
-        ${entrySyncMarkup()}
-        ${entryDescription()?`<p class="note">${esc(entryDescription())}</p>`:''}
-      </div>
+      <div class="entry-state">${tournamentStatus(c)}</div>
       ${tournamentParticipationActions(c,'entry')}
-      <div class="date entry-schedule">${eventDetails(nextEvent,c.schedule)}</div>
+      <div id="entryRulesSchedule" class="date entry-schedule">${eventDetails(nextEvent,c.schedule)}</div>
+      ${entryDescription()?`<p class="note entry-description">${esc(entryDescription())}</p>`:''}
     </div>
   `;
 
   paintTournamentThumbnail();
   if(currentPage==='home'||currentPage==='entry')refreshTournamentThumbnail();
+  applyEntryRulesSchedule();
+  if(currentPage==='entry')syncEntryRules();
   const entries = DATA.entries.filter(p =>
 
     p.name.toLowerCase().includes(query)
@@ -2643,8 +2647,6 @@ function renderEntries() {
 
         <div class="entry-item" ${p.playerId ? `style="cursor:pointer" onclick="openPlayer('${p.playerId}')"` : ''}>
 
-          ${stageMark(p)}
-
           <strong>${esc(p.name)}</strong>
 
         </div>
@@ -2659,104 +2661,6 @@ function renderEntries() {
 // ========================================
 // ランキング集計
 // ========================================
-
-// Ver.1.9.4 — 公開ランキングの表示条件（既存の集計・同順位の計算は維持）
-const RANKING_PUBLIC_LIMIT = 30;
-// スーパー以上という既存の掲載条件を維持（6階級化後は番号2）。
-function rankingMinPointStage(){const i=DATA?.stages?.findIndex(s=>s.name==='スーパーステージ');return i>=0?i:Number.POSITIVE_INFINITY;}
-
-function getRankedPlayers(key, regulation = "", publishedOnly = false) {
-
-  if (!DATA) return [];
-
-  const list = (regulation ? DATA.players.map(p=>regulationStats(p,regulation)) : DATA.players)
-
-    .filter(p => {
-
-      // ポイントランキングは通算階級がスーパー以上の選手のみ。
-      // レギュレーション別の場合も通算階級で判定してから順位を付ける。
-      if (publishedOnly && key === 'points' &&
-          !(Number(p.stage) >= rankingMinPointStage())) {
-        return false;
-      }
-
-      if (
-        p[key] === null ||
-        p[key] === undefined
-      ) {
-        return false;
-      }
-
-      // TOP8回数が0回の選手は除外
-
-      if (
-        ['phase2Count','championships'].includes(key) &&
-        p[key] <= 0
-      ) {
-        return false;
-      }
-
-      // 勝率は通算30戦以上
-
-      if (
-        key === 'winRate' &&
-        p.matches < 30
-      ) {
-        return false;
-      }
-
-      // 勝敗不明の選手を除外
-
-      if (
-        key === 'wins' &&
-        p.knownRecords === 0
-      ) {
-        return false;
-      }
-
-      return p.appearances > 0;
-
-    })
-
-    .sort((a, b) =>
-
-      b[key] - a[key] ||
-
-      a.name.localeCompare(b.name, 'ja')
-
-    );
-
-  let position = 1;
-
-  const ranked = list.map((p, i) => {
-
-    if (
-      i > 0 &&
-      p[key] !== list[i - 1][key]
-    ) {
-
-      position = i + 1;
-
-    }
-
-    return {
-
-      ...p,
-
-      rankingPosition: position
-
-    };
-
-  });
-
-  // 公開範囲は検索より先に確定。ポイント以外は上位30名まで。
-  // 同じ成績は同順位、30名の境界の同値は既存の固定HN順。
-  return publishedOnly && key !== 'points'
-    ? ranked.slice(0, RANKING_PUBLIC_LIMIT)
-    : ranked;
-
-}
-
 
 // ========================================
 // RANKING
@@ -2791,18 +2695,8 @@ function syncRankingResponsive(){
 }
 rankingMobile.addEventListener?.('change',syncRankingResponsive);
 if(!rankingMobile.addEventListener&&rankingMobile.addListener)rankingMobile.addListener(syncRankingResponsive);
-let pscRankingMode='stage';
 const pscExpandedStages=new Set();
 const pscStageEnglish={'ビギナーステージ':'BEGINNER','モンスターステージ':'MONSTER','スーパーステージ':'SUPER','ハイパーステージ':'HYPER','マスターステージ':'MASTER','チャンピオンステージ':'CHAMPION'};
-function pscRankMode(mode,render=true){pscRankingMode=mode==='records'?'records':'stage';pscSyncRankMode();if(render)renderRanking();}
-function pscSyncRankMode(){
- const stage=pscRankingMode==='stage';
- document.getElementById('pscStageTab').setAttribute('aria-pressed',String(stage));
- document.getElementById('pscRecordsTab').setAttribute('aria-pressed',String(!stage));
- document.getElementById('rankingFilters').hidden=stage;
- document.getElementById('rankingType').style.display=stage?'none':'';
- document.getElementById('rankingReg').style.display=stage?'none':'';
-}
 function pscPlayerRow(p,mark=null){
  const pp=mark===null?p:{stage:mark};
  return `<div class="psc-stage-player"><button type="button" class="psc-stage-profile" onclick="openPlayer('${esc(p.id)}')">${stageMark(pp)}<span>${esc(p.name)}</span></button>${playerXLink(p,true)}<span class="psc-stage-chev" aria-hidden="true">›</span></div>`;
@@ -2811,10 +2705,10 @@ function pscRememberStage(el,i){if(!el.isConnected||document.getElementById('ran
 function pscRenderStageList(){
  const query=document.getElementById('rankingSearch').value.trim().toLowerCase();
  const players=DATA.players.filter(p=>p.appearances>0);
- document.getElementById('rankingNote').textContent='通算階級別に固定HNを掲載しています。階級内は累計ポイント順です。';
+ document.getElementById('rankingNote').textContent='各ステージに所属するプレイヤーを固定HNの名前順で掲載しています。';
  document.getElementById('rankingGuide').hidden=false;
  document.getElementById('rankingTable').innerHTML=DATA.stages.map((st,i)=>{
-  const all=players.filter(p=>p.stage===i).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name,'ja'));
+  const all=players.filter(p=>p.stage===i).sort((a,b)=>a.name.localeCompare(b.name,'ja')||a.id.localeCompare(b.id));
   const shown=all.filter(p=>p.name.toLowerCase().includes(query));
   if(query&&!shown.length)return '';
   return `<details class="psc-stage-group panel" ${query||pscExpandedStages.has(st.name)?'open':''} ontoggle="pscRememberStage(this,${i})"><summary>${stageMark({stage:i},true)}<span class="psc-stage-label"><strong>${pscStageEnglish[st.name]||esc(st.name)} STAGE</strong><small>${esc(st.name)}</small></span><span class="psc-stage-count">${query?shown.length+'/'+all.length:all.length}人</span></summary><div class="psc-stage-grid">${shown.map(p=>pscPlayerRow(p)).join('')||'<div class="note">所属選手はまだいません。</div>'}</div></details>`;
@@ -2842,128 +2736,7 @@ function pscRenderStageNews(){
  el.innerHTML=`<section class="psc-news-act"><div class="psc-pt-row"><strong>Act.${latestCompleted}</strong><small>${latestCompleted<=17?'新制度換算 · ':''}${group.length}人昇格</small></div>${body}</section>`;
 }
 
-function openRanking(key) {
-  pscRankMode("records",false);
-  document.getElementById("rankingReg").value="";
-
-  document.getElementById(
-    'rankingType'
-  ).value = key;
-
-  document.getElementById(
-    'rankingSearch'
-  ).value = '';
-  setRankingSearchOpen(false);
-  showPage('ranking');
-
-}
-
-
-function renderRanking() {
-
-  if (!DATA) return;
-  pscSyncRankMode();
-  if(pscRankingMode==='stage'){pscRenderStageList();return;}
-
-  const key = document.getElementById(
-    'rankingType'
-  ).value;
-
-  const query = document
-    .getElementById('rankingSearch')
-    .value.trim().toLowerCase();
-
-  const regulation = document.getElementById("rankingReg").value;
-  const players = getRankedPlayers(key,regulation,true)
-
-    .filter(p =>
-      p.name.toLowerCase().includes(query)
-    );
-
-  document.getElementById(
-    'rankingNote'
-  ).textContent = (key==='points'
-    ? 'スーパーステージ以上を掲載。 '
-    : '上位'+RANKING_PUBLIC_LIMIT+'名を掲載（同値は固定HN順）。 ')
-    + (regulation ? regulation+' の成績のみ集計。階級は通算成績に基づきます。 ' : '')
-    + (regulation && key==='winRate' ? '対象レギュレーションで30戦以上。' : (RANKING_NOTES[key] || ''));
-  document.getElementById('rankingGuide').hidden = true;
-
-  document.getElementById(
-    'rankingTable'
-  ).innerHTML = `
-
-    <div class="table-wrap">
-
-      <table>
-
-        <thead>
-
-          <tr>
-
-            <th>順位</th>
-
-            <th>プレイヤー</th>
-
-            <th>${({points:"ポイント",championships:"優勝回数",phase2Count:"PhaseⅡ出場",bestRate:"最高レート",winRate:"勝率",wins:"予選勝利数",appearances:"参加回数"})[key]||METRICS[key].label}</th>
-
-            
-
-          </tr>
-
-        </thead>
-
-        <tbody>
-
-          ${players.map(p => `
-
-            <tr class="clickable"
-              onclick="openPlayer('${p.id}')">
-
-              <td class="rank rank-${p.rankingPosition}">
-                ${p.rankingPosition}
-              </td>
-
-              <td>
-
-                <div class="player-name">
-
-                  ${stageMark(p)}
-
-                  ${esc(p.name)}
-
-                </div>
-
-              </td>
-
-              <td>
-
-                <strong>
-                  ${formatMetric(p[key], key)}
-                </strong>
-
-              </td>
-
-              
-
-            </tr>
-
-          `).join('')}
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-    ${players.length === 0
-      ? '<div class="empty">該当する掲載記録はありません。</div>'
-      : ''}
-
-  `;
-
-}
-
+function renderRanking(){if(DATA)pscRenderStageList();}
 
 // ========================================
 // ARCHIVE
@@ -3609,7 +3382,6 @@ function renderFooter() {
 
 function regulations(){return [...new Set(DATA.events.map(e=>String(e.regulation||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));}
 function shortRegulationLabel(reg){return String(reg).replace(/^レギュレーション[\s:：]*/,'').trim()||reg;}
-function setupRegulations(){const el=document.getElementById('rankingReg'),old=el.value;el.innerHTML='<option value="">通算</option>'+regulations().map(r=>`<option value="${esc(r)}">${esc(shortRegulationLabel(r))}</option>`).join('');if([...el.options].some(o=>o.value===old))el.value=old;}
 function regulationStats(p,reg){const acts=new Set(DATA.events.filter(e=>String(e.regulation||'').trim()===reg).map(e=>e.act));const history=p.history.filter(r=>acts.has(r.act)),phase2=p.phase2History.filter(r=>acts.has(r.act));const known=history.filter(r=>[r.wins,r.losses,r.draws].every(v=>v!==null&&Number.isFinite(v)));const wins=known.reduce((n,r)=>n+r.wins,0),matches=known.reduce((n,r)=>n+r.wins+r.losses+r.draws,0),rates=history.map(r=>r.rate).filter(v=>v!==null&&Number.isFinite(v));return {...p,appearances:history.length,knownRecords:known.length,wins,matches,winRate:matches?wins/matches*100:null,bestRate:rates.length?Math.max(...rates):null,phase2Count:phase2.length,championships:phase2.filter(r=>r.rank===1).length,points:history.reduce((n,r)=>n+(r.wins||0)*DATA.pointRules.winPoint+(r.losses||0)*(DATA.pointRules.lossPoint||0),0)+phase2.reduce((n,r)=>n+r.points,0)};}
 function regulationProfile(p){const rows=regulations().map(r=>({reg:r,...regulationStats(p,r)})).filter(r=>r.appearances||r.phase2Count);return `<h2 class="section-title">REGULATION RECORDS<small>レギュレーション別戦績</small></h2>${rows.length?`<div class="table-wrap"><table><thead><tr><th>ルール</th><th>参加</th><th>勝利数</th><th>最高レート</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.reg)}</td><td>${r.appearances}回</td><td>${r.knownRecords?r.wins+'勝':'—'}</td><td>${formatMetric(r.bestRate,'bestRate')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="note">対象記録がありません。</div>'}`;}
 function ordinal(n){return n+([11,12,13].includes(n%100)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));}
