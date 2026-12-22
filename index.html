@@ -1014,7 +1014,7 @@ nav button{white-space:nowrap}
 .entry-overview .entry-counter .entry-number{font-size:clamp(50px,8vw,90px);line-height:1.05}
 .entry-overview .entry-counter .entry-number.is-text{font-size:clamp(22px,4vw,38px)}
 .entry-list-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
-#entry .entry-list-bar .entry-list-heading{margin:0}
+#entryListPage .entry-list-bar .entry-list-heading{margin:0}
 .entry-search-toggle{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:1px solid var(--border);border-radius:7px;background:var(--panel2);color:var(--accent)}
 .entry-search-toggle svg{width:20px;height:20px}
 .entry-search-toggle[aria-expanded=true]{background:#3b304b}
@@ -1177,9 +1177,9 @@ nav button{white-space:nowrap}
 #entry .entry-schedule .event-detail-row{min-height:28px;width:auto;gap:6px;flex:1 1 auto;font-size:12px}
 #entry .entry-schedule .youtube-icon-link{height:32px;width:32px;margin-left:0}
 #entry .entry-schedule .youtube-symbol{width:19px;height:14px}
-#entry .entry-list-bar{margin-top:8px;gap:10px}
-#entry .entry-list-count{margin-left:auto;font-size:14px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
-#entry #entryList{margin-top:8px}
+#entryListPage .entry-list-bar{margin-top:8px;gap:10px}
+#entryListPage .entry-list-count{margin-left:auto;font-size:14px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+#entryListPage #entryList{margin-top:8px}
 @media(max-width:600px){
   #entry .entry-overview{padding:10px}
   #entry .entry-overview-grid{grid-template-columns:minmax(0,1fr);gap:7px}
@@ -1191,9 +1191,9 @@ nav button{white-space:nowrap}
   #entry .tournament-primary{min-height:44px;padding:9px}
   #entry .entry-overview .tournament-actions .discord{min-height:44px}
   #entry .entry-schedule{gap:0 10px;padding-top:3px}
-  #entry .entry-search-toggle{width:40px;height:40px}
-  #entry .entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #entry .entry-item{padding:9px 8px;min-width:0}
+  #entryListPage .entry-search-toggle{width:40px;height:40px}
+  #entryListPage .entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #entryListPage .entry-item{padding:9px 8px;min-width:0}
 }
 @media(max-width:350px){
   #entry .tournament-support-actions.has-rules{grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr)}
@@ -1273,6 +1273,29 @@ nav button{flex:1;max-width:200px}
  #entryRules{font-size:14px}
 }
 @media(max-width:350px){#entryRules .toc ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Ver.3.5.1 — ENTRY開催状態の位置・STAGEの余白調整 */
+#entry .entry-banner.entry-combined{position:relative}
+#entry .entry-combined .entry-summary{width:100%;min-width:0}
+#entry .entry-combined .entry-act-line{padding-right:108px;flex-wrap:wrap;gap:4px 9px}
+#entry .entry-combined .entry-state{position:absolute;top:10px;right:10px;max-width:108px;text-align:right;z-index:1}
+#entry .entry-combined .entry-state .status{display:inline-block;box-sizing:border-box;max-width:100%;font-size:11px;line-height:1.4;padding:5px 8px;border:1px solid #78658d;border-radius:5px;white-space:normal;overflow-wrap:anywhere;background:#3d304d;color:#f1e7ff}
+#entry .entry-combined .entry-state .status.entry-open{background:#283f36;border-color:#4b7961;color:#bde9c8}
+#ranking .ranking-title-row{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:start;gap:10px;margin:0 0 8px}
+#ranking .ranking-title-row .ranking-info{min-width:0;margin:0}
+#ranking .ranking-title-row .ranking-info summary{display:list-item;box-sizing:border-box;min-height:40px;padding:11px 0;line-height:18px}
+@media(max-width:350px){
+ #entry .entry-combined .entry-act-line{padding-right:94px;gap:3px 6px}
+ #entry .entry-combined .entry-state{max-width:94px;top:8px;right:8px}
+ #entry .entry-combined .entry-state .status{font-size:10px;padding:4px 6px}
+}
+/* Ver.3.5.2 — 独立した参加者一覧とCHAMPIONSナビ */
+#entryListPage>.back-button{background:none;border:0;padding:6px 0;margin:0 0 6px;min-height:36px;color:var(--accent)}
+#entryListPage .entry-list-bar{margin-top:4px}
+@media(max-width:700px){
+ nav{display:flex;justify-content:flex-start;padding:0 4px}
+ nav button{flex:1 1 auto;min-width:0;max-width:none;font-size:11px;letter-spacing:0;padding:12px 4px;min-height:44px}
+}
+@media(max-width:350px){nav button{font-size:10px;padding-left:3px;padding-right:3px}}
 </style></head>
 
 <body>
@@ -1310,6 +1333,11 @@ nav button{flex:1;max-width:200px}
   <button data-page="ranking"
     onclick="showPage('ranking')">
     STAGE
+  </button>
+
+  <button data-page="championsPage"
+    onclick="showPage('championsPage')">
+    CHAMPIONS
   </button>
 
   <button data-page="archive"
@@ -1365,8 +1393,13 @@ nav button{flex:1;max-width:200px}
     <div id="entryInfo" class="panel hero entry-overview"></div>
     <div id="entryRules" aria-live="off"></div>
 
+  </section>
+
+  <!-- ENTRY LIST -->
+  <section id="entryListPage" class="page">
+    <button type="button" class="back-button" onclick="showPage('entry')">← ENTRYに戻る</button>
     <div class="entry-list-bar">
-      <h2 id="entryListHeading" class="section-title entry-list-heading">ENTRY LIST<small>エントリー者一覧</small></h2>
+      <h2 id="entryListHeading" class="section-title entry-list-heading">ENTRY LIST<small id="entryListSubtitle">エントリー者一覧</small></h2>
       <span id="entryListCount" class="entry-list-count" hidden></span>
       <button id="entrySearchToggle" class="entry-search-toggle" type="button" aria-label="エントリー名検索を開く" aria-controls="entrySearchWrap" aria-expanded="false" onclick="toggleEntrySearch()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
@@ -1386,7 +1419,11 @@ nav button{flex:1;max-width:200px}
   <section id="ranking" class="page">
 
     <div class="ranking-title-row">
-      <h2 class="section-title">STAGE<small>ステージ別プレイヤー一覧</small></h2>
+      <details id="rankingInfo" class="ranking-info">
+        <summary>ステージ・バッジについて</summary>
+        <div id="rankingNote" class="note"></div>
+        <button id="rankingGuide" class="guide-link" onclick="openGuide('stage')">階級・バッジについて</button>
+      </details>
       <button id="rankingSearchToggle" class="ranking-search-toggle" type="button" aria-label="プレイヤー名検索を開く" aria-controls="rankingSearchWrap" aria-expanded="false" onclick="toggleRankingSearch()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
       </button>
@@ -1395,11 +1432,6 @@ nav button{flex:1;max-width:200px}
     <div id="rankingSearchWrap" class="ranking-search-wrap">
         <input id="rankingSearch" aria-label="掲載中のプレイヤー名で検索" placeholder="プレイヤー名で検索" oninput="rankingSearchChanged()">
       </div>
-    <details id="rankingInfo" class="ranking-info">
-      <summary>ステージ・バッジについて</summary>
-      <div id="rankingNote" class="note"></div>
-      <button id="rankingGuide" class="guide-link" onclick="openGuide('stage')">階級・バッジについて</button>
-    </details>
     <div id="rankingTable"></div>
 
   </section>
@@ -1519,7 +1551,7 @@ nav button{flex:1;max-width:200px}
 
 <script>
 
-// Ver.3.5 GitHub Pages: 6階級・最新大会のSTAGE NEWS（認証情報や管理データは含めない）。
+// Ver.3.5.2 GitHub Pages: 6階級・最新大会のSTAGE NEWS（認証情報や管理データは含めない）。
 const PSC_API_URL = 'https://script.google.com/macros/s/AKfycbx_bwIPPTmn04HQgzmZztbyU9yE0TT2_YN_p5gGsR1gxYcbMfpz1Rgnz05cbvPeyBNjAA/exec';
 const PSC_API_METHODS = [
   'getWebsiteData', 'getStageImages', 'getPlayerTitles', 'getPlayerCardAssets',
@@ -2234,7 +2266,7 @@ function showPage(page) {
 
       el.classList.toggle(
         'active',
-        el.dataset.page === (page==='participationGuide'?'entry':page==='championsPage'?'archive':page)
+        el.dataset.page === (page==='participationGuide'||page==='entryListPage'?'entry':page)
       );
 
     });
@@ -2245,6 +2277,7 @@ function showPage(page) {
   }
   if(page==='home'||page==='entry')refreshTournamentThumbnail();
   if(page==='entry')syncEntryRules();
+  if(page==='entryListPage')renderEntries();
   if(page==='archive')renderArchive();
   if(page==='participationGuide')renderParticipationGuide();
   if(page==='contact'){document.getElementById('contactBack').hidden=was!=='guide';renderContact();}
@@ -2333,14 +2366,19 @@ function openInitialPage() {
     showPage('archive');return;
   }
   if(page==='stage'){showPage('ranking');return;}
-  if(page==='entry'&&params.get('list')==='1'){showEntryList();return;}
+  if((page==='entry'&&params.get('list')==='1')||page==='entryListPage'){showEntryList();return;}
   if(['home','entry','contact','ranking','championsPage'].includes(page)){showPage(page);return;}
   if(isEntryOpen(DATA.config.status))showPage('entry');
 }
-async function showEntryList(){
-  if(currentPage!=='entry')showPage('entry');
-  await syncEntryRules();
-  if(currentPage==='entry')document.getElementById('entryListHeading')?.scrollIntoView({block:'start'});
+function showEntryList(){
+  if(!DATA)return;
+  const input=document.getElementById('entrySearch');
+  input.value='';
+  document.getElementById('entrySearchWrap').hidden=true;
+  const button=document.getElementById('entrySearchToggle');
+  button.setAttribute('aria-expanded','false');
+  button.setAttribute('aria-label','エントリー名検索を開く');
+  showPage('entryListPage');
 }
 function tournamentActText(act){
   return String(act??'').trim() ? esc(actLabel(act)) : '開催情報';
@@ -2607,6 +2645,7 @@ function renderEntries() {
     ${advertisedActNote(c)}
     <div class="entry-overview-grid">
       <div class="entry-banner entry-combined">
+        <div class="entry-state">${tournamentStatus(c)}</div>
         <div class="entry-summary">
           <div class="entry-act-line"><h2>${tournamentActText(c.act)}</h2><span id="entryRegBadge" class="note">${esc(shortRegulationLabel(nextEvent?.regulation||''))}</span></div>
           <div class="entry-count-heading">エントリー人数</div>
@@ -2615,7 +2654,6 @@ function renderEntries() {
           <button type="button" class="entry-link" onclick="showEntryList()">エントリーリストを見る</button>
         </div>
       </div>
-      <div class="entry-state">${tournamentStatus(c)}</div>
       ${tournamentParticipationActions(c,'entry')}
       <div id="entryRulesSchedule" class="date entry-schedule">${eventDetails(nextEvent,c.schedule)}</div>
       ${entryDescription()?`<p class="note entry-description">${esc(entryDescription())}</p>`:''}
@@ -2632,6 +2670,7 @@ function renderEntries() {
 
   );
 
+  document.getElementById('entryListSubtitle').textContent=String(c.act??'').trim()?actLabel(c.act)+' のエントリー者一覧':'エントリー者一覧';
   const listCount=document.getElementById('entryListCount');
   const countAvailable=DATA.entryAvailable&&!DATA.entryLoading&&!DATA.entryError;
   listCount.hidden=!countAvailable;
@@ -2684,14 +2723,8 @@ function rankingSearchChanged(){
   if(document.getElementById('rankingSearch').value.trim())setRankingSearchOpen(true);
   renderRanking();
 }
-let lastRankingMobile=null;
 function syncRankingResponsive(){
-  const mobile=rankingMobile.matches;
-  if(lastRankingMobile!==mobile){
-    document.getElementById('rankingInfo').open=!mobile;
-    lastRankingMobile=mobile;
-  }
-  if(mobile&&document.getElementById('rankingSearch').value.trim())setRankingSearchOpen(true);
+  if(document.getElementById('rankingSearch').value.trim())setRankingSearchOpen(true);
 }
 rankingMobile.addEventListener?.('change',syncRankingResponsive);
 if(!rankingMobile.addEventListener&&rankingMobile.addListener)rankingMobile.addListener(syncRankingResponsive);
