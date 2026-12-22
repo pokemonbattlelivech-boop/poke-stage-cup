@@ -1200,6 +1200,24 @@ nav button{white-space:nowrap}
   #entry .entry-guide-card small{overflow-wrap:anywhere}
   #entry .entry-guide-card svg{width:16px;height:16px}
 }
+
+/* Ver.3.4 — 要項リンク・検索を一行に */
+.ranking-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px}
+.ranking-title-row .section-title{margin:0}
+#ranking .ranking-search-toggle{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border:1px solid var(--border);border-radius:8px;background:var(--panel2);color:var(--accent);padding:0}
+#ranking .ranking-search-toggle svg{width:20px;height:20px}
+#ranking .ranking-search-toggle[aria-expanded=true]{background:#3b304b}
+#ranking .ranking-search-wrap{display:none;margin:0 0 8px}
+#ranking .ranking-search-wrap.is-open{display:block}
+#ranking .ranking-controls[hidden]{display:none!important}
+#entry .tournament-support-actions .entry-guide-card{justify-content:center;text-align:center}
+.archive-rules-link{display:inline-block;color:var(--accent);font-size:13px;padding:6px 0;margin-bottom:5px;text-underline-offset:3px}
+@media(max-width:600px){
+  .ranking-title-row{margin:7px 0 9px}
+  .ranking-title-row .section-title{font-size:18px;letter-spacing:1px}
+  .ranking-title-row .section-title small{display:none}
+  #ranking .ranking-controls{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+}
 </style></head>
 
 <body>
@@ -1331,13 +1349,15 @@ nav button{white-space:nowrap}
 
   <section id="ranking" class="page">
 
-    <h2 class="section-title">
-      RANKING
-      <small>階級・歴代実績</small>
-    </h2>
+    <div class="ranking-title-row">
+      <h2 class="section-title">RANKING<small>階級・歴代実績</small></h2>
+      <button id="rankingSearchToggle" class="ranking-search-toggle" type="button" aria-label="プレイヤー名検索を開く" aria-controls="rankingSearchWrap" aria-expanded="false" onclick="toggleRankingSearch()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+      </button>
+    </div>
 
     <div class="psc-stage-tabs" role="group" aria-label="ランキング表示"><button id="pscStageTab" type="button" aria-pressed="true" onclick="pscRankMode('stage')">STAGE</button><button id="pscRecordsTab" type="button" aria-pressed="false" onclick="pscRankMode('records')">RECORDS</button></div>
-    <div class="controls ranking-controls">
+    <div id="rankingFilters" class="controls ranking-controls" hidden>
       <select id="rankingType" aria-label="ランキング項目" onchange="renderRanking()">
         
         <option value="championships">優勝回数</option>
@@ -1348,13 +1368,10 @@ nav button{white-space:nowrap}
         <option value="appearances">参加回数</option>
       </select>
       <select id="rankingReg" aria-label="対象レギュレーション" onchange="renderRanking()"><option value="">通算</option></select>
-      <button id="rankingSearchToggle" class="ranking-search-toggle" type="button" aria-label="プレイヤー名検索を開く" aria-controls="rankingSearchWrap" aria-expanded="false" onclick="toggleRankingSearch()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
-      </button>
-      <div id="rankingSearchWrap" class="ranking-search-wrap">
+    </div>
+    <div id="rankingSearchWrap" class="ranking-search-wrap">
         <input id="rankingSearch" aria-label="掲載中のプレイヤー名で検索" placeholder="プレイヤー名で検索" oninput="rankingSearchChanged()">
       </div>
-    </div>
     <details id="rankingInfo" class="ranking-info">
       <summary>集計条件・ポイント制度</summary>
       <div id="rankingNote" class="note"></div>
@@ -1393,6 +1410,7 @@ nav button{white-space:nowrap}
       <select id="archivePhase" aria-label="Phase" onchange="renderArchive()"><option value="1">PhaseⅠ</option><option value="2">PhaseⅡ</option></select>
     </div>
     <div id="archiveInfo" class="note"></div>
+    <a id="archiveRulesLink" class="archive-rules-link" hidden>大会要項を見る</a>
     <input id="archiveSearch" placeholder="エントリー名で検索" oninput="renderArchive()">
 
     <div id="archiveTable"></div>
@@ -1476,7 +1494,7 @@ nav button{white-space:nowrap}
 
 <script>
 
-// Ver.3.3 GitHub Pages: 6階級・最新大会のSTAGE NEWS（認証情報や管理データは含めない）。
+// Ver.3.4 GitHub Pages: 6階級・最新大会のSTAGE NEWS（認証情報や管理データは含めない）。
 const PSC_API_URL = 'https://script.google.com/macros/s/AKfycbx_bwIPPTmn04HQgzmZztbyU9yE0TT2_YN_p5gGsR1gxYcbMfpz1Rgnz05cbvPeyBNjAA/exec';
 const PSC_API_METHODS = [
   'getWebsiteData', 'getStageImages', 'getPlayerTitles', 'getPlayerCardAssets',
@@ -2229,7 +2247,10 @@ function showPage(page) {
 
     });
 
-  if(page==='ranking'){syncRankingResponsive();renderRanking();}
+  if(page==='ranking'){
+    if(was!==page&&was!=='player'){pscExpandedStages.clear();document.getElementById('rankingSearch').value='';setRankingSearchOpen(false);}
+    syncRankingResponsive();renderRanking();
+  }
   if(page==='home'||page==='entry')refreshTournamentThumbnail();
   if(page==='archive')renderArchive();
   if(page==='participationGuide')renderParticipationGuide();
@@ -2240,7 +2261,8 @@ function showPage(page) {
   }
 
   revealActiveNav();
-  if(window.matchMedia('(max-width:600px)').matches&&(page==='ranking'||page==='player')){
+  if(page==='ranking')return;
+  if(window.matchMedia('(max-width:600px)').matches&&page==='player'){
     const section=document.getElementById(page), nav=document.querySelector('nav');
     const top=window.scrollY+section.getBoundingClientRect().top-nav.offsetHeight-8;
     window.scrollTo(0,Math.max(0,top));
@@ -2311,8 +2333,13 @@ function openInitialPage() {
   const id=params.get('player');
   if(id && /^p[A-Za-z0-9_-]{22}$/.test(id)){openPlayer(id);return;}
   const page=params.get('page');
-  if(page==='play-guide'){showPage('participationGuide');return;}
-  if(page==='home'||page==='entry'||page==='contact'){showPage(page);return;}
+  if(page==='play-guide'||page==='participationGuide'){showPage('participationGuide');return;}
+  if(page==='archive'){
+    const act=params.get('act'), select=document.getElementById('archiveAct');
+    if(act&&/^\d{1,6}$/.test(act)&&Array.from(select.options).some(o=>o.value===String(Number(act))))select.value=String(Number(act));
+    showPage('archive');return;
+  }
+  if(['home','entry','contact','ranking','championsPage'].includes(page)){showPage(page);return;}
   if(isEntryOpen(DATA.config.status))showPage('entry');
 }
 function showEntryList(){
@@ -2355,23 +2382,31 @@ function entryDescription(){
   if(DATA.entrySync==='waiting'&&!DATA.entryAvailable)return 'PRPの対象大会の情報を確認しています。';
   return DATA.entryAvailable?'運営が確認したエントリー情報を掲載しています。':'現在、エントリー一覧は公開されていません。';
 }
+function tournamentRulesUrl(act){
+  const raw=String(act??'').trim().replace(/^Act\.\s*/i,'');
+  return /^\d{1,6}$/.test(raw)&&Number(raw)>0?new URL('rules/act'+Number(raw)+'/',window.location.href).href:'';
+}
+function currentRulesUrl(config){
+  const expected=tournamentRulesUrl(config.act);
+  try{return expected&&new URL(config.rules).href===expected?esc(expected):'';}catch(e){return '';}
+}
 function tournamentParticipationActions(config, page) {
-  const open=isEntryOpen(config.status), discord=safeUrl(config.discord), rules=safeUrl(config.rules);
+  const open=isEntryOpen(config.status), discord=safeUrl(config.discord), rules=currentRulesUrl(config);
   if(page==='home'){
     return `<div class="tournament-actions">
       <button type="button" class="tournament-primary" onclick="showPage('entry')">${open?'大会にエントリーする':'大会詳細・参加者一覧'}</button>
-      ${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項</a>`:''}
+      ${rules?`<a class="tournament-secondary" href="${rules}">大会要項</a>`:''}
     </div>`;
   }
   const primary=discord
     ? `<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">大会に参加する</a>`
     : (open?'<p class="note">参加先の案内をお待ちください。</p>':'');
-  return `<div class="tournament-actions">${primary}<div class="tournament-support-actions${rules?' has-rules':''}">${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項</a>`:''}<button type="button" class="tournament-secondary entry-guide-card" onclick="showPage('participationGuide')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v15M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-4-1-7-1-10 1Z"/></svg><span><strong>はじめて参加する方へ</strong><small>エントリー方法・当日の対戦の流れ</small></span><span aria-hidden="true">›</span></button></div></div>`;
+  return `<div class="tournament-actions">${primary}<div class="tournament-support-actions${rules?' has-rules':''}">${rules?`<a class="tournament-secondary" href="${rules}">大会要項</a>`:''}<button type="button" class="tournament-secondary entry-guide-card" onclick="showPage('participationGuide')">初めて参加する方へ</button></div></div>`;
 }
 function renderParticipationGuide(){
   if(!DATA)return;
-  const discord=safeUrl(DATA.config.discord),rules=safeUrl(DATA.config.rules);
-  document.getElementById('participationGuideActions').innerHTML=`<div class="tournament-actions">${discord?`<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">大会に参加する</a>`:''}${rules?`<a class="tournament-secondary" href="${rules}" target="_blank" rel="noopener noreferrer">大会要項</a>`:''}</div>`;
+  const discord=safeUrl(DATA.config.discord),rules=currentRulesUrl(DATA.config);
+  document.getElementById('participationGuideActions').innerHTML=`<div class="tournament-actions">${discord?`<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">大会に参加する</a>`:''}${rules?`<a class="tournament-secondary" href="${rules}">大会要項</a>`:''}</div>`;
 }
 function renderHome() {
 
@@ -2518,10 +2553,10 @@ function searchPlayers() {
 // ENTRY
 // ========================================
 
-let ENTRY_THUMBNAIL_URL='', entryThumbnailLastCheck=0, entryThumbnailPending=null;
+let ENTRY_THUMBNAIL_URL='', entryThumbnailAct=0, entryThumbnailLastAct=0, entryThumbnailLastCheck=0, entryThumbnailPending=null;
 // 同じ画像URLを両ページの現在のバナーへ適用（60秒ごとの再描画にも対応）。
 function paintTournamentThumbnail(){
-  const src=validArtwork(ENTRY_THUMBNAIL_URL)&&staticArtwork(ENTRY_THUMBNAIL_URL)?ENTRY_THUMBNAIL_URL:'';
+  const src=entryThumbnailAct===Number(DATA?.config?.act)&&validArtwork(ENTRY_THUMBNAIL_URL)&&staticArtwork(ENTRY_THUMBNAIL_URL)?ENTRY_THUMBNAIL_URL:'';
   document.querySelectorAll('#hero .home-banner, #entryInfo .entry-banner').forEach(banner=>{
     banner.classList.toggle('has-thumbnail',Boolean(src));
     if(src)banner.style.setProperty('--entry-thumb','url("'+src+'")');
@@ -2529,19 +2564,21 @@ function paintTournamentThumbnail(){
   });
 }
 function refreshTournamentThumbnail(){
-  if(entryThumbnailPending||Date.now()-entryThumbnailLastCheck<60000)return;
-  entryThumbnailLastCheck=Date.now();
+  const act=Number(DATA?.config?.act);
+  if(!Number.isSafeInteger(act)||act<1)return;
+  if(entryThumbnailPending||(entryThumbnailLastAct===act&&Date.now()-entryThumbnailLastCheck<60000))return;
+  entryThumbnailLastAct=act;entryThumbnailLastCheck=Date.now();
   const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),5000);
   entryThumbnailPending=fetch(new URL('tournament-thumbnail.json',PSC_ASSET_BASE).href,{
     cache:'no-cache',credentials:'same-origin',signal:ctrl.signal
   }).then(r=>{if(!r.ok)throw Error('大会サムネ未公開');return r.json();})
     .then(async m=>{
-      const file=m&&m.version===1?m.file:'';
+      const file=m&&m.version===1&&Number(m.act)===act?m.file:'';
       const src=await checkStaticImage(file);
       if(!src&&assetUrl(file))PSC_IMAGE_PENDING.delete(assetUrl(file));
-      ENTRY_THUMBNAIL_URL=src;paintTournamentThumbnail();
-    }).catch(()=>{ENTRY_THUMBNAIL_URL='';paintTournamentThumbnail();})
-    .finally(()=>{clearTimeout(timer);entryThumbnailPending=null;});
+      ENTRY_THUMBNAIL_URL=src;entryThumbnailAct=src?act:0;paintTournamentThumbnail();
+    }).catch(()=>{ENTRY_THUMBNAIL_URL='';entryThumbnailAct=0;paintTournamentThumbnail();})
+    .finally(()=>{clearTimeout(timer);entryThumbnailPending=null;if(Number(DATA?.config?.act)!==act)refreshTournamentThumbnail();});
 }
 function toggleEntrySearch(){
   const wrap=document.getElementById('entrySearchWrap'),button=document.getElementById('entrySearchToggle'),input=document.getElementById('entrySearch');
@@ -2731,7 +2768,7 @@ function setRankingSearchOpen(open,focus=false){
   wrap.classList.toggle('is-open',open);
   button.setAttribute('aria-expanded',String(open));
   button.setAttribute('aria-label',open?'プレイヤー名検索を閉じる':'プレイヤー名検索を開く');
-  if(open&&focus)document.getElementById('rankingSearch').focus();
+  if(open&&focus)document.getElementById('rankingSearch').focus({preventScroll:true});
 }
 function toggleRankingSearch(){
   const input=document.getElementById('rankingSearch');
@@ -2755,13 +2792,14 @@ function syncRankingResponsive(){
 rankingMobile.addEventListener?.('change',syncRankingResponsive);
 if(!rankingMobile.addEventListener&&rankingMobile.addListener)rankingMobile.addListener(syncRankingResponsive);
 let pscRankingMode='stage';
-const pscExpandedStages=new Set(['チャンピオンステージ','マスターステージ']);
+const pscExpandedStages=new Set();
 const pscStageEnglish={'ビギナーステージ':'BEGINNER','モンスターステージ':'MONSTER','スーパーステージ':'SUPER','ハイパーステージ':'HYPER','マスターステージ':'MASTER','チャンピオンステージ':'CHAMPION'};
 function pscRankMode(mode,render=true){pscRankingMode=mode==='records'?'records':'stage';pscSyncRankMode();if(render)renderRanking();}
 function pscSyncRankMode(){
  const stage=pscRankingMode==='stage';
  document.getElementById('pscStageTab').setAttribute('aria-pressed',String(stage));
  document.getElementById('pscRecordsTab').setAttribute('aria-pressed',String(!stage));
+ document.getElementById('rankingFilters').hidden=stage;
  document.getElementById('rankingType').style.display=stage?'none':'';
  document.getElementById('rankingReg').style.display=stage?'none':'';
 }
@@ -2769,7 +2807,7 @@ function pscPlayerRow(p,mark=null){
  const pp=mark===null?p:{stage:mark};
  return `<div class="psc-stage-player"><button type="button" class="psc-stage-profile" onclick="openPlayer('${esc(p.id)}')">${stageMark(pp)}<span>${esc(p.name)}</span></button>${playerXLink(p,true)}<span class="psc-stage-chev" aria-hidden="true">›</span></div>`;
 }
-function pscRememberStage(el,i){const name=DATA?.stages?.[i]?.name;if(!name)return;if(el.open)pscExpandedStages.add(name);else pscExpandedStages.delete(name);}
+function pscRememberStage(el,i){if(!el.isConnected||document.getElementById('rankingSearch').value.trim())return;const name=DATA?.stages?.[i]?.name;if(!name)return;if(el.open)pscExpandedStages.add(name);else pscExpandedStages.delete(name);}
 function pscRenderStageList(){
  const query=document.getElementById('rankingSearch').value.trim().toLowerCase();
  const players=DATA.players.filter(p=>p.appearances>0);
@@ -2974,6 +3012,24 @@ function recordValue(value) {
 }
 
 
+const archiveRulesCache=new Map();
+function syncArchiveRulesLink(act){
+  const link=document.getElementById('archiveRulesLink'),url=tournamentRulesUrl(act);
+  link.hidden=true;link.removeAttribute('href');
+  if(!url||currentPage!=='archive')return;
+  const show=exists=>{
+    if(Number(document.getElementById('archiveAct').value)!==act||currentPage!=='archive')return;
+    link.hidden=!exists;
+    if(exists)link.href=url;
+  };
+  const cached=archiveRulesCache.get(act);
+  if(cached&&Date.now()-cached.time<60000){cached.promise.then(show);return;}
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
+  const promise=fetch(url,{method:'HEAD',cache:'no-cache',credentials:'same-origin',signal:controller.signal})
+    .then(r=>r.ok&&new URL(r.url).pathname===new URL(url).pathname).catch(()=>false)
+    .finally(()=>clearTimeout(timer));
+  archiveRulesCache.set(act,{time:Date.now(),promise});promise.then(show);
+}
 function renderArchive() {
 
   if (!DATA) return;
@@ -2990,6 +3046,7 @@ function renderArchive() {
     .getElementById('archiveSearch')
     .value.trim().toLowerCase();
 
+  syncArchiveRulesLink(act);
   const event = DATA.events.find(e=>e.act===act);
   const phaseTwo=document.getElementById("archivePhase").value==="2";
   const details=`<span class="archive-date">${esc((phaseTwo?event?.phase2Date:event?.phase1Date)||"")} ${youtubeWatchLink(phaseTwo?event?.phase2Youtube:event?.phase1Youtube,"配信を見る")}</span>`;
