@@ -1549,7 +1549,7 @@ nav button{flex:1;max-width:200px}
 
 <script>
 
-// Ver.3.5.3 GitHub Pages: 6階級・最新大会のSTAGE NEWS（認証情報や管理データは含めない）。
+// Ver.3.5.5 GitHub Pages: 6階級・最新大会のSTAGE NEWS（認証情報や管理データは含めない）。
 const PSC_API_URL = 'https://script.google.com/macros/s/AKfycbx_bwIPPTmn04HQgzmZztbyU9yE0TT2_YN_p5gGsR1gxYcbMfpz1Rgnz05cbvPeyBNjAA/exec';
 const PSC_API_METHODS = [
   'getWebsiteData', 'getStageImages', 'getPlayerTitles', 'getPlayerCardAssets',
@@ -2469,11 +2469,10 @@ function currentRulesUrl(config){
   try{return expected&&new URL(config.rules).href===expected?esc(expected):'';}catch(e){return '';}
 }
 function tournamentParticipationActions(config, page) {
-  const open=isEntryOpen(config.status), discord=safeUrl(config.discord), rules=currentRulesUrl(config);
+  const open=isEntryOpen(config.status), discord=safeUrl(config.discord);
   if(page==='home'){
     return `<div class="tournament-actions">
-      <button type="button" class="tournament-primary" onclick="showPage('entry')">${open?'大会にエントリーする':'大会詳細・参加者一覧'}</button>
-      ${rules?`<a class="tournament-secondary" href="${rules}">大会要項</a>`:''}
+      <button type="button" class="tournament-primary" onclick="showPage('entry')">大会詳細を見る</button>
     </div>`;
   }
   const primary=discord
@@ -2506,13 +2505,6 @@ function renderHome() {
           ${tournamentStatus(c)}
         </div>
         ${tournamentParticipationActions(c,'home')}
-      </div>
-      <div class="entry-counter">
-        <div class="eyebrow">CURRENT ENTRIES</div>
-        ${entryCountMarkup()}
-        <div class="counter-label">現在の公開エントリー人数</div>
-        ${entrySyncMarkup()}
-        <button type="button" class="entry-link" onclick="showEntryList()">エントリー者一覧を見る</button>
       </div>
     </div>
   `;
