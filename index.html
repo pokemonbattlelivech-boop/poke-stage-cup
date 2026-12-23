@@ -1374,6 +1374,17 @@ nav button{flex:1;max-width:200px}
  #home .home-state .status{font-size:10px;padding:4px 6px}
  #home .home-tournament-link .eyebrow{padding-right:100px}
 }
+/* Ver.3.8.5 — mobile tournament dates and clean ENTRY */
+#main:has(#entry.active)>#updateTime,
+#main:has(#entryListPage.active)>#updateTime,
+#main:has(#participationGuide.active)>#updateTime{display:none}
+@media(max-width:600px){
+ #entry .published-schedule .phase{grid-template-columns:minmax(95px,auto) minmax(0,1fr);gap:8px;padding:7px 10px}
+ #entry .published-schedule .date{text-align:right;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+ #entry .entry-schedule:not(.published-schedule) .event-detail-row{flex:1 1 100%;flex-wrap:nowrap}
+ #entry .entry-schedule .event-date,#home .home-tournament-link .event-date{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
+ #home .home-tournament-link .event-detail-row{flex-wrap:nowrap}
+}
 </style></head>
 
 <body>
@@ -2473,33 +2484,8 @@ function tournamentStatus(config) {
   return `<span class="status${active?' entry-open':''}">${esc(config.status||'開催情報準備中')}</span>`;
 }
 function entryCountMarkup() {
-  if(DATA.entryLoading)return '<div class="entry-number is-text">取得中</div>';
-  if(DATA.entryError)return '<div class="entry-number is-text">取得失敗</div>';
-  if(!DATA.entryAvailable)return '<div class="entry-number is-text">'+(DATA.entrySync==='waiting'?'同期待ち':'準備中')+'</div>';
+  if(DATA.entryLoading||DATA.entryError||!DATA.entryAvailable)return '<div class="entry-number is-text">確認中</div>';
   return `<div class="entry-number">${DATA.entries.length}<small>名</small></div>`;
-}
-function entrySyncMarkup(){
-  if(!DATA||DATA.entryLoading||DATA.entryError)return '';
-  if(DATA.entrySource==='prp'&&DATA.entryAvailable){
-    const t=DATA.entryUpdatedAt?new Date(DATA.entryUpdatedAt):null;
-    const time=t&&Number.isFinite(t.getTime())?new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(t):'';
-    const live=DATA.entrySync==='live'&&t&&Date.now()-t.getTime()<=3*60*1000;
-    const label=live?'LIVE UPDATE':DATA.entrySync==='final'?'PRP 最終取得':'PRP 更新待ち';
-    return `<div class="entry-sync-status${live?' is-live':''}">${live?'<span class="live-dot" aria-hidden="true"></span>':''}<span class="sync-label">${label}</span>${time?`<span class="sync-time">最終更新 ${esc(time)}</span>`:''}</div>`;
-  }
-  if(DATA.entrySync==='waiting'&&DATA.entryAvailable)return '<div class="entry-sync-status">PRP同期待ち・手動公開情報</div>';
-  return '';
-}
-function entryDescription(){
-  if(DATA.entryLoading)return '現在のエントリー情報を読み込んでいます。';
-  if(DATA.entryError)return 'エントリー情報を取得できませんでした。次の更新をお待ちください。';
-  if(DATA.entrySource==='prp'&&DATA.entryAvailable){
-    if(DATA.entrySync==='live')return '';
-    if(DATA.entrySync==='final')return 'PRPから最後に取得した参加者情報です。';
-    return '前回正常に取得した参加者情報を表示しています。';
-  }
-  if(DATA.entrySync==='waiting'&&!DATA.entryAvailable)return 'PRPの対象大会の情報を確認しています。';
-  return DATA.entryAvailable?'運営が確認したエントリー情報を掲載しています。':'現在、エントリー一覧は公開されていません。';
 }
 function tournamentRulesUrl(act){
   const raw=String(act??'').trim().replace(/^Act\.\s*/i,'');
@@ -2758,13 +2744,11 @@ function renderEntries() {
           <div class="entry-act-line"><h2>${tournamentActText(c.act)}</h2><span id="entryRegBadge" class="note">${esc(shortRegulationLabel(nextEvent?.regulation||''))}</span></div>
           <div class="entry-count-heading">エントリー人数</div>
           ${entryCountMarkup()}
-          ${entrySyncMarkup()}
           <button type="button" class="entry-link" onclick="showEntryList()">エントリーリストを見る</button>
         </div>
       </div>
       ${tournamentParticipationActions(c,'entry')}
       <div id="entryRulesSchedule" class="date entry-schedule">${eventDetails(nextEvent,c.schedule)}</div>
-      ${entryDescription()?`<p class="note entry-description">${esc(entryDescription())}</p>`:''}
     </div>
   `;
 
@@ -2800,7 +2784,7 @@ function renderEntries() {
 
       `).join('')
 
-      : DATA.entryLoading ? '<div class="empty">読み込み中…</div>' : DATA.entryError ? '<div class="empty">エントリー情報を取得できませんでした。</div>' : '<div class="empty">表示対象のエントリー者はいません。</div>';
+      : (!DATA.entryAvailable||DATA.entryLoading||DATA.entryError) ? '<div class="empty">エントリー情報を確認中です。</div>' : '<div class="empty">表示対象のエントリー者はいません。</div>';
 
 }
 
