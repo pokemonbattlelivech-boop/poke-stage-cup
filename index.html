@@ -1160,11 +1160,12 @@ nav button{white-space:nowrap}
 #home .home-stat{padding:12px 5px}
 .home-stat-icon{width:23px;height:23px;color:var(--accent);margin:0 auto 8px}
 .home-stat .stat-value small{font-size:11px;font-weight:500;margin-left:3px}
-.home-social{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.home-social{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:380px){.home-social{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .home-social a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:83px;color:var(--accent);border:1px solid var(--border);background:var(--panel);border-radius:9px;font-size:12px;text-decoration:none}
 .home-social svg,.social-links a svg{width:22px;height:22px}
 .social-links a{display:inline-flex;align-items:center;gap:6px}
-body:has(#home.active) footer #socialLinks{display:none}
+body:has(#home.active) footer #socialLinks,body:has(#home.active) footer > .guide-link{display:none}
 #participationGuide>.play-guide-back{margin:0 0 3px;min-height:36px;padding:5px 0;background:none;border:0;font-size:13px;text-align:left;color:var(--accent)}
 #participationGuide>.section-title{margin-top:10px}
 #participationGuide>.play-guide-back.bottom{margin-top:12px}
@@ -1422,7 +1423,7 @@ nav button{flex:1;max-width:200px}
     <div id="homeStats" class="stats"></div>
     <h2 class="section-title">TOURNAMENT<small>最新の大会情報</small></h2>
     <div id="hero" class="panel hero"></div>
-    <h2 class="section-title">FOLLOW US<small>公式SNS・大会Discord</small></h2>
+    <h2 class="section-title">LINKS<small>公式SNS・大会Discord・お問い合わせ</small></h2>
     <div id="homeSocial" class="home-social"></div>
   </section>
 
@@ -1592,7 +1593,7 @@ nav button{flex:1;max-width:200px}
 
 <script>
 
-// Ver.3.6 GitHub Pages: 6ステージ・最新大会のSTAGE NEWS（認証情報や管理データは含めない）。
+// Ver.3.6.1 GitHub Pages: 6ステージ・最新大会のSTAGE NEWS（認証情報や管理データは含めない）。
 const PSC_API_URL = 'https://script.google.com/macros/s/AKfycbx_bwIPPTmn04HQgzmZztbyU9yE0TT2_YN_p5gGsR1gxYcbMfpz1Rgnz05cbvPeyBNjAA/exec';
 const PSC_API_METHODS = [
   'getWebsiteData', 'getStageImages', 'getPlayerTitles', 'getPlayerCardAssets',
@@ -2541,10 +2542,10 @@ function paintHomeSlideshow(){
  const host=document.getElementById('homeSlideshow');
  if(!host)return;
  host.hidden=!homeSlides.length;
+ if(homeSlideTimer){clearInterval(homeSlideTimer);homeSlideTimer=null;}
  if(!homeSlides.length){host.replaceChildren();return;}
  host.innerHTML=homeSlides.map((src,i)=>`<img src="${esc(src)}" alt="大会配信の様子 ${i+1}" class="${i===homeSlideIndex?'is-active':''}" aria-hidden="${i!==homeSlideIndex}" loading="${i===0?'eager':'lazy'}">`).join('');
  if(homeSlides.length>1)host.insertAdjacentHTML('beforeend','<button type="button" class="slide-pause" aria-label="スライドショーを一時停止" onclick="toggleHomeSlideshow(this)">Ⅱ</button>');
- if(homeSlideTimer)clearInterval(homeSlideTimer);
  if(homeSlides.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)startHomeSlideshow();
  else {const b=host.querySelector('.slide-pause');if(b){b.textContent='▶';b.setAttribute('aria-label','スライドショーを再生');}}
 }
@@ -2838,7 +2839,7 @@ function pscRenderStageNews(){
    .sort((a,b)=>b.to-a.to||map.get(a.playerId).name.localeCompare(map.get(b.playerId).name,'ja'));
  const item=r=>{
    const p=map.get(r.playerId),stage=DATA.stages[r.to];
-   return `<div class="psc-stage-news-row">${pscPlayerRow(p,r.to)}<small style="color:${stage.color}">${esc(stage.name)}へ</small></div>`;
+   return `<div class="psc-stage-news-row">${pscPlayerRow(p,r.to)}<small style="color:${stage.color}">${esc(stage.name)}にUP!</small></div>`;
  };
  const body=group.length?group.slice(0,6).map(item).join('')+
    (group.length>6?`<details class="psc-news-more"><summary>ほか${group.length-6}人を見る</summary>${group.slice(6).map(item).join('')}</details>`:''):
@@ -3311,7 +3312,7 @@ function renderFooter(){
  const links=[['YouTube',DATA.config.channel,'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="2" y="5" width="20" height="14" rx="4"/><path fill="#19151f" d="m10 8 6 4-6 4z"/></svg>'],['X',DATA.config.x,'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17 3h3l-7 8 8 10h-6l-5-7-6 7H1l7-9L1 3h6l5 6zM5 5l11 14h2L6 5z"/></svg>'],['Discord',DATA.config.discord,'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 5c2-1 3-1 4-1l1 2h4l1-2c1 0 2 0 4 1 2 3 3 7 3 11-2 2-4 3-6 3l-1-2 2-1c-3 1-7 1-10 0l2 1-1 2c-2 0-4-1-6-3 0-4 1-8 3-11zm4 6a1.5 2 0 1 0 0 4 1.5 2 0 1 0 0-4zm6 0a1.5 2 0 1 0 0 4 1.5 2 0 1 0 0-4z" fill-rule="evenodd"/></svg>']];
  const html=links.map(([name,url,icon])=>{const href=safeUrl(url);return href?`<a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${name}">${icon}<span>${name}</span></a>`:'';}).join('');
  document.getElementById('socialLinks').innerHTML=html;
- document.getElementById('homeSocial').innerHTML=html;
+ document.getElementById('homeSocial').innerHTML=html+`<a href="?page=contact" onclick="if(event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();showPage('contact');}" aria-label="CONTACT お問い合わせ"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>CONTACT</span></a>`;
 }
 // ========================================
 // 初回読み込み
