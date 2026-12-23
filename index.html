@@ -6,21 +6,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>POKE STAGE CUP | Official Website</title>
-<meta name="description" content="POKE STAGE CUP公式サイト。大会エントリー、歴代ランキング、プレイヤー戦績、対戦記録、歴代優勝者を掲載。">
+<meta name="description" content="POKE STAGE CUP公式サイト。大会情報、参加方法、プレイヤーの参加記録、歴代優勝者を掲載。">
 
 
 <!-- Ver.2.4 OGP / X Card -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="POKE STAGE CUP">
 <meta property="og:title" content="POKE STAGE CUP | 公式サイト">
-<meta property="og:description" content="POKE STAGE CUP公式サイト。大会エントリー、歴代ランキング、プレイヤー戦績、対戦記録、歴代優勝者を掲載。">
+<meta property="og:description" content="POKE STAGE CUP公式サイト。大会情報、参加方法、プレイヤーの参加記録、歴代優勝者を掲載。">
 <meta property="og:url" content="https://pokemonbattlelivech-boop.github.io/poke-stage-cup/">
 <meta property="og:image" content="https://pokemonbattlelivech-boop.github.io/poke-stage-cup/assets/ogp.png">
 <meta property="og:image:alt" content="POKE STAGE CUP 公式サイト">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="POKE STAGE CUP | 公式サイト">
-<meta name="twitter:description" content="POKE STAGE CUP公式サイト。大会エントリー、歴代ランキング、プレイヤー戦績、対戦記録、歴代優勝者を掲載。">
+<meta name="twitter:description" content="POKE STAGE CUP公式サイト。大会情報、参加方法、プレイヤーの参加記録、歴代優勝者を掲載。">
 <meta name="twitter:image" content="https://pokemonbattlelivech-boop.github.io/poke-stage-cup/assets/ogp.png">
 <meta name="twitter:image:alt" content="POKE STAGE CUP 公式サイト">
 <style>
@@ -1140,6 +1140,36 @@ nav button{white-space:nowrap}
 .psc-vet-count{margin-top:8px}.psc-vet .note{font-size:12px}
 @media(max-width:420px){.psc-stage-grid{grid-template-columns:1fr}.psc-stage-profile{font-size:13px}.psc-stage-label strong{font-size:12px}}
 
+
+/* Ver.3.6 HOME / PLAY GUIDE */
+.home-intro{margin-bottom:25px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--panel)}
+.home-slideshow{position:relative;aspect-ratio:16/9;overflow:hidden;background:#141219}
+.home-slideshow[hidden]{display:none}
+.home-slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1s ease}
+.home-slideshow img.is-active{opacity:1}
+.home-slideshow .slide-pause{position:absolute;bottom:8px;right:8px;width:34px;height:34px;border:1px solid #ffffff55;border-radius:50%;background:#141219cc;color:#fff;padding:0;font-size:13px;z-index:2}
+@media(prefers-reduced-motion:reduce){.home-slideshow img{transition:none}}
+.home-intro-copy{padding:19px 21px}
+.home-intro-copy h1{font-size:clamp(19px,4.5vw,28px);letter-spacing:.02em;line-height:1.5;margin:0 0 12px;color:var(--white)}
+.home-intro-copy p{font-size:14px;line-height:1.85;margin:0;color:var(--text,#eee)}
+.home-intro-copy p+p{margin-top:8px}
+#home .champion-card{border-top:2px solid #c4a661;background:linear-gradient(150deg,#393023,#252030 65%);min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.home-champ-icon{width:24px;height:24px;color:#e6c66d}
+.home-champ-icon svg,.home-stat-icon svg{width:100%;height:100%}
+#home .home-champions-link{display:block;margin:10px 0 0 auto;text-align:right}
+#home .home-stat{padding:12px 5px}
+.home-stat-icon{width:23px;height:23px;color:var(--accent);margin:0 auto 8px}
+.home-stat .stat-value small{font-size:11px;font-weight:500;margin-left:3px}
+.home-social{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.home-social a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:83px;color:var(--accent);border:1px solid var(--border);background:var(--panel);border-radius:9px;font-size:12px;text-decoration:none}
+.home-social svg,.social-links a svg{width:22px;height:22px}
+.social-links a{display:inline-flex;align-items:center;gap:6px}
+body:has(#home.active) footer #socialLinks{display:none}
+#participationGuide>.play-guide-back{margin:0 0 3px;min-height:36px;padding:5px 0;background:none;border:0;font-size:13px;text-align:left;color:var(--accent)}
+#participationGuide>.section-title{margin-top:10px}
+#participationGuide>.play-guide-back.bottom{margin-top:12px}
+@media(max-width:600px){.home-intro-copy{padding:15px}.home-intro-copy p{font-size:13px}.home-stat .stat-value{font-size:clamp(20px,5.8vw,29px)}.home-stat .stat-label{font-size:11px}}
+
 </style>
 
 
@@ -1296,6 +1326,22 @@ nav button{flex:1;max-width:200px}
  nav button{flex:1 1 auto;min-width:0;max-width:none;font-size:11px;letter-spacing:0;padding:12px 4px;min-height:44px}
 }
 @media(max-width:350px){nav button{font-size:10px;padding-left:3px;padding-right:3px}}
+/* Ver.3.5.6 — HOME大会サムネ全体をENTRY導線に */
+#home .home-tournament-link{display:block;position:relative;color:var(--white);text-decoration:none;cursor:pointer}
+#home .home-tournament-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#home .home-tournament-link:hover{filter:brightness(1.06)}
+#home .home-tournament-link .eyebrow{padding-right:116px;min-height:24px;line-height:1.4}
+#home .home-state{position:absolute;top:10px;right:10px;max-width:108px;z-index:1;text-align:right}
+#home .home-state .status{display:inline-block;box-sizing:border-box;max-width:100%;margin:0;font-size:11px;line-height:1.4;padding:5px 8px;border:1px solid #78658d;border-radius:5px;white-space:normal;overflow-wrap:anywhere;background:#3d304d;color:#f1e7ff}
+#home .home-state .status.entry-open{background:#283f36;border-color:#4b7961;color:#bde9c8}
+#home .home-tournament-link .event-detail-row{min-height:25px;gap:4px 9px;line-height:1.4}
+#home .home-detail-hint{margin-top:6px;text-align:right;font-size:11px;font-weight:700;color:var(--accent)}
+#home .home-detail-hint span{font-size:15px;margin-left:2px;vertical-align:-1px}
+@media(max-width:350px){
+ #home .home-state{max-width:94px;top:8px;right:8px}
+ #home .home-state .status{font-size:10px;padding:4px 6px}
+ #home .home-tournament-link .eyebrow{padding-right:100px}
+}
 </style></head>
 
 <body>
@@ -1360,28 +1406,24 @@ nav button{flex:1;max-width:200px}
 
   <section id="home" class="page active">
 
-    <div id="hero" class="panel hero"></div>
-
+    <div class="home-intro">
+      <div id="homeSlideshow" class="home-slideshow" hidden aria-label="大会配信の様子"></div>
+      <div class="home-intro-copy">
+        <h1>ポケモンバトルをもっと楽しく！</h1>
+        <p>POKE STAGE CUPは、『Pokémon Champions』を使用したオンライン大会です。</p>
+        <p>日頃の腕試しやランクマッチの息抜きなど、どなたでも気軽にご参加いただけます。</p>
+      </div>
+    </div>
     <div id="newsSection" hidden><h2 class="section-title">NEWS<small>お知らせ</small></h2><div id="newsList" class="panel"></div></div>
-    <h2 class="section-title">STAGE NEWS<small>階級昇格ニュース</small></h2><div id="stageNewsList" class="panel"></div>
+    <h2 class="section-title">STAGE NEWS<small>ランクアップ</small></h2><div id="stageNewsList" class="panel"></div>
+    <h2 class="section-title">RECENT CHAMPIONS<small>直近3大会の優勝者</small></h2><div id="champions" class="stats"></div>
+    <button class="guide-link home-champions-link" onclick="showPage('championsPage')">歴代優勝者を見る <span aria-hidden="true">›</span></button>
     <h2 class="section-title">TOURNAMENT STATS<small>大会開催実績</small></h2>
     <div id="homeStats" class="stats"></div>
-    <h2 class="section-title">RECENT CHAMPIONS<small>直近3大会の優勝者</small></h2><div id="champions" class="stats"></div>
-
-    <button class="guide-link" onclick="showPage('championsPage')">歴代優勝者を見る</button>
-
-    <h2 class="section-title">
-      PLAYER SEARCH
-      <small>プレイヤー検索</small>
-    </h2>
-
-    <input id="playerSearch"
-      placeholder="プレイヤー名を入力"
-      oninput="searchPlayers()">
-
-    <div id="searchResults" style="margin-top:12px"></div>
-    <button class="guide-link" onclick="openH2H()">対戦成績を比較する</button>
-
+    <h2 class="section-title">TOURNAMENT<small>最新の大会情報</small></h2>
+    <div id="hero" class="panel hero"></div>
+    <h2 class="section-title">FOLLOW US<small>公式SNS・大会Discord</small></h2>
+    <div id="homeSocial" class="home-social"></div>
   </section>
 
   <!-- ENTRY -->
@@ -1420,7 +1462,7 @@ nav button{flex:1;max-width:200px}
       <details id="rankingInfo" class="ranking-info">
         <summary>ステージ・バッジについて</summary>
         <div id="rankingNote" class="note"></div>
-        <button id="rankingGuide" class="guide-link" onclick="openGuide('stage')">階級・バッジについて</button>
+        <button id="rankingGuide" class="guide-link" onclick="openGuide('stage')">ステージ・バッジについて</button>
       </details>
       <button id="rankingSearchToggle" class="ranking-search-toggle" type="button" aria-label="プレイヤー名検索を開く" aria-controls="rankingSearchWrap" aria-expanded="false" onclick="toggleRankingSearch()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
@@ -1481,10 +1523,10 @@ nav button{flex:1;max-width:200px}
 
   </section>
 
-<section id="h2h" class="page"><button class="back-button" onclick="showPage(h2hReturn)">← 戻る</button><h2 class="section-title">MATCH UP<small>プレイヤー間対戦成績</small></h2><p class="note">PLAYER 1を選択すると、過去にPhaseⅠで対戦した相手がPLAYER 2に表示されます。相手を選ぶと対戦成績を確認できます。</p><div class="panel"><div class="h2h-pickers"><div><label for="h2q1">PLAYER 1</label><input id="h2q1" placeholder="固定HNで検索" oninput="h2Options(1)"><select id="h2p1" aria-label="選手1" onchange="h2FirstChanged()"></select></div><div><label for="h2q2">PLAYER 2</label><input id="h2q2" placeholder="固定HNで検索" oninput="h2Options(2)"><select id="h2p2" aria-label="選手2" onchange="h2Search()"></select></div></div><button class="guide-link" onclick="h2Search()">対戦成績を表示 →</button><select id="h2reg" aria-label="レギュレーション" onchange="h2RegChanged()"><option value="">ALL REGULATIONS</option></select></div><div id="h2result" aria-live="polite"></div></section><section id="guide" class="page"><button class="back-button" onclick="closeGuide()">← 戻る</button><h2 class="section-title">STAGE GUIDE<small>階級・ポイント・実績バッジ・称号について</small></h2><div class="guide-tabs"><button onclick="jumpGuide('stage')">階級制度</button><button onclick="jumpGuide('points')">ポイント制度</button><button onclick="jumpGuide('badges')">実績バッジ</button><button onclick="jumpGuide('titles')">称号</button></div><div id="guideContent"></div><button class="back-button" onclick="closeGuide()">← 戻る</button></section>
+<section id="h2h" class="page"><button class="back-button" onclick="showPage(h2hReturn)">← 戻る</button><h2 class="section-title">MATCH UP<small>プレイヤー間対戦成績</small></h2><p class="note">PLAYER 1を選択すると、過去にPhaseⅠで対戦した相手がPLAYER 2に表示されます。相手を選ぶと対戦成績を確認できます。</p><div class="panel"><div class="h2h-pickers"><div><label for="h2q1">PLAYER 1</label><input id="h2q1" placeholder="固定HNで検索" oninput="h2Options(1)"><select id="h2p1" aria-label="選手1" onchange="h2FirstChanged()"></select></div><div><label for="h2q2">PLAYER 2</label><input id="h2q2" placeholder="固定HNで検索" oninput="h2Options(2)"><select id="h2p2" aria-label="選手2" onchange="h2Search()"></select></div></div><button class="guide-link" onclick="h2Search()">対戦成績を表示 →</button><select id="h2reg" aria-label="レギュレーション" onchange="h2RegChanged()"><option value="">ALL REGULATIONS</option></select></div><div id="h2result" aria-live="polite"></div></section><section id="guide" class="page"><button class="back-button" onclick="closeGuide()">← 戻る</button><h2 class="section-title">STAGE GUIDE<small>ステージ・ポイント・実績バッジ・称号について</small></h2><div class="guide-tabs"><button onclick="jumpGuide('stage')">ステージ制度</button><button onclick="jumpGuide('points')">ポイント制度</button><button onclick="jumpGuide('badges')">実績バッジ</button><button onclick="jumpGuide('titles')">称号</button></div><div id="guideContent"></div><button class="back-button" onclick="closeGuide()">← 戻る</button></section>
 
 <section id="participationGuide" class="page">
-  <button class="back-button" type="button" onclick="showPage('entry')">← ENTRYに戻る</button>
+  <button class="back-button play-guide-back" type="button" onclick="showPage('entry')">← ENTRYに戻る</button>
   <h2 class="section-title">HOW TO PLAY<small>PhaseⅠ 大会参加ガイド</small></h2>
   <p class="play-guide-intro">Discordで参加登録、対戦相手の検索、対戦結果の報告を行います。</p>
   <div class="play-guide-group">
@@ -1504,6 +1546,7 @@ nav button{flex:1;max-width:200px}
     </ol>
   </div>
   <div id="participationGuideActions" class="play-guide-actions"></div>
+  <button class="back-button play-guide-back bottom" type="button" onclick="showPage('entry')">← ENTRYに戻る</button>
 </section>
 
 <section id="contact" class="page">
@@ -1549,7 +1592,7 @@ nav button{flex:1;max-width:200px}
 
 <script>
 
-// Ver.3.5.5 GitHub Pages: 6階級・最新大会のSTAGE NEWS（認証情報や管理データは含めない）。
+// Ver.3.6 GitHub Pages: 6ステージ・最新大会のSTAGE NEWS（認証情報や管理データは含めない）。
 const PSC_API_URL = 'https://script.google.com/macros/s/AKfycbx_bwIPPTmn04HQgzmZztbyU9yE0TT2_YN_p5gGsR1gxYcbMfpz1Rgnz05cbvPeyBNjAA/exec';
 const PSC_API_METHODS = [
   'getWebsiteData', 'getStageImages', 'getPlayerTitles', 'getPlayerCardAssets',
@@ -1715,7 +1758,7 @@ async function loadBrandLogo(){
   }catch(e){console.error(e);}
 }
 
-// Ver.3.3: 画像を階級名で紐付ける。旧5階級のmanifestでも誤表示しない。
+// Ver.3.3: 画像をステージ名で紐付ける。旧5ステージのmanifestでも誤表示しない。
 const PSC_STAGE_NAMES=['ビギナーステージ','モンスターステージ','スーパーステージ','ハイパーステージ','マスターステージ','チャンピオンステージ'];
 const PSC_STAGE_NAMES_V1=PSC_STAGE_NAMES.filter(n=>n!=='モンスターステージ');
 const STAGE_IMAGES=new Map();
@@ -1796,13 +1839,22 @@ function pointPanel(p){
  const s=DATA.stages[p.stage],next=DATA.stages[p.stage+1],pct=next?Math.max(0,Math.min(100,(p.points-s.min)/(next.min-s.min)*100)):100;
  const latest=(p.pointHistory||[])[0], rules=DATA.pointRules||{}, interval=rules.veteranEvery||5, bonus=rules.veteranPoint??100, count=p.veteranAppearances??0, milestone=(Math.floor(count/interval)+1)*interval;
  const progress=Math.max(0,Math.min(100,count/milestone*100));
- return `<div class="point-panel"><div class="point-heading"><div><div class="point-caption">累計ポイント</div><div class="stat-value">${formatMetric(p.points,'points')}</div></div><button class="guide-link" onclick="openGuide('stage')">階級について ⓘ</button></div><div class="point-bar"><span style="width:${pct}%;background:${s.color}"></span></div><div class="note">${next?esc(next.name)+'まであと '+(next.min-p.points).toLocaleString()+'pt':'最高階級到達'}</div><div class="profile-stats">${stat('PhaseⅠ',p.phase1Points.toLocaleString()+'pt')}${stat('PhaseⅡ',p.phase2Points.toLocaleString()+'pt')}${stat('VETERAN BONUS',(p.veteranPoints??0).toLocaleString()+'pt')}</div>
+ return `<div class="point-panel"><div class="point-heading"><div><div class="point-caption">累計ポイント</div><div class="stat-value">${formatMetric(p.points,'points')}</div></div><button class="guide-link" onclick="openGuide('stage')">ステージについて ⓘ</button></div><div class="point-bar"><span style="width:${pct}%;background:${s.color}"></span></div><div class="note">${next?esc(next.name)+'まであと '+(next.min-p.points).toLocaleString()+'pt':'最高ステージに到達'}</div><div class="profile-stats">${stat('PhaseⅠ',p.phase1Points.toLocaleString()+'pt')}${stat('PhaseⅡ',p.phase2Points.toLocaleString()+'pt')}${stat('VETERAN BONUS',(p.veteranPoints??0).toLocaleString()+'pt')}</div>
  ${latest?`<div class="psc-pt-latest"><div class="psc-pt-row"><span>Act.${latest.act} 獲得ポイント</span><strong class="psc-gain">＋${latest.earned.toLocaleString()}pt</strong></div><div class="psc-pt-breakdown"><span>PhaseⅠ ${latest.phase1}pt</span><span>PhaseⅡ ${latest.phase2}pt</span><span>VETERAN ${latest.veteran}pt</span></div></div>`:''}
  ${rules.version==='3.1'?`<div class="psc-vet"><div class="psc-pt-row"><strong>VETERAN BONUS</strong><span class="psc-gold">＋${bonus}pt</span></div><div class="note">継続参加ボーナス</div><div class="psc-pt-row psc-vet-count"><strong>${count} / ${milestone}回</strong><small>${Math.round(progress)}%</small></div><div class="point-bar"><span style="width:${progress}%;background:#d6ae42"></span></div><div class="note">次のボーナスまであと ${milestone-count}大会</div></div>`:''}</div>`;
 }
 function phaseTable(rows,clickable=false){return rows.length?`<div class="table-wrap"><table><thead><tr><th>大会</th><th>順位</th><th>使用HN</th><th>獲得pt</th></tr></thead><tbody>${rows.map(r=>`<tr ${clickable?`class="clickable" onclick="openPlayer('${r.playerId}')"`:''}><td>Act.${r.act}</td><td>${({1:'優勝',2:'準優勝',3:'BEST4',5:'BEST8'})[r.rank]}</td><td>${esc(r.name)}</td><td>${r.points.toLocaleString()}pt</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">公開記録がありません。</div>';}
 function streamRow(r){return `<div class="stream-row"><div><strong>Act.${r.act} / Phase ${esc(r.phase.replace('Phase',''))}</strong><div class="note">${esc(r.round)} / vs ${esc(r.opponent)}</div></div>${youtubeWatchLink(r.youtube,'Act.'+r.act+' / '+r.phase+'の配信を見る')}</div>`;}
-function extraProfile(p){return `<h2 class="section-title phase-heading">PhaseⅡ</h2><div class="panel"><div class="profile-stats">${stat('優勝',p.championships+'回')}${stat('準優勝',p.runnerUps+'回')}${stat('BEST4（3位）',p.best4+'回')}</div></div>${phaseTable(p.phase2History)}<h2 class="section-title">STREAM APPEARANCES<small>配信卓登場記録</small></h2><div class="panel">${stat('登録済み配信卓登場数',p.streams.length+'回')}${p.streams.slice(0,5).map(streamRow).join('')}${p.streams.length>5?`<details class="stream-more"><summary>残り${p.streams.length-5}件を表示する</summary>${p.streams.slice(5).map(streamRow).join('')}</details>`:''}</div>`;}
+function publicPlayerStats(p){
+ const rows=[['大会参加',p.appearances+'回']];
+ if(p.knownRecords)rows.push(['通算対戦数',p.matches+'戦']);
+ if(Number(p.bestRank)>0&&Number(p.bestRank)<=10)rows.push(['PhaseⅠ最高順位',p.bestRank+'位']);
+ if(Number(p.bestRate)>=1570)rows.push(['最高最終レート',formatMetric(p.bestRate,'bestRate')]);
+ if(p.phase2Count>0)rows.push(['PhaseⅡ出場数',p.phase2Count+'回']);
+ if(p.championships>0)rows.push(['優勝回数',p.championships+'回']);
+ return rows;
+}
+function extraProfile(p){const streams=p.streams||[];return streams.length?`<h2 class="section-title">STREAM APPEARANCES<small>配信卓登場記録</small></h2><div class="panel">${stat('配信卓登場数',streams.length+'回')}${streams.slice(0,5).map(streamRow).join('')}${streams.length>5?`<details class="stream-more"><summary>残り${streams.length-5}件を表示する</summary>${streams.slice(5).map(streamRow).join('')}</details>`:''}</div>`:'';}
 
 
 
@@ -2007,7 +2059,6 @@ function loadData() {
 
         if(currentPage==='archive')renderArchive();
 
-        searchPlayers();
 
         renderFooter();
         championSyncData();
@@ -2273,6 +2324,7 @@ function showPage(page) {
     syncRankingResponsive();renderRanking();
   }
   if(page==='home'||page==='entry')refreshTournamentThumbnail();
+  if(page==='home')loadHomeSlideshow();
   if(page==='entry')syncEntryRules();
   if(page==='entryListPage')renderEntries();
   if(page==='archive')renderArchive();
@@ -2325,6 +2377,10 @@ function eventDetails(event, fallback='', phase1Only=false){
   return [["PhaseⅠ",e.phase1Date||fallback,e.phase1Youtube],["PhaseⅡ",e.phase2Date,e.phase2Youtube]]
     .filter(([phase,date,url])=>(!phase1Only||phase==="PhaseⅠ")&&(date||safeUrl(url)))
     .map(([phase,date,url])=>`<div class="event-detail-row"><strong>${phase}</strong>${date?`<span class="event-date">${esc(date)}</span>`:''}${youtubeWatchLink(url,phase+'の配信を見る')}</div>`).join('');
+}
+function homeEventDetails(event,fallback=''){
+  const e=event||{};
+  return [['PhaseⅠ',e.phase1Date||fallback],['PhaseⅡ',e.phase2Date]].map(([phase,date])=>`<div class="event-detail-row"><strong>${phase}</strong><span class="event-date">${esc(date||'日程未定')}</span></div>`).join('');
 }
 function tournamentDateKey(value){
   const text=String(value||'').normalize('NFKC');
@@ -2470,11 +2526,6 @@ function currentRulesUrl(config){
 }
 function tournamentParticipationActions(config, page) {
   const open=isEntryOpen(config.status), discord=safeUrl(config.discord);
-  if(page==='home'){
-    return `<div class="tournament-actions">
-      <button type="button" class="tournament-primary" onclick="showPage('entry')">大会詳細を見る</button>
-    </div>`;
-  }
   const primary=discord
     ? `<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">大会に参加する</a>`
     : (open?'<p class="note">参加先の案内をお待ちください。</p>':'');
@@ -2485,6 +2536,43 @@ function renderParticipationGuide(){
   const discord=safeUrl(DATA.config.discord),rules=currentRulesUrl(DATA.config);
   document.getElementById('participationGuideActions').innerHTML=`<div class="tournament-actions">${discord?`<a class="discord tournament-primary" href="${discord}" target="_blank" rel="noopener noreferrer">大会に参加する</a>`:''}${rules?`<a class="tournament-secondary" href="${rules}">大会要項</a>`:''}</div>`;
 }
+let homeSlides=[], homeSlideIndex=0, homeSlideTimer=null, homeSlidePending=null, homeSlideChecked=0;
+function paintHomeSlideshow(){
+ const host=document.getElementById('homeSlideshow');
+ if(!host)return;
+ host.hidden=!homeSlides.length;
+ if(!homeSlides.length){host.replaceChildren();return;}
+ host.innerHTML=homeSlides.map((src,i)=>`<img src="${esc(src)}" alt="大会配信の様子 ${i+1}" class="${i===homeSlideIndex?'is-active':''}" aria-hidden="${i!==homeSlideIndex}" loading="${i===0?'eager':'lazy'}">`).join('');
+ if(homeSlides.length>1)host.insertAdjacentHTML('beforeend','<button type="button" class="slide-pause" aria-label="スライドショーを一時停止" onclick="toggleHomeSlideshow(this)">Ⅱ</button>');
+ if(homeSlideTimer)clearInterval(homeSlideTimer);
+ if(homeSlides.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)startHomeSlideshow();
+ else {const b=host.querySelector('.slide-pause');if(b){b.textContent='▶';b.setAttribute('aria-label','スライドショーを再生');}}
+}
+function startHomeSlideshow(){
+ if(homeSlideTimer)clearInterval(homeSlideTimer);
+ homeSlideTimer=setInterval(()=>{
+  if(currentPage!=='home'||document.hidden||homeSlides.length<2)return;
+  homeSlideIndex=(homeSlideIndex+1)%homeSlides.length;
+  document.querySelectorAll('#homeSlideshow img').forEach((img,i)=>{img.classList.toggle('is-active',i===homeSlideIndex);img.setAttribute('aria-hidden',String(i!==homeSlideIndex));});
+ },5000);
+}
+function toggleHomeSlideshow(button){
+ if(homeSlideTimer){clearInterval(homeSlideTimer);homeSlideTimer=null;button.textContent='▶';button.setAttribute('aria-label','スライドショーを再生');}
+ else{startHomeSlideshow();button.textContent='Ⅱ';button.setAttribute('aria-label','スライドショーを一時停止');}
+}
+function loadHomeSlideshow(){
+ if(homeSlidePending||Date.now()-homeSlideChecked<60000)return;
+ homeSlideChecked=Date.now();
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),5000);
+ homeSlidePending=fetch(new URL('home-slideshow.json',PSC_ASSET_BASE),{cache:'no-cache',credentials:'same-origin',signal:ctrl.signal})
+ .then(r=>{if(!r.ok)throw Error('未公開');return r.json();})
+ .then(async m=>{
+   if(m?.version!==1||!Array.isArray(m.files))return;
+   const next=(await Promise.all([...new Set(m.files.filter(f=>assetUrl(f)))].map(checkStaticImage))).filter(Boolean);
+   if(JSON.stringify(next)!==JSON.stringify(homeSlides)){homeSlides=next;homeSlideIndex=0;paintHomeSlideshow();}
+ }).catch(()=>{}).finally(()=>{clearTimeout(timer);homeSlidePending=null;});
+}
+function homeStat(label,value,icon,unit){return `<div class="stat home-stat"><div class="home-stat-icon">${metricIcon(icon)}</div><div class="stat-label">${esc(label)}</div><div class="stat-value">${Number(value||0).toLocaleString('ja-JP')}<small>${unit}</small></div></div>`;}
 function renderHome() {
 
   if (!DATA) return;
@@ -2492,36 +2580,34 @@ function renderHome() {
   const c = DATA.config;
   const nextEvent = DATA.events.find(e=>e.act===Number(c.act));
 
-  document.getElementById("champions").innerHTML=DATA.phase2.filter(r=>r.rank===1).slice(0,3).map(r=>`<button class="stat champion-card" onclick="openPlayer('${r.playerId}')"><div class="eyebrow">Act.${r.act}</div><div class="record-name">${esc(r.name)}</div></button>`).join('') || '<div class="empty">公開記録がありません。</div>';
+  document.getElementById("champions").innerHTML=DATA.phase2.filter(r=>r.rank===1).slice(0,3).map(r=>`<button class="stat champion-card" onclick="openPlayer('${r.playerId}')"><div class="home-champ-icon">${metricIcon('trophy')}</div><div class="eyebrow">Act.${r.act}</div><div class="record-name">${esc(r.name)}</div></button>`).join('') || '<div class="empty">公開記録がありません。</div>';
 
   document.getElementById('hero').innerHTML = `
     <div class="hero-top">
       <div class="tournament-participation">
-        <div class="home-banner">
+        <a class="home-banner home-tournament-link" href="?page=entry" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();showPage('entry');}">
+          <div class="home-state">${tournamentStatus(c)}</div>
           <div class="eyebrow">${homeTournamentHeading(c,nextEvent)}</div>
           <h1>${tournamentActText(c.act)}</h1>
           ${nextEvent&&nextEvent.regulation?`<div class="note">${esc(nextEvent.regulation)}</div>`:""}
-          <div class="date">${eventDetails(nextEvent,c.schedule,true)}</div>
-          ${tournamentStatus(c)}
-        </div>
-        ${tournamentParticipationActions(c,'home')}
+          <div class="date">${homeEventDetails(nextEvent,c.schedule)}</div>
+          <div class="home-detail-hint">大会情報へ <span aria-hidden="true">›</span></div>
+        </a>
       </div>
     </div>
   `;
 
 
   paintTournamentThumbnail();
-  if(currentPage==='home')refreshTournamentThumbnail();
+  if(currentPage==='home'){refreshTournamentThumbnail();loadHomeSlideshow();}
 
   document.getElementById(
     'homeStats'
   ).innerHTML =
 
-    stat('開催実績', DATA.stats.tournaments) +
-
-    stat('公開選手数', DATA.stats.players) +
-
-    stat('延べ参加人数', DATA.stats.entries);
+    homeStat('開催実績', DATA.stats.tournaments,'trophy','回') +
+    homeStat('参加プレイヤー', DATA.stats.players,'users','人') +
+    homeStat('延べ参加人数', DATA.stats.entries,'swords','人');
 
 
 
@@ -2534,7 +2620,7 @@ function renderHome() {
 
 function searchPlayers() {
 
-  if (!DATA) return;
+  if (!DATA || !document.getElementById('playerSearch')) return;
 
   const query = document
     .getElementById('playerSearch')
@@ -2728,10 +2814,11 @@ function pscRememberStage(el,i){if(!el.isConnected||document.getElementById('ran
 function pscRenderStageList(){
  const query=document.getElementById('rankingSearch').value.trim().toLowerCase();
  const players=DATA.players.filter(p=>p.appearances>0);
- document.getElementById('rankingNote').textContent='各ステージに所属するプレイヤーを固定HNの名前順で掲載しています。';
+ document.getElementById('rankingNote').textContent='';
+ document.getElementById('rankingNote').hidden=true;
  document.getElementById('rankingGuide').hidden=false;
  document.getElementById('rankingTable').innerHTML=DATA.stages.map((st,i)=>{
-  const all=players.filter(p=>p.stage===i).sort((a,b)=>a.name.localeCompare(b.name,'ja')||a.id.localeCompare(b.id));
+  const all=players.filter(p=>p.stage===i).sort((a,b)=>(Number(b.points)||0)-(Number(a.points)||0)||a.name.localeCompare(b.name,'ja')||a.id.localeCompare(b.id));
   const shown=all.filter(p=>p.name.toLowerCase().includes(query));
   if(query&&!shown.length)return '';
   return `<details class="psc-stage-group panel" ${query||pscExpandedStages.has(st.name)?'open':''} ontoggle="pscRememberStage(this,${i})"><summary>${stageMark({stage:i},true)}<span class="psc-stage-label"><strong>${pscStageEnglish[st.name]||esc(st.name)} STAGE</strong><small>${esc(st.name)}</small></span><span class="psc-stage-count">${query?shown.length+'/'+all.length:all.length}人</span></summary><div class="psc-stage-grid">${shown.map(p=>pscPlayerRow(p)).join('')||'<div class="note">所属選手はまだいません。</div>'}</div></details>`;
@@ -2741,22 +2828,22 @@ function pscRenderStageNews(){
  const el=document.getElementById('stageNewsList');
  if(!DATA||!el)return;
  const map=new Map(DATA.players.map(p=>[p.id,p]));
- // 最新の昇格者がいた大会ではなく、最新の「確定大会」を表示。
- // 昇格者が0人の大会でも過去大会に遡らない。
+ // 最新のランクアップ者がいた大会ではなく、最新の「確定大会」を表示。
+ // ランクアップ者が0人の大会でも過去大会に遡らない。
  const completed=Array.isArray(DATA.completedActs)?DATA.completedActs:
    (DATA.phase2||[]).filter(r=>Number(r.rank)===1).map(r=>r.act);
  const latestCompleted=Math.max(0,...completed.map(Number).filter(a=>Number.isSafeInteger(a)&&a>0));
- if(!latestCompleted){el.innerHTML='<div class="note">大会終了後、階級昇格者を掲載します。</div>';return;}
+ if(!latestCompleted){el.innerHTML='<div class="note">大会終了後、ランクアップ情報を掲載します。</div>';return;}
  const group=(DATA.promotions||[]).filter(r=>Number(r.act)===latestCompleted&&map.has(r.playerId)&&DATA.stages[r.to])
    .sort((a,b)=>b.to-a.to||map.get(a.playerId).name.localeCompare(map.get(b.playerId).name,'ja'));
  const item=r=>{
    const p=map.get(r.playerId),stage=DATA.stages[r.to];
-   return `<div class="psc-stage-news-row">${pscPlayerRow(p,r.to)}<small style="color:${stage.color}">${esc(stage.name)} に昇格</small></div>`;
+   return `<div class="psc-stage-news-row">${pscPlayerRow(p,r.to)}<small style="color:${stage.color}">${esc(stage.name)}へ</small></div>`;
  };
  const body=group.length?group.slice(0,6).map(item).join('')+
    (group.length>6?`<details class="psc-news-more"><summary>ほか${group.length-6}人を見る</summary>${group.slice(6).map(item).join('')}</details>`:''):
-   '<div class="note">昇格者はいませんでした。</div>';
- el.innerHTML=`<section class="psc-news-act"><div class="psc-pt-row"><strong>Act.${latestCompleted}</strong><small>${latestCompleted<=17?'新制度換算 · ':''}${group.length}人昇格</small></div>${body}</section>`;
+   '<div class="note">今回はランクアップしたプレイヤーはいませんでした。</div>';
+ el.innerHTML=`<section class="psc-news-act"><div class="psc-pt-row"><strong>Act.${latestCompleted}</strong><small>${group.length}人ランクアップ</small></div>${body}</section>`;
 }
 
 function renderRanking(){if(DATA)pscRenderStageList();}
@@ -3203,152 +3290,11 @@ function renderPlayer(id) {
       ${achievementPanel(p)}
       <div id="playerTitles" hidden></div>
       ${sharePanel(p)}
-      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button class="guide-link" onclick="openH2H('${p.id}')">MATCH UP｜対戦成績比較</button></div><h2 class="section-title phase-heading">CAREER RECORDS<small>通算戦績</small></h2>
-      <div class="profile-stats">
-
-        ${stat(
-          '大会参加',
-          p.appearances + '回'
-        )}
-
-        ${stat(
-          'PhaseⅠ最高順位',
-          p.bestRank === null
-            ? '—'
-            : p.bestRank + '位'
-        )}
-
-        ${stat(
-          'PhaseⅡ出場数',
-          p.phase2Count + '回'
-        )}
-
-        ${stat(
-          '最高最終レート',
-          formatMetric(p.bestRate, 'bestRate')
-        )}
-
-        
-
-        
-
-        ${stat(
-          '通算勝利',
-          p.knownRecords
-            ? p.wins + '勝'
-            : '—'
-        )}
-
-${stat(
-          '通算対戦数',
-          p.knownRecords
-            ? p.matches + '戦'
-            : '—'
-        )}
-
-      </div>
-
-      <p class="note">
-
-        勝敗集計対象：${p.knownRecords}大会
-
-        ／ 引き分け：${p.knownRecords
-          ? p.draws + '回'
-          : '—'}
-
-
-
-      </p>
-
+      <h2 class="section-title phase-heading">PLAYER RECORDS<small>参加記録</small></h2>
+      <div class="profile-stats">${publicPlayerStats(p).map(([label,value])=>stat(label,value)).join('')}</div>
     </div>
-
     ${recentResults(p)}
     <div id="playerRivals" data-owner="${p.id}" hidden></div>
-    <h2 class="section-title phase-heading">PhaseⅠ</h2>
-    ${regulationProfile(p)}
-    <h2 class="section-title">
-
-      RATE HISTORY
-
-      <small>最終レート推移</small>
-
-    </h2>
-
-    <div class="panel">
-
-      ${rateChart(p.history)}
-
-    </div>
-
-    <h2 class="section-title">
-
-      TOURNAMENT HISTORY
-
-      <small>大会参加履歴</small>
-
-    </h2>
-
-    <div class="table-wrap">
-
-      <table>
-
-        <thead>
-
-          <tr>
-
-            <th>大会</th>
-
-            <th>使用HN</th>
-
-            <th>順位</th>
-
-            <th>最終レート</th>
-
-            <th>勝</th>
-
-            <th>負</th>
-
-            <th>分</th>
-
-          </tr>
-
-        </thead>
-
-        <tbody>
-
-          ${p.history.map((r,i) => `
-
-            <tr ${i>=5?'hidden data-history-extra':''}>
-
-              <td>Act.${r.act}</td>
-
-              <td>${esc(r.name)}</td>
-
-              <td class="rank">
-                ${r.rank}位
-              </td>
-
-              <td>
-                ${formatMetric(r.rate, 'bestRate')}
-              </td>
-
-              <td>${recordValue(r.wins)}</td>
-
-              <td>${recordValue(r.losses)}</td>
-
-              <td>${recordValue(r.draws)}</td>
-
-            </tr>
-
-          `).join('')}
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-    ${p.history.length>5?`<button class="back-button" aria-expanded="false" onclick="toggleTournamentHistory(this)">すべての大会履歴を表示（残り${p.history.length-5}件）</button>`:''}
     ${extraProfile(p)}
     <button class="back-button" onclick="returnFromPlayer()">← 戻る</button>
   `;
@@ -3361,43 +3307,12 @@ ${stat(
 // フッター
 // ========================================
 
-function renderFooter() {
-
-  const links = [
-
-    ['YouTube', DATA.config.channel],
-
-    ['X', DATA.config.x],
-
-    ['Discord', DATA.config.discord]
-
-  ];
-
-  document.getElementById(
-    'socialLinks'
-  ).innerHTML =
-
-    links.map(([name, url]) => {
-
-      const href = safeUrl(url);
-
-      return href
-
-        ? `<a href="${href}"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            ${name}
-
-          </a>`
-
-        : '';
-
-    }).join('');
-
+function renderFooter(){
+ const links=[['YouTube',DATA.config.channel,'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="2" y="5" width="20" height="14" rx="4"/><path fill="#19151f" d="m10 8 6 4-6 4z"/></svg>'],['X',DATA.config.x,'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17 3h3l-7 8 8 10h-6l-5-7-6 7H1l7-9L1 3h6l5 6zM5 5l11 14h2L6 5z"/></svg>'],['Discord',DATA.config.discord,'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 5c2-1 3-1 4-1l1 2h4l1-2c1 0 2 0 4 1 2 3 3 7 3 11-2 2-4 3-6 3l-1-2 2-1c-3 1-7 1-10 0l2 1-1 2c-2 0-4-1-6-3 0-4 1-8 3-11zm4 6a1.5 2 0 1 0 0 4 1.5 2 0 1 0 0-4zm6 0a1.5 2 0 1 0 0 4 1.5 2 0 1 0 0-4z" fill-rule="evenodd"/></svg>']];
+ const html=links.map(([name,url,icon])=>{const href=safeUrl(url);return href?`<a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${name}">${icon}<span>${name}</span></a>`:'';}).join('');
+ document.getElementById('socialLinks').innerHTML=html;
+ document.getElementById('homeSocial').innerHTML=html;
 }
-
-
 // ========================================
 // 初回読み込み
 // ========================================
@@ -3409,7 +3324,7 @@ function regulationStats(p,reg){const acts=new Set(DATA.events.filter(e=>String(
 function regulationProfile(p){const rows=regulations().map(r=>({reg:r,...regulationStats(p,r)})).filter(r=>r.appearances||r.phase2Count);return `<h2 class="section-title">REGULATION RECORDS<small>レギュレーション別戦績</small></h2>${rows.length?`<div class="table-wrap"><table><thead><tr><th>ルール</th><th>参加</th><th>勝利数</th><th>最高レート</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.reg)}</td><td>${r.appearances}回</td><td>${r.knownRecords?r.wins+'勝':'—'}</td><td>${formatMetric(r.bestRate,'bestRate')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="note">対象記録がありません。</div>'}`;}
 function ordinal(n){return n+([11,12,13].includes(n%100)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));}
 function toggleTournamentHistory(btn){const open=btn.getAttribute('aria-expanded')!=='true';const rows=document.querySelectorAll('[data-history-extra]');rows.forEach(r=>r.hidden=!open);btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'大会履歴を折りたたむ':`すべての大会履歴を表示（残り${rows.length}件）`;}
-function recentResults(p){const score=a=>{const q=p.phase2History.find(r=>r.act===a),r=p.history.find(r=>r.act===a);return q?q.rank:100+(r?r.rank:99999);};const acts=[...new Set([...p.history,...p.phase2History].map(r=>r.act))].sort((a,b)=>score(a)-score(b)||b-a).slice(0,5);return `<h2 class="section-title">BEST RESULTS<small>過去の好成績</small></h2><div class="recent-grid">${acts.map(a=>{const q=p.phase2History.find(r=>r.act===a),r=p.history.find(r=>r.act===a),label=q?({1:'1ST',2:'2nd',3:'BEST4',5:'BEST8'}[q.rank]):ordinal(r.rank),color=q?({1:'#e6c66d',2:'#c4c9d3',3:'#cd9c76',5:'#a28ac9'}[q.rank]):'#bcb2cc';return `<div class="recent-card" style="${q?'border-color:'+color+';background:'+({1:'#393023',2:'#30323c',3:'#362a28',5:'#30263e'}[q.rank]):''}"><div class="note">${actLabel(a)}</div><strong style="color:${color}">${label}</strong><div class="note">${q?'PhaseⅡ':'PhaseⅠ'}</div></div>`;}).join('')}</div>${acts.length?'':'<div class="note">大会記録がありません。</div>'}`;}
+function recentResults(p){const score=a=>{const q=p.phase2History.find(r=>r.act===a),r=p.history.find(r=>r.act===a);return q?q.rank:100+(r?r.rank:99999);};const acts=[...new Set([...p.history.filter(r=>r.rank>0&&r.rank<=10),...p.phase2History.filter(r=>[1,2,3,5].includes(r.rank))].map(r=>r.act))].sort((a,b)=>score(a)-score(b)||b-a).slice(0,5);if(!acts.length)return '';return `<h2 class="section-title">BEST RESULTS<small>過去の好成績</small></h2><div class="recent-grid">${acts.map(a=>{const q=p.phase2History.find(r=>r.act===a),r=p.history.find(r=>r.act===a),label=q?({1:'1ST',2:'2nd',3:'BEST4',5:'BEST8'}[q.rank]):ordinal(r.rank),color=q?({1:'#e6c66d',2:'#c4c9d3',3:'#cd9c76',5:'#a28ac9'}[q.rank]):'#bcb2cc';return `<div class="recent-card" style="${q?'border-color:'+color+';background:'+({1:'#393023',2:'#30323c',3:'#362a28',5:'#30263e'}[q.rank]):''}"><div class="note">${actLabel(a)}</div><strong style="color:${color}">${label}</strong><div class="note">${q?'PhaseⅡ':'PhaseⅠ'}</div></div>`;}).join('')}</div>${acts.length?'':'<div class="note">大会記録がありません。</div>'}`;}
 function renderNews(){const rows=DATA.news||[];document.getElementById('newsSection').hidden=!rows.length;document.getElementById('newsList').innerHTML=rows.map(r=>`<div class="news-item"><div class="note">${esc(r.date)}</div><strong>${esc(r.title)}</strong><div style="white-space:pre-wrap">${esc(r.body)}</div>${safeUrl(r.url)?`<a href="${safeUrl(r.url)}" target="_blank" rel="noopener noreferrer">詳細を見る →</a>`:''}</div>`).join('');}
 
 function playerShareUrl(p){try{const u=new URL(DATA.siteUrl);if(u.protocol!=='https:')return '';u.searchParams.set('player',p.id);return u.href;}catch(e){return '';}}
@@ -3489,7 +3404,7 @@ let guideReturn='home';
 function openGuide(section){if(!DATA)return;if(currentPage!=='guide')guideReturn=currentPage;renderGuide();showPage('guide');jumpGuide(section);}
 function closeGuide(){showPage(guideReturn);}
 function jumpGuide(section){const el=document.getElementById('guide-'+section);if(el)el.scrollIntoView({block:'start'});}
-function renderGuide(){if(!DATA)return;const rules=DATA.pointRules;document.getElementById('guideContent').innerHTML=`<div id="guide-stage" class="panel guide-section"><h2>STAGE SYSTEM</h2><p>大会で獲得した累計ポイントに応じて階級が昇格します。</p>${DATA.stages.map((s,i)=>`<div class="guide-stage">${stageMark({stage:i},true)}<div><strong>${esc(s.name)}</strong><div class="note">${s.min.toLocaleString()} pt ～</div></div></div>`).reverse().join('')}</div><div id="guide-points" class="panel guide-section"><h2>POINT SYSTEM</h2><p>PhaseⅠ・PhaseⅡ・VETERAN BONUSを合算します。ポイントは大会ごとに累積し、原則として減少しません。</p><div class="table-wrap"><table><thead><tr><th>獲得条件</th><th>ポイント</th></tr></thead><tbody>${[['PhaseⅠ 1勝ごと',rules.winPoint],...(rules.version==='3.1'?[['PhaseⅠ 1敗ごと',rules.lossPoint],['VETERAN BONUS（'+rules.veteranEvery+'大会ごと）',rules.veteranPoint]]:[]),['PhaseⅡ 優勝',rules.phase2[1]],['PhaseⅡ 準優勝',rules.phase2[2]],['PhaseⅡ BEST4',rules.phase2[3]],['PhaseⅡ BEST8',rules.phase2[5]]].map(([n,v])=>`<tr><td>${n}</td><td>${v.toLocaleString()} pt</td></tr>`).join('')}</tbody></table></div><p class="note">PhaseⅡは最終順位に対応するポイントのみ付与します。引き分けは付与対象外。VETERAN BONUSは対戦記録のある大会を対象とし、5大会ごとに上限なく付与します。</p></div><div id="guide-badges" class="panel guide-section"><h2>ACHIEVEMENTS</h2><p>階級とは別に、条件を達成した実績バッジを獲得できます。</p>${badgeGuide()}</div><div id="guide-titles" class="panel guide-section"><h2>称号（TITLE）</h2><p>大会での優勝など、特別な功績を称えて付与される称号です。</p><p>獲得した称号は、プレイヤー詳細ページに表示されます。</p><div class="title-collab-callout"><strong>大会主催者の皆さまへ</strong><p>主催大会の優勝者などへの限定称号の付与についてもご相談いただけます。大会名や企画内容を添えて、<button class="title-collab-link" type="button" onclick="showPage('contact')">こちら</button>からご連絡ください。</p></div></div>`;}
+function renderGuide(){if(!DATA)return;const rules=DATA.pointRules;document.getElementById('guideContent').innerHTML=`<div id="guide-stage" class="panel guide-section"><h2>STAGE SYSTEM</h2><p>大会への参加を通じてポイントが貯まり、累計ポイントに応じてステージが変わります。</p>${DATA.stages.map((s,i)=>`<div class="guide-stage">${stageMark({stage:i},true)}<div><strong>${esc(s.name)}</strong><div class="note">${s.min.toLocaleString()} pt ～</div></div></div>`).reverse().join('')}</div><div id="guide-points" class="panel guide-section"><h2>POINT SYSTEM</h2><p>PhaseⅠ・PhaseⅡ・VETERAN BONUSを合算します。ポイントは大会ごとに累積し、原則として減少しません。</p><div class="table-wrap"><table><thead><tr><th>獲得条件</th><th>ポイント</th></tr></thead><tbody>${[['PhaseⅠ 1勝ごと',rules.winPoint],...(rules.version==='3.1'?[['PhaseⅠ 1敗ごと',rules.lossPoint],['VETERAN BONUS（'+rules.veteranEvery+'大会ごと）',rules.veteranPoint]]:[]),['PhaseⅡ 優勝',rules.phase2[1]],['PhaseⅡ 準優勝',rules.phase2[2]],['PhaseⅡ BEST4',rules.phase2[3]],['PhaseⅡ BEST8',rules.phase2[5]]].map(([n,v])=>`<tr><td>${n}</td><td>${v.toLocaleString()} pt</td></tr>`).join('')}</tbody></table></div><p class="note">PhaseⅡは最終順位に対応するポイントのみ付与します。引き分けは付与対象外。VETERAN BONUSは対戦記録のある大会を対象とし、5大会ごとに上限なく付与します。</p></div><div id="guide-badges" class="panel guide-section"><h2>ACHIEVEMENTS</h2><p>ステージとは別に、条件を達成した実績バッジを獲得できます。</p>${badgeGuide()}</div><div id="guide-titles" class="panel guide-section"><h2>称号（TITLE）</h2><p>大会での優勝など、特別な功績を称えて付与される称号です。</p><p>獲得した称号は、プレイヤー詳細ページに表示されます。</p><div class="title-collab-callout"><strong>大会主催者の皆さまへ</strong><p>主催大会の優勝者などへの限定称号の付与についてもご相談いただけます。大会名や企画内容を添えて、<button class="title-collab-link" type="button" onclick="showPage('contact')">こちら</button>からご連絡ください。</p></div></div>`;}
 
 
 
@@ -3520,7 +3435,7 @@ function rivalRowsMarkup(player, rows) {
       const streamMarkup=s=>{
         const url=safeUrl(s.youtube), winner=s.winner===1?player.name:s.winner===2?opponent.name:'';
         return `<div class="rival-stream">
-          <div><strong>${actLabel(s.act)} / Phase${esc(s.phase)}</strong>${s.round?` <span class="rival-stream-round">${esc(s.round)}</span>`:''}${winner?`<div class="rival-stream-winner">勝者：${esc(winner)}</div>`:''}</div>
+          <div><strong>${actLabel(s.act)} / Phase${esc(s.phase)}</strong>${s.round?` <span class="rival-stream-round">${esc(s.round)}</span>`:''}</div>
           ${url?`<a href="${url}" target="_blank" rel="noopener noreferrer">▶ 配信を見る</a>`:''}
         </div>`;
       };
@@ -3533,22 +3448,11 @@ function rivalRowsMarkup(player, rows) {
           <span aria-hidden="true" class="rival-chevron">⌄</span>
         </summary>
         <div class="rival-expanded">
-          <div class="rival-label">PhaseⅠ 対戦成績</div>
-          <div class="rival-score">
-            <div class="rival-score-self"><span>${esc(player.name)}</span><strong>${w}</strong><small>勝利</small></div>
-            <div><span>引き分け</span><strong>${d}</strong></div>
-            <div class="rival-score-other"><span>${esc(opponent.name)}</span><strong>${l}</strong><small>勝利</small></div>
-          </div>
-          <div class="rival-result-bar" role="img" aria-label="${w}勝、${l}敗、${d}分">
-            <span style="flex:${w};background:#bba5f4"></span>
-            <span style="flex:${d};background:#655e70"></span>
-            <span style="flex:${l};background:#8caddf"></span>
-          </div>
           ${streams.length?`<div class="rival-streams"><div class="rival-label">STREAM MATCHES<small>過去の配信卓（PhaseⅠ・Ⅱ）</small></div>
             ${streams.slice(0,5).map(streamMarkup).join('')}
             ${streams.length>5?`<details class="stream-more"><summary>残り${streams.length-5}件を表示する</summary>${streams.slice(5).map(streamMarkup).join('')}</details>`:''}
           </div>`:''}
-          <button type="button" class="rival-full-match" onclick="openH2H('${player.id}','${r.id}')">全対戦履歴を見る →</button>
+          <button type="button" class="rival-full-match" onclick="openPlayer('${r.id}')">プレイヤーページを見る →</button>
         </div>
       </details>`;
     }).join('')}</div>`;
@@ -3878,16 +3782,17 @@ async function savePlayerCard(){
  cardBusy=true;const btn=document.getElementById('savePlayerCard');if(btn){btn.disabled=true;btn.textContent='カード生成中…';}
  try{
   const assets=await cardRpc('getCachedPlayerCardAssets',p.id);
-  if(!assets||!assets.logo||!assets.stage)throw Error('ロゴまたは階級画像を取得できませんでした。');
+  if(!assets||!assets.logo||!assets.stage)throw Error('ロゴまたはステージ画像を取得できませんでした。');
   if(assets.revision!==DATA.revision||selectedPlayer!==p.id||currentPage!=='player')throw Error('データが更新されました。もう一度お試しください。');
   const fontLink=document.createElement('link');fontLink.rel='stylesheet';fontLink.href='https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap';
   await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('フォントの読み込みがタイムアウトしました。')),20000);fontLink.onload=()=>{clearTimeout(timer);resolve();};fontLink.onerror=()=>{clearTimeout(timer);reject(Error('フォントを取得できませんでした。'));};document.head.appendChild(fontLink);});
-  const sample=p.name+'大会参加PhaseⅠ最高順位通算勝利対戦数優勝回階級ステージ'+assets.titles.map(t=>t.name).join('');
+  const sample=p.name+'大会参加PhaseⅠ最高順位通算勝利対戦数優勝回ステージステージ'+assets.titles.map(t=>t.name).join('');
   await Promise.all([500,700,900].map(w=>document.fonts.load(`${w} 40px "Noto Sans JP"`,sample)));
   const badges=badgeDefinitions(p).map(b=>({b,g:b[4].reduce((n,v,i)=>b[3]>=v?i:n,-1)})).filter(x=>x.g>=0);
   const [logo,stage,titleImages,badgeImages]=await Promise.all([cardImage(assets.logo),cardImage(assets.stage),Promise.all(assets.titles.map(t=>t.image?cardImage(t.image):null)),Promise.all(badges.map(({b,g})=>cardImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(metricIcon(b[0]).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ').replace('currentColor',gradeColors[g])))))]);
-  const W=1200,M=60,C=1080, stats=[['大会参加',p.appearances+'回'],['PhaseⅠ最高順位',p.bestRank==null?'—':p.bestRank+'位'],['最高最終レート',formatMetric(p.bestRate,'bestRate')],['通算勝利',p.knownRecords?p.wins+'勝':'—'],['PhaseⅡ出場',p.phase2Count+'回'],['優勝回数',p.championships+'回']];
-  const H=770+(badges.length?190:0)+(assets.titles.length?64+Math.ceil(assets.titles.length/6)*104:0)+80;
+  const W=1200,M=60,C=1080, stats=publicPlayerStats(p);
+  const statEnd=534+Math.ceil(stats.length/3)*118;
+  const H=statEnd+(badges.length?190:0)+(assets.titles.length?64+Math.ceil(assets.titles.length/6)*104:0)+80;
   if(H>16000)throw Error('称号が多すぎるため画像を生成できません。');
   const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');
   function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
@@ -3898,8 +3803,8 @@ async function savePlayerCard(){
   rect(0,0,W,H,'#141219');rect(0,0,W,8,'#a88acb');fit(logo,300,25,600,115);txt('OFFICIAL PLAYER CARD',600,166,25,700,'#c5b6e5');line(194);
   txt('PLAYER NAME',438,258,25,500,'#b8a9cc');txt(p.name,438,338,92,900,'#ffffff','center',720);
   fit(stage,892,216,116,116);txt(DATA.stages[p.stage].name,950,355,28,700,'#c5b6e5','center',320);txt(Number(p.points).toLocaleString('ja-JP')+' pt',950,400,42,900,'#ffffff','center',320);line(440);
-  heading('CAREER RECORDS',477);stats.forEach(([label,value],i)=>{const x=M+(i%3)*364,y=510+Math.floor(i/3)*118;rect(x,y,352,106,'#252030');txt(label,x+176,y+28,25,500,'#c5b6e5');txt(value,x+176,y+72,43,700);});
-  let y=770;
+  heading('PLAYER RECORDS',477);stats.forEach(([label,value],i)=>{const x=M+(i%3)*364,y=510+Math.floor(i/3)*118;rect(x,y,352,106,'#252030');txt(label,x+176,y+28,25,500,'#c5b6e5');txt(value,x+176,y+72,43,700);});
+  let y=statEnd;
   if(badges.length){heading('BADGES',y+15);const bw=Math.min(174,C/badges.length),start=(W-bw*badges.length)/2;badges.forEach(({b,g},i)=>{const x=start+bw*(i+.5),color=gradeColors[g];ctx.beginPath();ctx.arc(x,y+83,39,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();fit(badgeImages[i],x-27,y+56,54,54);txt(b[1],x,y+137,22,700,color,'center',bw-8);txt(gradeNames[g],x,y+162,19,500,color);});y+=190;}
   if(assets.titles.length){heading('TITLE',y+15);y+=48;const tw=180,cols=6;assets.titles.forEach((t,i)=>{const x=M+(i%cols)*tw+tw/2,yy=y+Math.floor(i/cols)*104;rect(x-78,yy,156,52,'#252030');if(titleImages[i])fit(titleImages[i],x-78,yy,156,52);else txt('—',x,yy+26,22);txt(t.name,x,yy+76,22,700,'#f5f1fa','center',tw-8);});y+=Math.ceil(assets.titles.length/cols)*104+16;}
   line(y+12);txt('#PSカップ',W-M,y+48,26,700,'#c5b6e5','right');
