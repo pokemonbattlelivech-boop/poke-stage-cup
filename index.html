@@ -1458,7 +1458,8 @@ header{padding:20px 20px 14px}
  #entry .published-schedule .phase>.youtube-icon-link{width:24px}
  .psc-stage-count strong{font-size:18px}
 }
-</style></head>
+</style><!-- PSC share routes 1 -->
+</head>
 
 <body>
 
@@ -2403,6 +2404,12 @@ function showPage(page) {
 
   const was = currentPage;
   currentPage = page;
+  if(['home','entry','entryListPage'].includes(page)){
+    const route=page==='home'?'./':page==='entry'?'entry.html':'entry.html?page=entry&list=1';
+    const dst=new URL(route,location.href);
+    if(page==='entry' && location.pathname.endsWith('/entry.html') && !location.search.includes('page='))dst.search=location.search;
+    if(location.protocol.startsWith('http') && dst.href!==location.href)history.replaceState(history.state,'',dst.href);
+  }
   const update=document.getElementById('updateTime');
   if(page==='player')document.getElementById('playerToolbar').appendChild(update);
   else if(update.parentElement.id==='playerToolbar')document.getElementById('main').prepend(update);
@@ -2532,7 +2539,7 @@ function openInitialPage() {
   if(page==='stage'){showPage('ranking');return;}
   if((page==='entry'&&params.get('list')==='1')||page==='entryListPage'){showEntryList();return;}
   if(['home','entry','contact','ranking','championsPage'].includes(page)){showPage(page);return;}
-  if(isEntryOpen(DATA.config.status))showPage('entry');
+  showPage(location.pathname.endsWith('/entry.html')?'entry':'home');
 }
 function showEntryList(){
   if(!DATA)return;
@@ -2682,7 +2689,7 @@ function renderHome() {
   document.getElementById('hero').innerHTML = `
     <div class="hero-top">
       <div class="tournament-participation">
-        <a class="home-banner home-tournament-link" href="?page=entry" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();showPage('entry');}">
+        <a class="home-banner home-tournament-link" href="entry.html" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();showPage('entry');}">
           <div class="home-state">${tournamentStatus(c)}</div>
           <div class="eyebrow">${homeTournamentHeading(c,nextEvent)}</div>
           <h1>${tournamentActText(c.act)}</h1>
